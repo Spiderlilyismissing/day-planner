@@ -9,8 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-650.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE everyday and gentle: a companion for days with ADHD, low mood and worry
    IDEA a pocket planner at dawn: one small step at a time, a garden that only grows
@@ -18,6 +18,8 @@
    COLOUR warm dawn ground, plum ink, one accent the person picks; vivid category colours in charts
    TYPE Fraunces for titles and numbers + Nunito Sans for everything else
    LAYOUT laptop: sidebar + multi-column views; phone: top bar, one column, bottom tab bar */
+@font-face{font-family:Fraunces;font-weight:650;font-display:swap;src:url(fonts/fraunces-650.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:200 1000;font-display:swap;src:url(fonts/nunito-sans.woff2) format("woff2")}
 :root{color-scheme:light dark;--acc:#e8505b;--bg:light-dark(#fff8f4,#160f19);--ink:light-dark(#2b1830,#f6e9ef);--mute:light-dark(#7a6380,#b9a5be);--card:light-dark(#ffffff,#211727);--line:light-dark(#f2e2e2,#35283b);--soft:light-dark(#fff0ea,#2b1f31);--dawn1:light-dark(#ffe3cf,#2b1632);--dawn2:light-dark(#ffcdd6,#1c1430);--ok:light-dark(#22a08f,#4fc7a4);--accs:color-mix(in srgb,var(--acc) 16%,transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -234,7 +236,6 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 @media(max-width:420px){#tkList>.item{grid-template-columns:minmax(0,1fr) auto auto}#tkList>.item>.tag{display:none}.two{grid-template-columns:minmax(0,1fr)}.cores{grid-template-columns:repeat(2,minmax(0,1fr))}.edit.c{grid-template-columns:minmax(0,1fr) auto}.edit.c select{grid-column:1/-1;grid-row:2}.steps{margin-left:12px}.dots7{margin-left:0}.garden{grid-template-columns:90px minmax(0,1fr)}.garden svg{width:90px;height:110px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap';document.head.appendChild(l)}</script>
 </head>
 <body>
 <div class="app">
@@ -511,6 +512,10 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
      <div class="row" id="pinRow"></div>
      <p class="note">The lock hides the app from people who pick up your phone or laptop. Keep a backup too.</p>
     </div>
+    <div class="card" id="syncCard">
+     <div class="head"><h2>Sync your phone and laptop</h2><span class="count" id="syncBadge"></span></div>
+     <div id="syncBox"></div>
+    </div>
     <div class="card">
      <h2>Your data</h2>
      <p class="note" id="syncNote">Saved on this device.</p>
@@ -610,50 +615,131 @@ const cnt=o=>Object.values(o||{}).filter(Boolean).length;
 function wins(k){const d=get(k);return cnt(d.routine)+(d.tasks||[]).filter(t=>t.done).length+cnt(d.clean)+(d.log||[]).length+(d.worked?1:0)+((d.journal||'').trim()?1:0)+(d.emo||[]).length+cnt(d.habits)+cnt(d.meds)}
 
 /* ---------- saving: this device first (batched), then a private copy in your account ---------- */
-let col=null,lT=null;const writing={},again={},timers={};
+let R=null,lT=null;const writing={},again={},timers={};
+const SK='sunrise-sync';let SY={on:false,uid:null,email:'',last:0,full:false,dirty:[]};
+try{Object.assign(SY,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+const dirty=new Set(SY.dirty||[]);
+let syncState='off',syncMsg='',syncAt=0,FB=null,unlisten=null;
 function persistLocal(){clearTimeout(lT);lT=setTimeout(writeLocal,250)}
-function writeLocal(){clearTimeout(lT);lT=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function writeLocal(){clearTimeout(lT);lT=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SY.dirty=[...dirty];try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}}
 addEventListener('pagehide',writeLocal);document.addEventListener('visibilitychange',()=>{if(document.hidden)writeLocal()});
+const docId=key=>key==='settings'?'settings':'d-'+key;
 function save(key){
  const doc=key==='settings'?S.settings:S.days[key];if(doc)doc.u=Date.now();
- persistLocal();
- if(!col)return;
+ dirty.add(key);persistLocal();
+ if(!R)return;
  clearTimeout(timers[key]);timers[key]=setTimeout(()=>flush(key),800);
 }
 async function flush(key){
+ if(!R)return;
  if(writing[key]){again[key]=true;return}
  writing[key]=true;
- const body=key==='settings'?S.settings:S.days[key],ref=col.doc(key==='settings'?'settings':'d-'+key);
- try{body?await ref.set(clone(body)):await ref.delete()}catch(e){}
+ const body=key==='settings'?S.settings:S.days[key];
+ try{body?await R.set(docId(key),clone(body)):await R.del(docId(key));if(!again[key])dirty.delete(key);syncAt=Date.now();persistLocal();syncShow()}catch(e){}
  writing[key]=false;
  if(again[key]){again[key]=false;flush(key)}
 }
-async function connect(){
+/* a copy from the account wins only when it is newer than the one on this device */
+function applyRemote(id,v){
+ if(!v)return false;
+ if(id==='settings'){if(!S.settings.u||(v.u||0)>S.settings.u){S.settings=fill(clone(v));return true}return false}
+ if(!id.startsWith('d-'))return false;
+ const k=id.slice(2),l=S.days[k];
+ if(!l||l.sample||(v.u||0)>(l.u||0)){S.days[k]=clone(v);return true}
+ return false;
+}
+function attach(remote,listen){
+ R=remote;let first=true;
+ return listen((docs,fromCache)=>{
+  let changed=false;const seen=new Map();
+  docs.forEach(d=>{seen.set(d.id,d.data?.u||0);if(applyRemote(d.id,d.data))changed=true;if(d.su>SY.last)SY.last=d.su});
+  if(!fromCache){
+   syncAt=Date.now();
+   if(first){first=false;
+    if(docs.length)for(const k of Object.keys(S.days))if(S.days[k].sample){delete S.days[k];changed=true}
+    if(!SY.full){
+     if(S.settings.u&&!(seen.get('settings')>=S.settings.u))dirty.add('settings');
+     for(const k of Object.keys(S.days)){const d=S.days[k];if(!d.sample&&d.u&&!(seen.get('d-'+k)>=d.u))dirty.add(k)}
+     SY.full=true;
+    }
+    [...dirty].forEach(flush);
+   }
+  }
+  persistLocal();
+  if(changed&&!D){renderAll();checkLock()}else syncShow();
+ });
+}
+async function connectClaude(){
  const C=window.claude;if(!C||!C.use)return;
  try{
   const db=await C.use('db'),user=await C.use('user'),id=user&&await user.id();
   if(!db||!id)return;
-  col=db.collection('data/users/'+id);
-  $('syncNote').textContent='Saved on this device and privately in your Claude account. Only you can see it.';
-  let synced=false;
-  col.onSnapshot(snap=>{
-   const seen=new Set();let changed=false;
-   snap.docs.forEach(doc=>{
-    const v=doc.data();if(!v)return;
-    if(doc.id==='settings'){seen.add('settings');if(!S.settings.u||(v.u||0)>S.settings.u){S.settings=fill(clone(v));changed=true}}
-    else if(doc.id.startsWith('d-')){const k=doc.id.slice(2);seen.add(k);const l=S.days[k];if(!l||l.sample||(v.u||0)>(l.u||0)){S.days[k]=clone(v);changed=true}}
-   });
-   if(!synced&&!snap.metadata.fromCache){
-    synced=true;
-    if(snap.size){for(const k of Object.keys(S.days))if(S.days[k].sample){delete S.days[k];changed=true}}
-    if(S.settings.u&&!seen.has('settings'))flush('settings');
-    Object.keys(S.days).forEach(k=>{const d=S.days[k];if(!d.sample&&d.u&&!seen.has(k))flush(k)});
-   }
-   if(changed&&!D){persistLocal();renderAll();checkLock()}
-  },()=>{});
+  const col=db.collection('data/users/'+id);
+  if(SY.uid!=='claude:'+id)Object.assign(SY,{uid:'claude:'+id,last:0,full:false});
+  syncState='claude';
+  attach({set:(i,v)=>col.doc(i).set(v),del:i=>col.doc(i).delete()},cb=>col.onSnapshot(snap=>cb(snap.docs.map(d=>({id:d.id,data:d.data()})),snap.metadata.fromCache),()=>{}));
+  syncShow();
  }catch(e){}
 }
-
+function loadScript(src){return new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=r;document.head.appendChild(s)})}
+async function loadFB(){
+ if(FB)return FB;
+ if(!window.SUNRISE_FIREBASE)await loadScript('config.js');
+ const cfg=window.SUNRISE_FIREBASE;
+ if(!cfg||!cfg.apiKey){syncState='noconfig';syncShow();return null}
+ syncState='loading';syncShow();
+ try{const m=await import('./sync.js');FB=await m.init(cfg)}
+ catch(e){syncState='error';syncMsg='Couldn\'t reach the sync service. Check your connection, then try again.';syncShow();return null}
+ FB.onUser(onUser);
+ return FB;
+}
+function stopRemote(){try{unlisten&&unlisten()}catch(e){}unlisten=null;R=null}
+async function onUser(u){
+ stopRemote();
+ if(!u){syncState='out';syncShow();return}
+ syncMsg=u.email||'';
+ if(!u.verified){syncState='verify';syncShow();return}
+ const c=await FB.check(u.uid);
+ if(c==='denied'){syncState='denied';syncShow();return}
+ if(SY.uid!==u.uid)Object.assign(SY,{uid:u.uid,last:0,full:false});
+ SY.on=true;SY.email=u.email;
+ const rem=FB.remote(u.uid);syncState='on';
+ unlisten=attach(rem,cb=>rem.listen(SY.last?SY.last-1:0,cb,e=>{if(e==='permission-denied'){stopRemote();syncState='denied';syncShow()}}));
+ writeLocal();syncShow();
+}
+function startSync(){if(window.claude){connectClaude();return}if(SY.on)loadFB();else{syncState='out';syncShow()}}
+function syncShow(){
+ const on=syncState==='on'||syncState==='claude';
+ $('syncNote').textContent=syncState==='claude'?'Saved on this device and privately in your Claude account. Only you can see it.':on?'Saved on this device and synced to your account. Only you can see it.':'Saved on this device.';
+ if(view==='profile')renderSync();
+}
+function renderSync(){
+ const b=$('syncBox'),st0=syncState,off=!navigator.onLine;
+ const ago=syncAt?(Date.now()-syncAt<60000?'just now':'at '+fmt(new Date(syncAt).getHours()*60+new Date(syncAt).getMinutes())):'';
+ $('syncBadge').textContent=st0==='on'||st0==='claude'?(off?'Offline, will catch up':'On'+(ago?' · synced '+ago:'')):'';
+ if(b.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&(st0==='out'||st0==='off'))return;
+ if(st0==='claude'){b.innerHTML='<p class="note">Your days sync through your Claude account automatically.</p>';return}
+ if(st0==='on'){b.innerHTML=`<p style="margin:0">Signed in as <b>${esc(syncMsg||SY.email)}</b>. Changes show up on your other devices within a few seconds.</p><p class="note">${off?'You are offline. Everything still saves on this device and syncs when you are back online.':'Open the app on your phone or laptop and sign in with the same email to see everything there.'}</p><div class="row"><button class="ghost" data-a="syncOut">Sign out</button></div>`;return}
+ if(st0==='loading'){b.innerHTML='<p class="note">Connecting…</p>';return}
+ if(st0==='noconfig'){b.innerHTML='<p class="note">Sync isn\'t connected to a Firebase project yet. The README explains how.</p>';return}
+ if(st0==='verify'){b.innerHTML=`<p style="margin:0">We sent a link to <b>${esc(syncMsg)}</b>. Open it, then come back here.</p><div class="row"><button class="btn" data-a="syncVerified">I've opened the link</button><button class="ghost" data-a="syncResend">Send again</button><button class="ghost" data-a="syncOut">Use another email</button></div><p class="note" id="syncErr"></p>`;return}
+ if(st0==='denied'){b.innerHTML=`<p style="margin:0"><b>${esc(syncMsg)}</b> isn't allowed to sync yet. Add the Sunrise rules to your Firebase project (see the README), then tap Try again.</p><div class="row"><button class="btn" data-a="syncRetry">Try again</button><button class="ghost" data-a="syncOut">Sign out</button></div>`;return}
+ b.innerHTML=`<p class="note" style="margin-top:0">Sign in on your phone and your laptop with the same email and password as your Exs app. Your days, diary and settings then stay the same on both.</p>
+ <form id="syncForm" style="display:grid;gap:8px"><input type="email" id="syEmail" placeholder="Email" autocomplete="username" aria-label="Email" value="${esc(SY.email||'')}"><input type="password" id="syPass" placeholder="Password" autocomplete="current-password" aria-label="Password"><div class="row" style="margin-top:4px"><button class="btn" id="syGo">Sign in and sync</button><button type="button" class="ghost" data-a="syncReset">Forgot password</button></div></form>
+ <details style="margin-top:6px"><summary>No account yet?</summary><p class="note">Create one here, then open the link we email you.</p><button class="ghost" data-a="syncUp">Create account with this email</button></details>
+ <p class="note" id="syncErr">${st0==='error'?esc(syncMsg):''}</p>`;
+}
+async function syncAuth(kind){
+ const e=$('syEmail')?.value.trim(),p=$('syPass')?.value||'',err=m=>{const x=$('syncErr');if(x)x.textContent=m};
+ if(kind!=='reset'&&(!e||!p)){err('Type your email and password first.');return}
+ if(kind==='reset'&&!e){err('Type your email first.');return}
+ err('Connecting…');const go=$('syGo');if(go)go.disabled=true;
+ const f=await loadFB();if(go)go.disabled=false;
+ if(!f){err(syncMsg||'Sync isn\'t set up yet.');return}
+ const m=kind==='in'?await f.signIn(e,p):kind==='up'?await f.signUp(e,p):await f.reset(e);
+ if(kind==='reset'&&!m){err('Check your email for a reset link.');return}
+ if(m){syncState='out';renderSync();const x=$('syncErr');if(x)x.textContent=m}
+}
 /* ---------- example week so the charts have something to show ---------- */
 if(fresh&&!Object.keys(S.days).length){
  let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
@@ -1044,7 +1130,7 @@ function renderProfile(){
  $('pinNote').textContent=st().pin?'A 4-digit PIN is set.':'Set a 4-digit PIN to keep your diary and feelings private.';
  $('pinRow').innerHTML=st().pin?`<button class="ghost" data-a="pinSet">Change PIN</button><button class="ghost" data-a="pinOff">Remove PIN</button>`:`<button class="btn" data-a="pinSet">Set a PIN</button>`;
  $('wipeBtn').textContent=wipeArmed?'Tap again to delete everything':'Delete all my data';
- setDirty(!!D);
+ setDirty(!!D);renderSync();
 }
 function saveSettings(){if(!D)return;['sleepGoal','waterGoal'].forEach(k=>{if(!(D[k]>0))D[k]=DEF[k]});S.settings=D;D=null;save('settings');setDirty(false);$('saveNote').textContent='Saved.';toast('Changes saved.');renderAll()}
 function discardSettings(){D=null;setDirty(false);renderAll()}
@@ -1183,11 +1269,17 @@ document.addEventListener('click',e=>{
   case 'lockClose':$('lock').classList.remove('on');pinDone=null;break;
   case 'lockForgot':if(!b.dataset.armed){b.dataset.armed='1';$('lockMsg').textContent='To reset the PIN, your diary entries are deleted. Your plans and charts stay. Tap Forgot PIN again to do it.';break}
    delete b.dataset.armed;Object.keys(S.days).forEach(k=>{if(S.days[k].journal){S.days[k].journal='';save(k)}});both(s=>s.pin=null);save('settings');unlocked=true;$('lock').classList.remove('on');toast('PIN removed and diary cleared.');renderAll();break;
+  case 'syncOut':if(FB){SY.on=false;writeLocal();FB.signOut();toast('Signed out. Your data stays on this device.')}break;
+  case 'syncReset':syncAuth('reset');break;
+  case 'syncUp':syncAuth('up');break;
+  case 'syncResend':FB&&FB.resend().then(m=>{const x=$('syncErr');if(x)x.textContent=m||'Sent again. Check spam too.'});break;
+  case 'syncVerified':FB&&FB.refresh().then(ok=>{if(!ok){const x=$('syncErr');if(x)x.textContent='Not verified yet. Open the link in the email first.'}});break;
+  case 'syncRetry':FB&&FB.refresh();break;
   case 'copyBackup':{const txt=JSON.stringify({app:'sunrise-planner',v:2,settings:S.settings,days:Object.fromEntries(Object.entries(S.days).filter(([,x])=>!x.sample))});
    (navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Backup copied. Paste it somewhere safe.'),()=>{$('restoreTxt').value=txt;$('restoreTxt').closest('details').open=true;toast('Copy the text in the box below.')});break}
   case 'restore':{try{const o=JSON.parse($('restoreTxt').value);if(!o||!o.settings||!o.days)throw 0;S.settings=fill(o.settings);S.days=o.days;D=null;setDirty(false);save('settings');Object.keys(S.days).forEach(save);renderAll();toast('Backup restored.')}catch(e){toast('That doesn\'t look like a backup.')}break}
   case 'wipe':if(!wipeArmed){wipeArmed=true;renderProfile();setTimeout(()=>{wipeArmed=false;if(view==='profile')renderProfile()},5000);break}
-   {const ks=Object.keys(S.days);S={settings:fill(null),days:{}};D=null;setDirty(false);wipeArmed=false;unlocked=false;writeLocal();if(col){ks.forEach(k=>flush(k));flush('settings')}renderAll();toast('Everything deleted.')}break;
+   {const ks=Object.keys(S.days);S={settings:fill(null),days:{}};D=null;setDirty(false);wipeArmed=false;unlocked=false;writeLocal();if(R){ks.forEach(k=>flush(k));flush("settings")}renderAll();toast('Everything deleted.')}break;
  }
 });
 function cheer(id){requestAnimationFrame(()=>requestAnimationFrame(()=>{const el=document.querySelector(`.hit[data-id="${id}"]`)?.closest('.item');if(el)el.classList.add('pop')}));const t=['Nice.','One more done.','Look at you go.','That counts.','Proud of you.'];if(Math.random()<.5)toast(t[Math.floor(Math.random()*t.length)])}
@@ -1214,6 +1306,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.a2==='mdTime'&&t.value){both(s=>{const m=s.meds.find(m=>m.id===t.dataset.id);if(m)m.time=t.value});after('settings')}
 });
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList.contains('stepForm'))return;e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim();if(!v)return;const t=mut(cur).tasks.find(t=>t.id===f.dataset.tid);if(t){t.steps=t.steps||[];t.steps.push({id:uid(),t:v,done:false});t.done=false;save(cur);renderTasks();document.querySelector(`.stepForm[data-tid="${t.id}"] input`)?.focus()}});
+document.addEventListener('submit',e=>{if(e.target.id==='syncForm'){e.preventDefault();syncAuth('in')}});
 $('tkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('tkText').value.trim();if(!v)return;mut(cur).tasks.push({id:uid(),text:v,cat:$('tkCat').value,min:+$('tkMin').value||0,done:false});$('tkText').value='';$('tkMin').value='';after(cur);$('tkText').focus()});
 $('hbForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hbText').value.trim();if(!v)return;const h={id:uid(),name:v};both(s=>s.habits.push(clone(h)));$('hbText').value='';after('settings')});
 $('lgForm').addEventListener('submit',e=>{e.preventDefault();const m=+$('lgMin').value;if(!(m>0))return;mut(cur).log.push({id:uid(),cat:$('lgCat').value,min:m,note:$('lgNote').value.trim(),amt:+$('lgAmt').value||0});['lgMin','lgNote','lgAmt'].forEach(i=>$(i).value='');after(cur);toast('Logged.')});
@@ -1234,7 +1327,9 @@ let rT=null;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>
 setInterval(()=>{if(view==='today'&&!document.hidden)drawArc()},60000);
 let lastToday=today();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=today();if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t;renderAll()}checkReminders()});
 if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-checkReminders();connect();
+checkReminders();
+(window.requestIdleCallback||setTimeout)(startSync);
+addEventListener('online',syncShow);addEventListener('offline',syncShow);
 }
 </script>
 </body>

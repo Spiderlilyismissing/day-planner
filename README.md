@@ -18,3 +18,12 @@ Everything is saved on your own device. No accounts, ads or trackers.
 - Android (Chrome): open the link, menu ⋮ → Install app
 - iPhone (Safari): Share → Add to Home Screen
 - Laptop (Chrome/Edge): install icon in the address bar
+
+## Sync between phone and laptop
+Sunrise uses the same Firebase project as the Exs app, so you sign in with the same email and password.
+
+One-time setup: in the [Firebase console](https://console.firebase.google.com) open the **exs-app** project, then **Firestore Database → Rules**. Paste the block from `firestore.rules.sunrise` on a new line just above `// Private space: only you can see it`, then tap **Publish**.
+
+Then in the app: **Profile → Sync your phone and laptop → Sign in and sync**, on each device.
+
+The app always saves on the device first, so it opens instantly and works offline. Changes sync in the background, and only what changed since last time is downloaded.

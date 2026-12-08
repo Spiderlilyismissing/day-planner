@@ -1,0 +1,4 @@
+    // Sunrise Day Planner: each person's planner is private to their own account.
+    match /sunrise/{uid}/{rest=**} {
+      allow read, write: if allowed() && request.auth.uid == uid;
+    }
