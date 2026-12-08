@@ -210,6 +210,44 @@ input[type=range]{accent-color:var(--acc);border:0;padding:0;background:none}
 .toast{white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+#focus,#report{position:fixed;inset:0;z-index:22;background:var(--bg);display:none;overflow:auto}
+#focus.on,#report.on{display:block}
+#focus{background:linear-gradient(170deg,var(--dawn1),var(--dawn2))}
+.fwrap{min-height:100%;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.fwrap>div{width:min(460px,100%)}
+.fring{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:18px auto}
+.fring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fring .orb2{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a8,#ffb15c 55%,var(--acc));opacity:.85;animation:float 7s ease-in-out infinite}
+.fring .tm{position:absolute;inset:0;display:grid;place-items:center;font:650 clamp(38px,11vw,54px) Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:#2b1830}
+@keyframes float{50%{transform:scale(1.08)}}
+.fmsg{font-family:Fraunces,Georgia,serif;font-size:21px;min-height:2.6em;margin:0}
+.wrow{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;min-height:52px;padding:6px 8px;border-radius:14px;border-bottom:1px solid var(--line)}
+.wrow:hover{background:var(--soft)}
+.wrow b{font-family:Fraunces,Georgia,serif;font-size:17px}
+.wrow .tl{color:var(--mute);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .tl.free{font-style:italic}
+.hgroup{margin-top:10px}
+.hgroup h3{font-size:16px;margin-bottom:4px}
+.hitem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;min-height:40px;border-bottom:1px solid var(--line)}
+.pat{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.pat:last-child{border-bottom:0}
+.pbar{position:relative;height:12px;border-radius:9px;background:var(--soft)}
+.pbar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+.pbar i{position:absolute;top:0;bottom:0;border-radius:9px}
+.rep{max-width:860px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
+.rcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.rcal span{aspect-ratio:1.15;border-radius:9px;background:var(--soft);display:grid;align-content:center;justify-items:center;font-size:12px;font-weight:800;color:var(--ink);position:relative}
+.rcal span small{font-size:10px;font-weight:700;opacity:.8}
+.rcal span.pd::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#e0457b}
+.rtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:10px;margin:14px 0}
+@media print{
+ body>*:not(#report){display:none!important}
+ #report{position:static;display:block!important;overflow:visible;background:#fff;color:#1d1426;color-scheme:light}
+ #report .noprint{display:none!important}
+ #report .rcal span{aspect-ratio:2}
+ #report .card,#report .tile{box-shadow:none;break-inside:avoid;background:#fff;border-color:#ddd}
+ :root{--bg:#fff;--ink:#1d1426;--card:#fff;--line:#ddd;--soft:#f3eef0;--mute:#555}
+}
 @media(min-width:900px){
  .app{display:grid;grid-template-columns:250px minmax(0,1fr)}
  .side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 16px;background:linear-gradient(180deg,var(--dawn1),var(--dawn2))}
@@ -294,6 +332,11 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
      <form class="row" id="hbForm"><input type="text" id="hbText" placeholder="New habit, like Read 10 pages" aria-label="New habit" autocomplete="off"><button class="btn">Add</button></form>
     </div>
     <div class="card">
+     <div class="head"><h2>Week ahead</h2><span class="count" id="wkCount"></span></div>
+     <div id="wkList"></div>
+     <form class="row" id="wkForm"><input type="text" id="wkText" placeholder="Plan something for later" aria-label="Task for later" autocomplete="off"><select id="wkDay" aria-label="Which day"></select><button class="btn">Add</button></form>
+    </div>
+    <div class="card">
      <div class="head"><h2>Sleep and water</h2><span class="count" id="slAvg"></span></div>
      <div class="timer" id="sleepTimer"></div>
      <div class="two" style="margin-top:12px">
@@ -351,6 +394,13 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
       <form class="row" id="wyForm"><input type="text" id="wyText" placeholder="I'm worried that…" aria-label="Worry" autocomplete="off"><button class="btn">Put it in the box</button></form>
       <div id="wyList" style="margin-top:8px"></div>
      </div>
+     <div class="card" id="hardCard">
+      <div class="head"><h2>My hard-day plan</h2></div>
+      <p class="note" style="margin-top:0">Write this on a good day. When a day feels heavy, the app brings it back to you.</p>
+      <div id="hdList"></div>
+      <form class="row" id="hdForm"><select id="hdKind" aria-label="Type"><option value="do">Something that helps</option><option value="talk">Someone I can message</option><option value="say">Something to remember</option></select><input type="text" id="hdText" placeholder="Write it in your own words" aria-label="Plan item" autocomplete="off"><button class="btn">Add</button></form>
+      <div class="chips" id="hdIdeas" style="margin-top:10px"></div>
+     </div>
     </div>
     <div class="grid">
      <div class="card" id="cope"></div>
@@ -364,6 +414,11 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
       <div class="sub">Mood, last 14 days</div>
       <div class="spark"><svg id="moodSpark" aria-label="Mood over 14 days"></svg></div>
       <p class="note" id="sparkKey"></p>
+     </div>
+     <div class="card">
+      <div class="head"><h2>What lifts your mood</h2><span class="count" id="patN"></span></div>
+      <div id="patList"></div>
+      <p class="note">Patterns from your last 60 days, comparing days with and without each thing. A hint, not proof.</p>
      </div>
      <p class="note">Low for more than two weeks, or thinking about hurting yourself? Please tell someone you trust or a doctor. In an emergency call your local number (112, 911 or 999).</p>
     </div>
@@ -448,6 +503,7 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
      <div class="legend" id="legend"></div>
     </div>
     <div class="card span" id="review"></div>
+    <div class="card span" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h2>Monthly summary</h2><p class="note" style="margin:4px 0 0">Mood, sleep, medication and period on one page. Handy for a doctor or therapist. Your diary is never included.</p></div><button class="btn" data-a="report">Open summary</button></div>
    </div>
   </section>
 
@@ -512,10 +568,6 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
      <div class="row" id="pinRow"></div>
      <p class="note">The lock hides the app from people who pick up your phone or laptop. Keep a backup too.</p>
     </div>
-    <div class="card" id="syncCard">
-     <div class="head"><h2>Sync your phone and laptop</h2><span class="count" id="syncBadge"></span></div>
-     <div id="syncBox"></div>
-    </div>
     <div class="card">
      <h2>Your data</h2>
      <p class="note" id="syncNote">Saved on this device.</p>
@@ -529,6 +581,8 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 <div class="savebar" id="savebar"><span>Unsaved changes</span><button class="ghost" data-a="discardS">Undo</button><button class="btn" data-a="saveS">Save</button></div>
+<div id="focus" role="dialog" aria-label="Focus session"><div class="fwrap"><div id="fBody"></div></div></div>
+<div id="report" role="dialog" aria-label="Monthly summary"></div>
 <div id="breath" role="dialog" aria-label="Breathing exercise"><div><div class="orb" id="orb"></div><p id="bText">Breathe in</p><div class="note">In for 4, hold for 4, out for 4, hold for 4</div><div class="row" style="justify-content:center;margin-top:20px"><button class="btn" data-a="breathEnd">I feel calmer</button></div></div></div>
 <div id="lock" role="dialog" aria-label="Enter your PIN"><div><h1 id="lockH">Welcome back</h1><p class="note" id="lockSub">Enter your PIN</p><div class="pins" id="pins"></div><div class="keys" id="keys"></div><div class="row" style="justify-content:center"><button class="ghost" data-a="lockForgot" id="lockForgot">Forgot PIN</button><button class="ghost" data-a="lockClose" id="lockClose">Cancel</button></div><p class="note" id="lockMsg"></p></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -568,7 +622,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const dayLabel=(k,o)=>parse(k).toLocaleDateString(undefined,o||{weekday:'long',day:'numeric',month:'long'});
 
 const DEF={workDays:[1,2,3,4,5],shiftStart:'09:00',shiftEnd:'17:00',wakeWork:'06:30',wakeOff:'08:30',bedGoal:'22:45',sleepGoal:8,waterGoal:8,cur:'$',budget:0,why:'Future me will thank me for today.',name:'',accent:'rose',theme:'auto',clock:'12',hideScores:false,showSun:true,showIdeas:true,showPeriod:true,
- reminders:{on:false,wake:true,water:true,meds:true,bed:true},pin:null,lockMode:'app',meds:[],habits:[],worries:[],
+ reminders:{on:false,wake:true,water:true,meds:true,bed:true},pin:null,lockMode:'app',meds:[],habits:[],worries:[],hard:[],chime:true,
  routineWork:[[0,'Wake up, drink a glass of water'],[5,'Open the curtains and make the bed'],[15,'Stretch for 10 minutes'],[30,'Shower and get dressed'],[50,'Breakfast, phone stays down'],[70,'Write my top 3 for today'],[85,'Pack my bag and head out']].map(([off,t])=>({id:uid(),off,t})),
  routineOff:[[0,'Wake up slowly, water first'],[10,'Make the bed'],[20,'Walk outside for 20 minutes'],[50,'Shower and a proper breakfast'],[80,'Journal for 5 minutes'],[90,'Pick one thing to enjoy today']].map(([off,t])=>({id:uid(),off,t})),
  clean:[['Make the bed','daily',5],['Clear the desk and bedside table','daily',10],['Put clothes away','daily',10],['Take out the trash','3',5],['Vacuum the floor','6',20],['Laundry','0',45],['Change the bedsheets','0',15],['Dust shelves and surfaces','4',15],['Wipe the mirror and windows','2',10]].map(([t,f,min])=>({id:uid(),t,f,min}))};
@@ -578,7 +632,7 @@ let S={settings:null,days:{}};
 try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)||S}catch(e){}
 if(!S.days||typeof S.days!=='object')S.days={};
 const fresh=!S.settings;
-const fill=s=>{const o=Object.assign(clone(DEF),s||{});o.reminders=Object.assign(clone(DEF.reminders),o.reminders||{});['meds','habits','worries'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});return o};
+const fill=s=>{const o=Object.assign(clone(DEF),s||{});o.reminders=Object.assign(clone(DEF.reminders),o.reminders||{});['meds','habits','worries','hard'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});return o};
 S.settings=fill(S.settings);
 const st=()=>S.settings;
 let cur=today(),view='today',rtTab='routineWork',sel=null,emoSel=null,emoDraft={feels:[],int:3,help:[],note:''},promptOff=0,dyQuery='',wipeArmed=false,D=null,wakeOpen=false,openSteps=null,unlocked=false;
@@ -616,17 +670,14 @@ function wins(k){const d=get(k);return cnt(d.routine)+(d.tasks||[]).filter(t=>t.
 
 /* ---------- saving: this device first (batched), then a private copy in your account ---------- */
 let R=null,lT=null;const writing={},again={},timers={};
-const SK='sunrise-sync';let SY={on:false,uid:null,email:'',last:0,full:false,dirty:[]};
-try{Object.assign(SY,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
-const dirty=new Set(SY.dirty||[]);
-let syncState='off',syncMsg='',syncAt=0,FB=null,unlisten=null;
+try{localStorage.removeItem('sunrise-sync')}catch(e){}
 function persistLocal(){clearTimeout(lT);lT=setTimeout(writeLocal,250)}
-function writeLocal(){clearTimeout(lT);lT=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}SY.dirty=[...dirty];try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}}
+function writeLocal(){clearTimeout(lT);lT=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 addEventListener('pagehide',writeLocal);document.addEventListener('visibilitychange',()=>{if(document.hidden)writeLocal()});
 const docId=key=>key==='settings'?'settings':'d-'+key;
 function save(key){
  const doc=key==='settings'?S.settings:S.days[key];if(doc)doc.u=Date.now();
- dirty.add(key);persistLocal();
+ persistLocal();
  if(!R)return;
  clearTimeout(timers[key]);timers[key]=setTimeout(()=>flush(key),800);
 }
@@ -635,111 +686,38 @@ async function flush(key){
  if(writing[key]){again[key]=true;return}
  writing[key]=true;
  const body=key==='settings'?S.settings:S.days[key];
- try{body?await R.set(docId(key),clone(body)):await R.del(docId(key));if(!again[key])dirty.delete(key);syncAt=Date.now();persistLocal();syncShow()}catch(e){}
+ try{body?await R.set(docId(key),clone(body)):await R.del(docId(key))}catch(e){}
  writing[key]=false;
  if(again[key]){again[key]=false;flush(key)}
 }
-/* a copy from the account wins only when it is newer than the one on this device */
-function applyRemote(id,v){
- if(!v)return false;
- if(id==='settings'){if(!S.settings.u||(v.u||0)>S.settings.u){S.settings=fill(clone(v));return true}return false}
- if(!id.startsWith('d-'))return false;
- const k=id.slice(2),l=S.days[k];
- if(!l||l.sample||(v.u||0)>(l.u||0)){S.days[k]=clone(v);return true}
- return false;
-}
-function attach(remote,listen){
- R=remote;let first=true;
- return listen((docs,fromCache)=>{
-  let changed=false;const seen=new Map();
-  docs.forEach(d=>{seen.set(d.id,d.data?.u||0);if(applyRemote(d.id,d.data))changed=true;if(d.su>SY.last)SY.last=d.su});
-  if(!fromCache){
-   syncAt=Date.now();
-   if(first){first=false;
-    if(docs.length)for(const k of Object.keys(S.days))if(S.days[k].sample){delete S.days[k];changed=true}
-    if(!SY.full){
-     if(S.settings.u&&!(seen.get('settings')>=S.settings.u))dirty.add('settings');
-     for(const k of Object.keys(S.days)){const d=S.days[k];if(!d.sample&&d.u&&!(seen.get('d-'+k)>=d.u))dirty.add(k)}
-     SY.full=true;
-    }
-    [...dirty].forEach(flush);
-   }
-  }
-  persistLocal();
-  if(changed&&!D){renderAll();checkLock()}else syncShow();
- });
-}
-async function connectClaude(){
+/* inside Claude, a private copy is also kept in your Claude account */
+async function connect(){
  const C=window.claude;if(!C||!C.use)return;
  try{
   const db=await C.use('db'),user=await C.use('user'),id=user&&await user.id();
   if(!db||!id)return;
   const col=db.collection('data/users/'+id);
-  if(SY.uid!=='claude:'+id)Object.assign(SY,{uid:'claude:'+id,last:0,full:false});
-  syncState='claude';
-  attach({set:(i,v)=>col.doc(i).set(v),del:i=>col.doc(i).delete()},cb=>col.onSnapshot(snap=>cb(snap.docs.map(d=>({id:d.id,data:d.data()})),snap.metadata.fromCache),()=>{}));
-  syncShow();
+  R={set:(i,v)=>col.doc(i).set(v),del:i=>col.doc(i).delete()};
+  $('syncNote').textContent='Saved on this device and privately in your Claude account. Only you can see it.';
+  let synced=false;
+  col.onSnapshot(snap=>{
+   const seen=new Set();let changed=false;
+   snap.docs.forEach(doc=>{
+    const v=doc.data();if(!v)return;
+    if(doc.id==='settings'){seen.add('settings');if(!S.settings.u||(v.u||0)>S.settings.u){S.settings=fill(clone(v));changed=true}}
+    else if(doc.id.startsWith('d-')){const k=doc.id.slice(2);seen.add(k);const l=S.days[k];if(!l||l.sample||(v.u||0)>(l.u||0)){S.days[k]=clone(v);changed=true}}
+   });
+   if(!synced&&!snap.metadata.fromCache){
+    synced=true;
+    if(snap.size){for(const k of Object.keys(S.days))if(S.days[k].sample){delete S.days[k];changed=true}}
+    if(S.settings.u&&!seen.has('settings'))flush('settings');
+    Object.keys(S.days).forEach(k=>{const d=S.days[k];if(!d.sample&&d.u&&!seen.has(k))flush(k)});
+   }
+   if(changed&&!D){persistLocal();renderAll();checkLock()}
+  },()=>{});
  }catch(e){}
 }
-function loadScript(src){return new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=r;document.head.appendChild(s)})}
-async function loadFB(){
- if(FB)return FB;
- if(!window.SUNRISE_FIREBASE)await loadScript('config.js');
- const cfg=window.SUNRISE_FIREBASE;
- if(!cfg||!cfg.apiKey){syncState='noconfig';syncShow();return null}
- syncState='loading';syncShow();
- try{const m=await import('./sync.js');FB=await m.init(cfg)}
- catch(e){syncState='error';syncMsg='Couldn\'t reach the sync service. Check your connection, then try again.';syncShow();return null}
- FB.onUser(onUser);
- return FB;
-}
-function stopRemote(){try{unlisten&&unlisten()}catch(e){}unlisten=null;R=null}
-async function onUser(u){
- stopRemote();
- if(!u){syncState='out';syncShow();return}
- syncMsg=u.email||'';
- if(!u.verified){syncState='verify';syncShow();return}
- const c=await FB.check(u.uid);
- if(c==='denied'){syncState='denied';syncShow();return}
- if(SY.uid!==u.uid)Object.assign(SY,{uid:u.uid,last:0,full:false});
- SY.on=true;SY.email=u.email;
- const rem=FB.remote(u.uid);syncState='on';
- unlisten=attach(rem,cb=>rem.listen(SY.last?SY.last-1:0,cb,e=>{if(e==='permission-denied'){stopRemote();syncState='denied';syncShow()}}));
- writeLocal();syncShow();
-}
-function startSync(){if(window.claude){connectClaude();return}if(SY.on)loadFB();else{syncState='out';syncShow()}}
-function syncShow(){
- const on=syncState==='on'||syncState==='claude';
- $('syncNote').textContent=syncState==='claude'?'Saved on this device and privately in your Claude account. Only you can see it.':on?'Saved on this device and synced to your account. Only you can see it.':'Saved on this device.';
- if(view==='profile')renderSync();
-}
-function renderSync(){
- const b=$('syncBox'),st0=syncState,off=!navigator.onLine;
- const ago=syncAt?(Date.now()-syncAt<60000?'just now':'at '+fmt(new Date(syncAt).getHours()*60+new Date(syncAt).getMinutes())):'';
- $('syncBadge').textContent=st0==='on'||st0==='claude'?(off?'Offline, will catch up':'On'+(ago?' · synced '+ago:'')):'';
- if(b.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'&&(st0==='out'||st0==='off'))return;
- if(st0==='claude'){b.innerHTML='<p class="note">Your days sync through your Claude account automatically.</p>';return}
- if(st0==='on'){b.innerHTML=`<p style="margin:0">Signed in as <b>${esc(syncMsg||SY.email)}</b>. Changes show up on your other devices within a few seconds.</p><p class="note">${off?'You are offline. Everything still saves on this device and syncs when you are back online.':'Open the app on your phone or laptop and sign in with the same email to see everything there.'}</p><div class="row"><button class="ghost" data-a="syncOut">Sign out</button></div>`;return}
- if(st0==='loading'){b.innerHTML='<p class="note">Connecting…</p>';return}
- if(st0==='noconfig'){b.innerHTML='<p class="note">Sync isn\'t connected to a Firebase project yet. The README explains how.</p>';return}
- if(st0==='verify'){b.innerHTML=`<p style="margin:0">We sent a link to <b>${esc(syncMsg)}</b>. Open it, then come back here.</p><div class="row"><button class="btn" data-a="syncVerified">I've opened the link</button><button class="ghost" data-a="syncResend">Send again</button><button class="ghost" data-a="syncOut">Use another email</button></div><p class="note" id="syncErr"></p>`;return}
- if(st0==='denied'){b.innerHTML=`<p style="margin:0"><b>${esc(syncMsg)}</b> isn't allowed to sync yet. Add the Sunrise rules to your Firebase project (see the README), then tap Try again.</p><div class="row"><button class="btn" data-a="syncRetry">Try again</button><button class="ghost" data-a="syncOut">Sign out</button></div>`;return}
- b.innerHTML=`<p class="note" style="margin-top:0">Sign in on your phone and your laptop with the same email and password as your Exs app. Your days, diary and settings then stay the same on both.</p>
- <form id="syncForm" style="display:grid;gap:8px"><input type="email" id="syEmail" placeholder="Email" autocomplete="username" aria-label="Email" value="${esc(SY.email||'')}"><input type="password" id="syPass" placeholder="Password" autocomplete="current-password" aria-label="Password"><div class="row" style="margin-top:4px"><button class="btn" id="syGo">Sign in and sync</button><button type="button" class="ghost" data-a="syncReset">Forgot password</button></div></form>
- <details style="margin-top:6px"><summary>No account yet?</summary><p class="note">Create one here, then open the link we email you.</p><button class="ghost" data-a="syncUp">Create account with this email</button></details>
- <p class="note" id="syncErr">${st0==='error'?esc(syncMsg):''}</p>`;
-}
-async function syncAuth(kind){
- const e=$('syEmail')?.value.trim(),p=$('syPass')?.value||'',err=m=>{const x=$('syncErr');if(x)x.textContent=m};
- if(kind!=='reset'&&(!e||!p)){err('Type your email and password first.');return}
- if(kind==='reset'&&!e){err('Type your email first.');return}
- err('Connecting…');const go=$('syGo');if(go)go.disabled=true;
- const f=await loadFB();if(go)go.disabled=false;
- if(!f){err(syncMsg||'Sync isn\'t set up yet.');return}
- const m=kind==='in'?await f.signIn(e,p):kind==='up'?await f.signUp(e,p):await f.reset(e);
- if(kind==='reset'&&!m){err('Check your email for a reset link.');return}
- if(m){syncState='out';renderSync();const x=$('syncErr');if(x)x.textContent=m}
-}
+
 /* ---------- example week so the charts have something to show ---------- */
 if(fresh&&!Object.keys(S.days).length){
  let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
@@ -809,10 +787,13 @@ function renderToday(){
  const samples=Object.values(S.days).some(x=>x.sample);let b='';
  if(samples)b+=`<div class="banner"><span>The past six days are an example week so you can see the charts.</span><button class="ghost" data-a="clearSample">Clear examples</button></div>`;
  if(parse(cur).getDay()===0&&cur===today()&&!get(cur).review?.done)b+=`<div class="banner"><span>It's Sunday. Take two minutes for your look-back.</span><button class="ghost" data-go="stats">Open look-back</button></div>`;
+ if(cur===today()){const y=shift(cur,-1),yd=S.days[y],left=yd&&!yd.sample&&!yd.carried?(yd.tasks||[]).filter(t=>!t.done):[];
+  if(left.length)b+=`<div class="banner"><span>${left.length} ${left.length===1?'task':'tasks'} from yesterday ${left.length===1?"isn't":"aren't"} done. That's okay.</span><span class="row" style="margin:0"><button class="ghost" data-a="carry" data-v="bring">Bring to today</button><button class="ghost" data-a="carry" data-v="drop">Let ${left.length===1?'it':'them'} go</button></span></div>`;
+  if(isHard(cur))b+=`<div class="banner"><span>Today feels heavy. Go gently. ${st().hard.length?'Your hard-day plan is ready.':''}</span><button class="ghost" data-a="openHard">${st().hard.length?'Open my plan':'Things that help'}</button></div>`}
  $('banners').innerHTML=b;
  $('clearSample2').style.display=samples?'':'none';
  $('arcFig').style.display=st().showSun?'':'none';
- renderNext();renderRoutine();renderTasks();renderHabits();renderSleep();renderGarden();drawArc();
+ renderNext();renderRoutine();renderTasks();renderWeek();renderHabits();renderSleep();renderGarden();drawArc();
 }
 function nextItem(){
  const d=get(cur),w=wakeFor(cur);
@@ -825,7 +806,7 @@ function renderNext(){
  const n=nextItem(),F=st().focus;
  let foc='';
  if(F&&F.day===cur){foc=F.end>Date.now()?`<span class="pill" id="fcount" style="background:var(--soft)"></span>`:`<span class="note" style="flex-basis:100%">5 minutes done. Keep going or stop, both are fine.</span>`}
- $('next').innerHTML=n?`<div class="next"><div style="flex:1 1 240px"><div class="note">One small step at a time</div><b class="nt">${esc(n.t)}</b><div class="note">${esc(n.m)}</div></div><div class="row" style="margin:0"><button class="btn" data-a="${n.a}" data-id="${n.id}" ${n.tid?`data-tid="${n.tid}"`:''}>Done</button><button class="ghost" data-a="five">Just 5 minutes</button>${foc}</div></div>`:`<div class="next"><div><div class="note">Everything on today's list is done</div><b class="nt">You did ${wins(cur)} things today. Rest counts too.</b></div></div>`;
+ $('next').innerHTML=n?`<div class="next"><div style="flex:1 1 240px"><div class="note">One small step at a time</div><b class="nt">${esc(n.t)}</b><div class="note">${esc(n.m)}</div></div><div class="row" style="margin:0"><button class="btn" data-a="${n.a}" data-id="${n.id}" ${n.tid?`data-tid="${n.tid}"`:''}>Done</button><button class="ghost" data-a="focusOpen">Focus with me</button><button class="ghost" data-a="five">Just 5 minutes</button>${foc}</div></div>`:`<div class="next"><div><div class="note">Everything on today's list is done</div><b class="nt">You did ${wins(cur)} things today. Rest counts too.</b></div></div>`;
  tick();
 }
 function drawArc(){
@@ -859,7 +840,8 @@ function stepsHtml(t){
  const sug=(SPLITS.find(s=>s[0].test(t.text))||SPLITS[SPLITS.length-1])[1];
  return `<li class="steps"><ul class="list">${L.map(s=>`<li class="item${s.done?' done':''}" style="grid-template-columns:minmax(0,1fr) auto"><button class="hit" data-a="step" data-tid="${t.id}" data-id="${s.id}" aria-pressed="${!!s.done}"><span class="chk"></span><span class="lbl">${esc(s.t)}</span></button><button class="x" data-a="stepDel" data-tid="${t.id}" data-id="${s.id}" aria-label="Remove step">×</button></li>`).join('')}</ul>
  ${L.length?'':`<div class="note" style="margin:4px 0">Tap to add suggested steps, or write your own:</div><div class="chips">${sug.map(s=>`<button class="chip" data-a="stepAdd" data-tid="${t.id}" data-v="${esc(s)}">+ ${esc(s)}</button>`).join('')}<button class="chip" data-a="stepAll" data-tid="${t.id}">Add all</button></div>`}
- <form class="row stepForm" data-tid="${t.id}" style="margin-top:8px"><input type="text" placeholder="A tiny next step" aria-label="New step" autocomplete="off"><button class="ghost">Add step</button></form></li>`;
+ <form class="row stepForm" data-tid="${t.id}" style="margin-top:8px"><input type="text" placeholder="A tiny next step" aria-label="New step" autocomplete="off"><button class="ghost">Add step</button></form>
+ <div class="note" style="margin:10px 0 4px">Not today? Move it to</div><div class="chips">${[1,2,3,4,5,6].map(n=>{const k=shift(cur,n);return `<button class="chip" data-a="tkMove" data-id="${t.id}" data-v="${k}">${n===1?'Tomorrow':dayLabel(k,{weekday:'short',day:'numeric'})}</button>`}).join('')}</div></li>`;
 }
 function renderTasks(){
  const d=get(cur),t=tasksFor(cur),hid=(d.tasks||[]).length-t.length,n=t.filter(x=>x.done).length;
@@ -900,7 +882,7 @@ function renderGarden(){
  const nextAt=i<4?stages[i+1][0]:100+fl*50,prevAt=i<4?stages[i][0]:100+(fl-1)*50;
  $('gdPts').textContent=p+(p===1?' point':' points');
  $('gdTitle').textContent=fl>1?`${fl} flowers and counting`:stages[i][1];
- $('gdNote').textContent=(fl>=9?'Your garden is in full bloom. ':`${nextAt-p} more done things until it grows again. `)+'It never wilts, even on days you rest.';
+ $('gdNote').textContent=(fl>=9?'Your garden is in full bloom. ':`${nextAt-p} more done ${nextAt-p===1?'thing':'things'} until it grows again. `)+'It never wilts, even on days you rest.';
  $('gdBar').style.width=Math.min(100,(p-prevAt)/Math.max(1,nextAt-prevAt)*100)+'%';
  const stem=[0,22,40,52,60][i];
  let o=`<ellipse cx="60" cy="132" rx="44" ry="6" fill="#000" opacity=".08"/><path d="M28 98h64l-8 34H36z" fill="#d9784f"/><rect x="24" y="90" width="72" height="12" rx="3" fill="#e88b62"/><ellipse cx="60" cy="92" rx="34" ry="4" fill="#7a4a35"/>`;
@@ -946,8 +928,8 @@ function renderFeelings(){
  $('emoN').textContent=E.length?E.length+(E.length===1?' check-in':' check-ins'):'';
  $('emoList').innerHTML=E.map(e=>{const C=CORE[e.core]||CORE.calm;return `<div class="emo"><span class="dot" style="--c:${C.c}"></span><div><b>${C.n}${e.feels?.length?' · '+esc(e.feels.join(', ')):''}</b><div class="note">${fmt(toM(e.t)??0)} · strength ${e.int}/5${e.help?.length?' · helped: '+esc(e.help.join(', ')):''}</div>${e.note?`<div>${esc(e.note)}</div>`:''}</div><button class="x" data-a="emoDel" data-id="${e.id}" aria-label="Remove">×</button></div>`}).join('')||'<p class="empty">No check-ins yet today.</p>';
  const hard=E.find(e=>['anxious','sad','angry'].includes(e.core)&&e.int>=4)||((d.stress||0)>=4?{core:'anxious'}:null);
- $('cope').innerHTML=hard?`<div class="head"><h2>A few things that can help right now</h2></div><div class="row" style="margin-top:0"><button class="btn" data-a="breathe">Breathe with me</button><button class="ghost" data-go="diary">Write it out</button><button class="ghost" data-a="focusWorry">Put it in the worry box</button></div><details style="margin-top:8px"><summary>5-4-3-2-1 grounding</summary><p>Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste. Go slowly.</p></details><p class="note">Feelings pass, even big ones. You don't have to fix it all right now.</p>`:`<div class="head"><h2>Kind reminder</h2></div><p style="margin:0">${esc(LINES[(parse(cur).getDate()+3)%LINES.length])} When things feel heavy, tap Breathe on Today or check in here.</p>`;
- renderWorries();drawEmoDonut();drawSpark();
+ $('cope').innerHTML=hard?`<div class="head"><h2>A few things that can help right now</h2></div><div class="row" style="margin-top:0"><button class="btn" data-a="breathe">Breathe with me</button><button class="ghost" data-go="diary">Write it out</button><button class="ghost" data-a="focusWorry">Put it in the worry box</button>${st().hard.length?'<button class="ghost" data-a="openHard">My hard-day plan</button>':''}</div><details style="margin-top:8px"><summary>5-4-3-2-1 grounding</summary><p>Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste. Go slowly.</p></details><p class="note">Feelings pass, even big ones. You don't have to fix it all right now.</p>`:`<div class="head"><h2>Kind reminder</h2></div><p style="margin:0">${esc(LINES[(parse(cur).getDate()+3)%LINES.length])} When things feel heavy, tap Breathe on Today or check in here.</p>`;
+ renderWorries();renderHard();renderPatterns();drawEmoDonut();drawSpark();
 }
 function renderWorries(){
  const W=st().worries,done=W.filter(w=>w.res),notH=done.filter(w=>w.res==='no').length;
@@ -1102,7 +1084,7 @@ function tick(){
  const F=st().focus,fe=$('fcount');if(F&&fe){const l=Math.max(0,Math.ceil((F.end-Date.now())/1000));fe.textContent=Math.floor(l/60)+':'+pad(l%60)+' left';if(!l){toast('5 minutes done. Nice start.');notify('5 minutes done','Nice start. Keep going or stop, both are fine.');renderNext()}}
  const T=st().timer,el=$('tick');if(!T||!el)return;const s=Math.floor((Date.now()-T.start)/1000);el.textContent=Math.floor(s/3600)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
 }
-setInterval(tick,1000);
+setInterval(()=>{tick();focusTick()},1000);
 const catOpts=sel=>CATS.map(c=>`<option value="${c[0]}"${c[0]===sel?' selected':''}>${c[1]}</option>`).join('');
 
 /* ---------- Profile (typed changes wait for Save) ---------- */
@@ -1130,7 +1112,7 @@ function renderProfile(){
  $('pinNote').textContent=st().pin?'A 4-digit PIN is set.':'Set a 4-digit PIN to keep your diary and feelings private.';
  $('pinRow').innerHTML=st().pin?`<button class="ghost" data-a="pinSet">Change PIN</button><button class="ghost" data-a="pinOff">Remove PIN</button>`:`<button class="btn" data-a="pinSet">Set a PIN</button>`;
  $('wipeBtn').textContent=wipeArmed?'Tap again to delete everything':'Delete all my data';
- setDirty(!!D);renderSync();
+ setDirty(!!D);
 }
 function saveSettings(){if(!D)return;['sleepGoal','waterGoal'].forEach(k=>{if(!(D[k]>0))D[k]=DEF[k]});S.settings=D;D=null;save('settings');setDirty(false);$('saveNote').textContent='Saved.';toast('Changes saved.');renderAll()}
 function discardSettings(){D=null;setDirty(false);renderAll()}
@@ -1174,6 +1156,89 @@ async function pinKey(v){
 }
 function checkLock(){if(st().pin&&st().lockMode==='app'&&!unlocked)askPin(null)}
 
+/* ---------- week ahead ---------- */
+function renderWeek(){
+ const ks=[1,2,3,4,5,6,7].map(n=>shift(cur,n));let total=0;
+ $('wkList').innerHTML=ks.map((k,i)=>{const T=(S.days[k]?.tasks||[]);total+=T.length;const names=T.slice(0,3).map(t=>esc(t.text)).join(', ')+(T.length>3?` +${T.length-3}`:'');
+  return `<button class="wrow" data-a="openDay" data-v="${k}"><b>${i===0?'Tomorrow':dayLabel(k,{weekday:'short',day:'numeric'})}</b><span class="tl${T.length?'':' free'}">${T.length?names:'Nothing planned'}</span><span class="tag" style="--c:${isWork(k)?CAT.work.col:'#22b0a0'}">${isWork(k)?'Work':'Off'}</span></button>`}).join('');
+ $('wkCount').textContent=total?total+(total===1?' thing planned':' things planned'):'';
+ const sel=$('wkDay'),prev=sel.value;sel.innerHTML=ks.map((k,i)=>`<option value="${k}">${i===0?'Tomorrow':dayLabel(k,{weekday:'long'})}</option>`).join('');if(ks.includes(prev))sel.value=prev;
+}
+/* ---------- hard days ---------- */
+function isHard(k){const d=S.days[k];if(!d||d.sample)return false;return (d.mood&&d.mood<=2)||(d.stress||0)>=4||!!d.low||(d.emo||[]).some(e=>['sad','anxious','angry'].includes(e.core)&&e.int>=4)}
+const HARDK=[['do','Things that help'],['talk','People I can message'],['say','Things to remember']];
+const HARDIDEAS=[['do','Drink a glass of water'],['do','Have a shower'],['do','Go outside for 5 minutes'],['do','Eat something simple'],['do','Put on a comfort show'],['talk','Text a friend'],['say','This feeling will pass'],['say','I have got through hard days before'],['say','Resting is not failing']];
+function renderHard(){
+ const H=st().hard;
+ $('hdList').innerHTML=H.length?HARDK.map(([k,n])=>{const L=H.filter(h=>h.k===k);return L.length?`<div class="hgroup"><h3>${n}</h3>${L.map(h=>`<div class="hitem"><span>${esc(h.t)}</span><button class="x" data-a="hdDel" data-id="${h.id}" aria-label="Remove">×</button></div>`).join('')}</div>`:''}).join(''):'<p class="empty">Nothing here yet. Tap an idea below or write your own.</p>';
+ const have=new Set(H.map(h=>h.t));
+ $('hdIdeas').innerHTML=HARDIDEAS.filter(i=>!have.has(i[1])).map(i=>`<button class="chip" data-a="hdIdea" data-k="${i[0]}" data-v="${esc(i[1])}">+ ${esc(i[1])}</button>`).join('');
+}
+/* ---------- mood patterns ---------- */
+function renderPatterns(){
+ const ks=[...Array(60)].map((_,i)=>shift(cur,-i)).filter(k=>S.days[k]&&!S.days[k].sample&&S.days[k].mood);
+ $('patN').textContent=ks.length?ks.length+' days with a mood':'';
+ if(ks.length<5){$('patList').innerHTML=`<p class="empty">Rate your mood on ${5-ks.length} more ${5-ks.length===1?'day':'days'} and your patterns show up here.</p>`;return}
+ const sg=st().sleepGoal*60,wg=st().waterGoal,M=st().meds;
+ const F=[[`Slept ${st().sleepGoal}h or more`,k=>{const m=sleepMin(S.days[k]);return m==null?null:m>=sg}],['Went for a walk or moved',k=>minutesBy(k).move>=15],[`Drank ${wg}+ glasses of water`,k=>(S.days[k].water||0)>=wg],['Did most of my morning routine',k=>routineDone(k)],['Wrote in my diary',k=>!!(S.days[k].journal||'').trim()],['Had fun or downtime',k=>minutesBy(k).fun>=30],['A day off work',k=>!isWork(k)]];
+ if(M.length)F.push(['Took all my medication',k=>M.every(m=>S.days[k].meds?.[m.id])]);
+ st().habits.forEach(h=>F.push([h.name,k=>!!S.days[k].habits?.[h.id]]));
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const R2=F.map(([n,f])=>{const yes=[],no=[];ks.forEach(k=>{const v=f(k);if(v===true)yes.push(S.days[k].mood);else if(v===false)no.push(S.days[k].mood)});return yes.length>=2&&no.length>=2?{n,d:avg(yes)-avg(no),c:yes.length}:null}).filter(Boolean).sort((a,b)=>b.d-a.d).slice(0,6);
+ $('patList').innerHTML=R2.length?R2.map(r=>{const w=Math.min(50,Math.abs(r.d)/2*50),pos=r.d>=0;const word=r.d>=.5?'Lifts your mood a lot':r.d>=.2?'Helps a little':r.d>-.2?'No clear difference':'Lower-mood days';
+  return `<div class="pat"><div><b>${esc(r.n)}</b><div class="note">${word} · ${r.c} ${r.c===1?'day':'days'}</div></div><div class="pbar"><i style="${pos?'left:50%':'right:50%'};width:${w}%;background:${pos?'var(--ok)':'#8c7aa8'}"></i></div></div>`}).join(''):'<p class="empty">Keep logging. Patterns need a mix of days with and without each thing.</p>';
+}
+/* ---------- focus companion ---------- */
+const FMSG=['I\'m right here with you.','Just this one thing.','If your mind wanders, that\'s okay. Come back gently.','You\'re doing it.','Halfway there.','Nearly there. Keep going.'];
+let fSetup={label:'',min:25,cat:'tasks'};
+function focusOpen(){const n=nextItem();fSetup={label:n?n.t:'',min:fSetup.min||25,cat:n&&n.a==='cl'?'clean':'tasks'};$('focus').classList.add('on');renderFocus()}
+function focusClose(){$('focus').classList.remove('on')}
+function renderFocus(){
+ const F=st().fs,b=$('fBody');if(!$('focus').classList.contains('on'))return;
+ if(!F){b.innerHTML=`<h1>Focus with me</h1><p class="note">I'll keep you company and keep time. You just do the one thing.</p>
+  <label class="lab" style="text-align:left;margin-top:16px">What are you working on?<input type="text" id="fLabel" value="${esc(fSetup.label)}" placeholder="One small thing" autocomplete="off"></label>
+  <div class="sub" style="text-align:left">How long?</div><div class="chips">${[10,15,25,45].map(m=>`<button class="chip" data-a="fMin" data-v="${m}" aria-pressed="${fSetup.min===m}">${m} min</button>`).join('')}</div>
+  <div class="sub" style="text-align:left">Counts as</div><select id="fCat" aria-label="Counts as" style="width:100%">${catOpts(fSetup.cat)}</select>
+  <button class="tog" data-a="fChime" aria-pressed="${!!st().chime}" style="margin-top:8px">Soft chime at the end<i></i></button>
+  <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" data-a="fStart">Start</button><button class="ghost" data-a="fClose">Not now</button></div>`;return}
+ const left=F.paused?F.end-F.paused:Math.max(0,F.end-Date.now()),tot=F.min*60000,p=1-left/tot,C=2*Math.PI*45;
+ if(left<=0&&!F.paused){b.innerHTML=`<h1>${F.brk?'Break\'s over':'You did it'}</h1><p class="fmsg" style="margin-top:12px">${F.brk?'Ready for another round, or done for now?':`You focused for ${F.min} minutes on ${esc(F.label||'your task')}.`}</p>
+  <div class="row" style="justify-content:center;margin-top:18px">${F.brk?'':'<button class="btn" data-a="fBreak">5-minute break</button>'}<button class="${F.brk?'btn':'ghost'}" data-a="fAgain">Another round</button><button class="ghost" data-a="fFinish">Finish</button></div>`;return}
+ const msg=F.brk?'Stretch, drink some water, look out of a window.':FMSG[p<.08?0:p<.3?1:p<.45?2:p<.55?4:p<.85?3:5];
+ if(!$('fTime')){b.innerHTML=`<div class="note">${F.brk?'Break':'Focusing on'}</div><h2 id="fLbl">${esc(F.brk?'Rest for a moment':F.label||'One small thing')}</h2>
+  <div class="fring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="color-mix(in srgb,var(--card) 70%,transparent)" stroke-width="6"/><circle id="fArc" cx="50" cy="50" r="45" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}"/></svg><div class="orb2"></div><div class="tm" id="fTime"></div></div>
+  <p class="fmsg" id="fMsg"></p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="fPause" id="fPauseB"></button><button class="ghost" data-a="fDone">${F.brk?'Skip break':'I\'m done'}</button><button class="ghost" data-a="fStop">Stop</button></div>`}
+ const s2=Math.ceil(left/1000);$('fTime').textContent=Math.floor(s2/60)+':'+pad(s2%60);
+ $('fArc').setAttribute('stroke-dashoffset',(C*p).toFixed(2));$('fMsg').textContent=F.paused?'Paused. Come back when you\'re ready.':msg;$('fPauseB').textContent=F.paused?'Resume':'Pause';
+}
+function chime(){if(!st().chime)return;try{const A=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;const t=A.currentTime+i*.28;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(A.destination);o.start(t);o.stop(t+1.7)});setTimeout(()=>A.close(),2600)}catch(e){}}
+function logFocus(F,mins){if(F.brk||mins<1)return;const k=F.day||today();mut(k).log.push({id:uid(),cat:F.cat||'tasks',min:mins,note:(F.label||'Focus')+' (focus)'});save(k)}
+function focusTick(){const F=st().fs;if(!F||F.paused)return;if(Date.now()>=F.end&&!F.rang){both(s=>s.fs.rang=true);save('settings');chime();notify(F.brk?'Break\'s over':'Focus done',F.brk?'Ready when you are.':'You focused for '+F.min+' minutes.');if(!$('focus').classList.contains('on')){$('focus').classList.add('on')}if(!F.brk)logFocus(F,F.min);$('fBody').innerHTML=''}renderFocus()}
+/* ---------- monthly summary ---------- */
+let repMonth=null;
+function renderReport(){
+ const base=repMonth||cur.slice(0,7),[y,m]=base.split('-').map(Number),first=new Date(y,m-1,1),n=new Date(y,m,0).getDate();
+ const ks=[...Array(n)].map((_,i)=>ymd(new Date(y,m-1,i+1))),real=ks.filter(k=>S.days[k]&&!S.days[k].sample);
+ const avg=a=>a.length?a.reduce((x,z)=>x+z,0)/a.length:null;
+ const md=real.map(k=>S.days[k].mood).filter(Boolean),sl=real.map(k=>sleepMin(S.days[k])).filter(Boolean),en=real.map(k=>S.days[k].energy).filter(Boolean),stv=real.map(k=>S.days[k].stress).filter(Boolean);
+ const M=st().meds,medDays=M.length?real.filter(k=>M.every(x=>S.days[k].meds?.[x.id])).length:null;
+ const pd=real.filter(k=>S.days[k].period>0),starts=periodStarts().filter(k=>k.startsWith(base));
+ const fe={},hp={},sy={};real.forEach(k=>{(S.days[k].emo||[]).forEach(e=>{fe[e.core]=(fe[e.core]||0)+1;(e.help||[]).forEach(h=>{if(h!=='Nothing yet')hp[h]=(hp[h]||0)+1})});(S.days[k].sym||[]).forEach(x=>sy[x]=(sy[x]||0)+1)});
+ const top=(o,f)=>Object.keys(o).sort((a,b)=>o[b]-o[a]).slice(0,3).map(k=>f(k)+' ('+o[k]+')').join(', ')||'–';
+ const sgN=sl.filter(x=>x>=st().sleepGoal*60).length;
+ const T=[[real.length+' of '+n,'days logged'],[md.length?MOODS[Math.round(avg(md))-1]:'–','average mood'],[md.length?md.filter(x=>x<=2).length+'':'–','low-mood days'],[sl.length?hm(avg(sl)):'–','average sleep'],[sl.length?sgN+' of '+sl.length:'–','nights at sleep goal'],[en.length?avg(en).toFixed(1)+' / 5':'–','average energy'],[stv.length?avg(stv).toFixed(1)+' / 5':'–','average stress']];
+ if(M.length)T.push([real.length?Math.round(medDays/real.length*100)+'%':'–','days all medication taken']);
+ if(st().showPeriod)T.push([pd.length+'',pd.length===1?'period day':'period days']);
+ const lead=(first.getDay()+6)%7,mn=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ $('report').innerHTML=`<div class="rep"><div class="row noprint" style="justify-content:space-between;margin:0 0 14px"><span class="row" style="margin:0"><button class="round" data-a="repMonth" data-v="-1" aria-label="Previous month">‹</button><button class="round" data-a="repMonth" data-v="1" aria-label="Next month">›</button></span><span class="row" style="margin:0"><button class="btn" data-a="repPrint">Print or save as PDF</button><button class="ghost" data-a="repClose">Close</button></span></div>
+ <h1>${esc(st().name?st().name+'’s month':'My month')}: ${mn}</h1><p class="note">From the Sunrise planner. Self-reported, for talking through with a doctor or therapist.</p>
+ <div class="rtiles">${T.map(t=>`<div class="tile"><b>${esc(t[0])}</b><span>${t[1]}</span></div>`).join('')}</div>
+ <div class="card"><h2 style="margin-bottom:10px">Mood each day</h2><div class="rcal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span style="background:none;aspect-ratio:auto">${d}</span>`).join('')}${'<span style="background:none"></span>'.repeat(lead)}${ks.map(k=>{const d=S.days[k],mo=d&&!d.sample?d.mood:null;return `<span class="${d&&!d.sample&&d.period>0?'pd':''}" style="${mo?`background:${MCOL[mo-1]};color:#1d1426`:''}">${+k.slice(8)}<small>${mo?MOODS[mo-1]:''}</small></span>`}).join('')}</div>
+ <div class="legend">${MOODS.map((x,i)=>`<span style="--c:${MCOL[i]}">${x}</span>`).join('')}${st().showPeriod?'<span style="--c:#e0457b">Pink dot: period</span>':''}</div></div>
+ <div class="card" style="margin-top:14px"><h2 style="margin-bottom:8px">Notes</h2><ul style="margin:0;padding-left:20px;line-height:1.9">
+ <li>Feelings checked in most: ${esc(top(fe,k=>CORE[k]?.n||k))}</li><li>What helped most: ${esc(top(hp,k=>k))}</li>${st().showPeriod?`<li>Period started: ${starts.length?starts.map(k=>dayLabel(k,{day:'numeric',month:'short'})).join(', '):'–'}. Common symptoms: ${esc(top(sy,k=>k))}</li>`:''}${M.length?`<li>Medication: ${esc(M.map(x=>x.name).join(', '))}</li>`:''}</ul></div></div>`;
+}
+
 function renderAll(){
  applyLook();renderShell();
  ({today:renderToday,tidy:renderTidy,feelings:renderFeelings,health:renderHealth,diary:renderDiary,stats:renderStats,profile:renderProfile})[view]();
@@ -1184,7 +1249,7 @@ let rq=0;const after=key=>{save(key);cancelAnimationFrame(rq);rq=requestAnimatio
 let bT=null;
 function breathe(on){const B=$('breath'),orb=$('orb'),txt=$('bText');clearInterval(bT);B.classList.toggle('on',on);if(!on)return;
  const Q=[['Breathe in',1],['Hold',1],['Breathe out',.55],['Hold',.55]];let i=0;const step=()=>{txt.textContent=Q[i][0];orb.style.transform='scale('+Q[i][1]+')';i=(i+1)%4};orb.style.transform='scale(.55)';setTimeout(step,60);bT=setInterval(step,4000);B.querySelector('button').focus()}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')breathe(false);if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){breathe(false);$('report').classList.remove('on');if(!st().fs)focusClose()}if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
 function taskDone(t){const s=t.steps||[];if(s.length)t.done=s.every(x=>x.done)}
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g&&!g.dataset.a){go(g.dataset.go);return}
@@ -1269,12 +1334,25 @@ document.addEventListener('click',e=>{
   case 'lockClose':$('lock').classList.remove('on');pinDone=null;break;
   case 'lockForgot':if(!b.dataset.armed){b.dataset.armed='1';$('lockMsg').textContent='To reset the PIN, your diary entries are deleted. Your plans and charts stay. Tap Forgot PIN again to do it.';break}
    delete b.dataset.armed;Object.keys(S.days).forEach(k=>{if(S.days[k].journal){S.days[k].journal='';save(k)}});both(s=>s.pin=null);save('settings');unlocked=true;$('lock').classList.remove('on');toast('PIN removed and diary cleared.');renderAll();break;
-  case 'syncOut':if(FB){SY.on=false;writeLocal();FB.signOut();toast('Signed out. Your data stays on this device.')}break;
-  case 'syncReset':syncAuth('reset');break;
-  case 'syncUp':syncAuth('up');break;
-  case 'syncResend':FB&&FB.resend().then(m=>{const x=$('syncErr');if(x)x.textContent=m||'Sent again. Check spam too.'});break;
-  case 'syncVerified':FB&&FB.refresh().then(ok=>{if(!ok){const x=$('syncErr');if(x)x.textContent='Not verified yet. Open the link in the email first.'}});break;
-  case 'syncRetry':FB&&FB.refresh();break;
+  case 'carry':{const y=shift(cur,-1),yd=mut(y),left=yd.tasks.filter(t=>!t.done);if(v==='bring'){const x=mut(cur);left.forEach(t=>x.tasks.push({...clone(t),id:uid()}));yd.tasks=yd.tasks.filter(t=>t.done);save(cur);toast('Brought over. Pick just one to start.')}else toast('Let go. Today is a fresh page.');yd.carried=true;save(y);renderAll();break}
+  case 'openHard':go('feelings');requestAnimationFrame(()=>$('hardCard').scrollIntoView({block:'start',behavior:'smooth'}));break;
+  case 'hdIdea':{const h={id:uid(),k:b.dataset.k,t:v};both(s=>s.hard.push(clone(h)));after('settings');break}
+  case 'hdDel':both(s=>s.hard=s.hard.filter(h=>h.id!==id));after('settings');break;
+  case 'tkMove':{const x=d(),t=x.tasks.find(t=>t.id===id);if(t){x.tasks=x.tasks.filter(q=>q.id!==id);mut(v).tasks.push({...t,done:false});save(v);openSteps=null;after(cur);toast('Moved to '+dayLabel(v,{weekday:'long'})+'. One less thing today.')}break}
+  case 'focusOpen':focusOpen();break;
+  case 'fClose':focusClose();break;
+  case 'fMin':fSetup.min=+v;fSetup.label=$('fLabel').value;fSetup.cat=$('fCat').value;renderFocus();break;
+  case 'fChime':{fSetup.label=$('fLabel')?.value??fSetup.label;fSetup.cat=$('fCat')?.value||fSetup.cat;const nv=!st().chime;both(s=>s.chime=nv);save('settings');renderFocus();break}
+  case 'fStart':{const F={label:$('fLabel').value.trim(),min:fSetup.min,cat:$('fCat').value,start:Date.now(),end:Date.now()+fSetup.min*60000,day:cur};fSetup.label=F.label;fSetup.cat=F.cat;both(s=>s.fs=clone(F));save('settings');$('fBody').innerHTML='';renderFocus();break}
+  case 'fPause':{const F=st().fs;if(!F)break;if(F.paused){const sh=Date.now()-F.paused;both(s=>{s.fs.end+=sh;s.fs.paused=null})}else{const t=Date.now();both(s=>s.fs.paused=t)}save('settings');renderFocus();break}
+  case 'fDone':case 'fStop':{const F=st().fs;if(!F)break;if(a==='fDone'&&!F.brk)logFocus(F,Math.round(((F.paused||Date.now())-F.start)/60000));both(s=>delete s.fs);save('settings');$('fBody').innerHTML='';if(a==='fDone'&&!F.brk){toast('Nice work. That counts.');focusClose();renderAll()}else renderFocus();break}
+  case 'fBreak':{const F={label:'Break',min:5,brk:true,start:Date.now(),end:Date.now()+300000,day:cur};both(s=>s.fs=clone(F));save('settings');$('fBody').innerHTML='';renderFocus();break}
+  case 'fAgain':{const F={label:fSetup.label,min:fSetup.min,cat:fSetup.cat,start:Date.now(),end:Date.now()+fSetup.min*60000,day:cur};both(s=>s.fs=clone(F));save('settings');$('fBody').innerHTML='';renderFocus();break}
+  case 'fFinish':both(s=>delete s.fs);save('settings');$('fBody').innerHTML='';focusClose();renderAll();toast('Well done today.');break;
+  case 'report':repMonth=cur.slice(0,7);renderReport();$('report').classList.add('on');$('report').scrollTop=0;break;
+  case 'repMonth':{const[y,m]=(repMonth||cur.slice(0,7)).split('-').map(Number),dt=new Date(y,m-1+(+v),1);repMonth=dt.getFullYear()+'-'+pad(dt.getMonth()+1);renderReport();break}
+  case 'repPrint':window.print();break;
+  case 'repClose':$('report').classList.remove('on');break;
   case 'copyBackup':{const txt=JSON.stringify({app:'sunrise-planner',v:2,settings:S.settings,days:Object.fromEntries(Object.entries(S.days).filter(([,x])=>!x.sample))});
    (navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Backup copied. Paste it somewhere safe.'),()=>{$('restoreTxt').value=txt;$('restoreTxt').closest('details').open=true;toast('Copy the text in the box below.')});break}
   case 'restore':{try{const o=JSON.parse($('restoreTxt').value);if(!o||!o.settings||!o.days)throw 0;S.settings=fill(o.settings);S.days=o.days;D=null;setDirty(false);save('settings');Object.keys(S.days).forEach(save);renderAll();toast('Backup restored.')}catch(e){toast('That doesn\'t look like a backup.')}break}
@@ -1288,6 +1366,7 @@ document.addEventListener('input',e=>{
  const t=e.target,f=t.dataset.f,s=t.dataset.s;
  if(t.id==='eint'){emoDraft.int=+t.value;$('eintV').textContent=t.value;return}
  if(t.id==='enote'){emoDraft.note=t.value;return}
+ if(t.id==='fLabel'){fSetup.label=t.value;return}
  if(t.id==='dySearch'){dyQuery=t.value;renderDiaryList();return}
  if(t.dataset.rte){edit();const x=D[rtTab].find(r=>r.id===t.dataset.id);if(x){if(t.dataset.rte==='off')x.off=Math.max(0,+t.value||0);else x.t=t.value}return}
  if(f){const x=mut(cur);
@@ -1306,7 +1385,8 @@ document.addEventListener('change',e=>{
  if(t.dataset.a2==='mdTime'&&t.value){both(s=>{const m=s.meds.find(m=>m.id===t.dataset.id);if(m)m.time=t.value});after('settings')}
 });
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList.contains('stepForm'))return;e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim();if(!v)return;const t=mut(cur).tasks.find(t=>t.id===f.dataset.tid);if(t){t.steps=t.steps||[];t.steps.push({id:uid(),t:v,done:false});t.done=false;save(cur);renderTasks();document.querySelector(`.stepForm[data-tid="${t.id}"] input`)?.focus()}});
-document.addEventListener('submit',e=>{if(e.target.id==='syncForm'){e.preventDefault();syncAuth('in')}});
+$('wkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('wkText').value.trim(),k=$('wkDay').value;if(!v||!k)return;mut(k).tasks.push({id:uid(),text:v,cat:'tasks',min:0,done:false});save(k);$('wkText').value='';renderWeek();toast('Added to '+dayLabel(k,{weekday:'long'})+'.')});
+$('hdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hdText').value.trim();if(!v)return;const h={id:uid(),k:$('hdKind').value,t:v};both(s=>s.hard.push(clone(h)));$('hdText').value='';after('settings')});
 $('tkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('tkText').value.trim();if(!v)return;mut(cur).tasks.push({id:uid(),text:v,cat:$('tkCat').value,min:+$('tkMin').value||0,done:false});$('tkText').value='';$('tkMin').value='';after(cur);$('tkText').focus()});
 $('hbForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hbText').value.trim();if(!v)return;const h={id:uid(),name:v};both(s=>s.habits.push(clone(h)));$('hbText').value='';after('settings')});
 $('lgForm').addEventListener('submit',e=>{e.preventDefault();const m=+$('lgMin').value;if(!(m>0))return;mut(cur).log.push({id:uid(),cat:$('lgCat').value,min:m,note:$('lgNote').value.trim(),amt:+$('lgAmt').value||0});['lgMin','lgNote','lgAmt'].forEach(i=>$(i).value='');after(cur);toast('Logged.')});
@@ -1322,14 +1402,14 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==view
 addEventListener('beforeunload',e=>{if(D){e.preventDefault();e.returnValue=''}});
 const h0=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h0)&&!(h0==='diary'&&st().pin&&st().lockMode==='diary')?h0:'today';
 renderAll();checkLock();
+if(st().fs){$('focus').classList.add('on');renderFocus()}
 let rT=null;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>{if(view==='today')drawArc();if(view==='stats'){drawDonut();drawRings()}if(view==='feelings'){drawEmoDonut();drawSpark()}},60)});
 ['arcFig','donut','emoDonut','moodSpark'].forEach(i=>ro.observe($(i).parentElement));
 setInterval(()=>{if(view==='today'&&!document.hidden)drawArc()},60000);
 let lastToday=today();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=today();if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t;renderAll()}checkReminders()});
 if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 checkReminders();
-(window.requestIdleCallback||setTimeout)(startSync);
-addEventListener('online',syncShow);addEventListener('offline',syncShow);
+(window.requestIdleCallback||setTimeout)(connect);
 }
 </script>
 </body>
