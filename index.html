@@ -377,6 +377,44 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 .agm .agf{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:6px 14px;border-radius:16px;background:var(--soft)}
 .agm .agf svg{width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
 .scAdd{background:var(--grad)}
+
+/* ---- journal graph ---- */
+.jn{--paper:light-dark(#fbf6ec,#1e1823);--pen:light-dark(#2d2430,#e9dfe6);background:radial-gradient(circle,color-mix(in srgb,var(--pen) 22%,transparent) .9px,transparent 1.3px) 0 0/14px 14px,var(--paper)}
+.jn .head h2{letter-spacing:.02em}
+.jnM{font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--pen);padding:0 6px;background:linear-gradient(transparent 52%,color-mix(in srgb,var(--acc) 38%,transparent) 52% 90%,transparent 90%)}
+.jnSeg{margin:2px 0 8px}.jnSeg button{min-height:34px;padding:0 12px;font-size:13.5px}
+#jnBody{position:relative}#jnBody svg{display:block;width:100%;overflow:visible}
+#jnBody text{fill:var(--pen);stroke:none}
+.jt{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.jn .note{margin:6px 0 0}
+/* ---- schedule timeline ---- */
+.agenda{position:relative}.agenda .agr{column-gap:20px}
+.agenda::before{content:"";position:absolute;left:calc(4.6em + 9px);top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--line)}
+.agr{position:relative}
+.agr.ab::before,.agr.agm::before{content:"";position:absolute;z-index:1;left:calc(4.6em + 5px);top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--c,var(--acc));box-shadow:0 0 0 3px var(--card)}
+.agr.ab.in::before{width:6px;height:6px;margin-top:-3px;left:calc(4.6em + 7px)}
+.agc{background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 4px 0 0 var(--c)}
+.agc.now{background:color-mix(in srgb,var(--c) 15%,var(--card));box-shadow:inset 4px 0 0 var(--c),0 10px 26px -16px var(--c)}
+.agg .agf{border-left:0;margin-left:0;padding-left:14px}
+.agm .agf{background:none;padding-left:14px}
+.agnow .agt{color:var(--acc)}
+.agnl{display:flex;align-items:center;gap:8px;min-height:26px}.agnl span{font-size:11.5px;font-weight:900;color:#fff;background:var(--acc);border-radius:999px;padding:1px 9px;text-transform:uppercase;letter-spacing:.06em}.agnl::after{content:"";flex:1;height:2px;background:var(--acc);border-radius:2px;opacity:.7}
+.agr.agnow::before{content:"";position:absolute;z-index:1;left:calc(4.6em + 4px);top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,var(--card))}
+@container (max-width:520px){.agenda .agr{column-gap:18px}.agenda::before{left:calc(3.7em + 8px)}.agr.ab::before,.agr.agm::before{left:calc(3.7em + 4px)}.agr.ab.in::before{left:calc(3.7em + 6px)}.agr.agnow::before{left:calc(3.7em + 3px)}}
+/* ---- task edit ---- */
+.ted{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}.ted svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+button.tag{cursor:pointer;color:inherit;min-height:30px}
+.done .est{text-decoration:none;display:block}.scw>div>span{white-space:nowrap;font-size:11px}.tegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.tegrid{grid-template-columns:1fr}}
+.chips.sm .chip{min-height:34px;padding:0 11px;font-size:13.5px}
+/* ---- screen time ---- */
+.scrBig{font-size:44px;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.scrApps .chip{display:inline-flex;align-items:center;gap:6px}.scrApps .chip i,.scrL i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.scrL{display:grid;gap:6px;list-style:none;margin:0;padding:0}.scrL li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:40px;border-bottom:1px solid var(--line)}.scrL b{font-weight:800}.scrL small{color:var(--mute);font-weight:700}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13.5px;font-weight:700;margin:6px 0}.hb .bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.hb .bar i{display:block;height:100%;border-radius:6px;background:var(--c)}.hb span:last-child{text-align:right}
+.scw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:170px;margin:10px 0 4px}.scw>div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:12px;font-weight:700;color:var(--mute)}
+.scw .stk{width:min(36px,80%);display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;background:var(--soft);min-height:3px}.scw .stk i{display:block;background:var(--c)}.scw .cur{color:var(--ink);font-weight:900}
+.scw .lim{position:absolute}
+.scrRun{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--soft);margin-top:12px}
 /* ---- sheet ---- */
 #sheet{position:fixed;inset:0;z-index:25;display:none}
 #sheet.on{display:block}
@@ -599,7 +637,12 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
      <div class="tiles2" id="todayTiles"></div>
      <div id="next"></div>
      <div id="banners"></div>
-     <div class="fig" id="arcFig"><svg id="arc" role="img" aria-label="Your day from wake to bed"></svg></div>
+    </div>
+    <div class="card span jn" id="jnCard">
+     <div class="head"><h2><i class="ic" style="--c:#e0457b"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/></svg></i>My month</h2><span class="jnM" id="jnM"></span></div>
+     <div class="seg jnSeg" id="jnSeg"></div>
+     <div id="jnBody"></div>
+     <p class="note" id="jnNote"></p>
     </div>
     <div class="card span" id="survCard" hidden></div>
     <div class="card span" id="cbCard" hidden></div>
@@ -871,6 +914,16 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
     <div class="card span" id="wcPay"></div>
    </div>
   </section>
+  <section class="view" data-v="screen">
+   <div class="grid g2">
+    <div class="card span" id="scrHero" style="background:linear-gradient(160deg,var(--dawn1),var(--dawn2));border:0"></div>
+    <div class="card" id="scrLog"></div>
+    <div class="card" id="scrToday"></div>
+    <div class="card span" id="scrWeek"></div>
+    <div class="card" id="scrTips"></div>
+    <div class="card" id="scrSet"></div>
+   </div>
+  </section>
   <section class="view" data-v="profile">
    <div class="grid g2">
     <div class="card">
@@ -888,7 +941,7 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
      <div class="seg" id="clockSeg"></div>
      <div class="sub">Gentle options</div>
      <button class="tog" data-a="tog" data-k="hideScores" id="t-hideScores">Hide percentages and scores<i></i></button>
-     <button class="tog" data-a="tog" data-k="showSun" id="t-showSun">Show the sun arc on Today<i></i></button>
+     <button class="tog" data-a="tog" data-k="showSun" id="t-showSun">Show the month graph on Today<i></i></button>
      <button class="tog" data-a="tog" data-k="showIdeas" id="t-showIdeas">Suggest task ideas<i></i></button>
      <button class="tog" data-a="tog" data-k="showPeriod" id="t-showPeriod">Track my period<i></i></button>
      <button class="tog" data-a="tog" data-k="showEnergy" id="t-showEnergy">Energy budget on my tasks<i></i></button>
@@ -991,7 +1044,7 @@ const FREQ=[['daily','Every day'],...WD.map((d,i)=>[String(i),'Every '+d])];
 const LINES=['Small steps still move you forward.','Do the first thing. The rest gets easier.','You only have to win the next hour.','Progress, not perfection.','Make the bed, and you have already done one thing.','Rest is part of the plan too.','Be as kind to yourself as you are to your friends.'];
 const PROMPTS=['What took up most of your head space today?','One thing I handled better than I expected:','What drained me today, and what gave me energy?','If today had a title, what would it be?','What do I need more of this week?','Something small that made me smile:','What would I tell a friend who had my day?','What can I let go of tonight?','What am I looking forward to?','Where did I feel most like myself today?'];
 const SPLITS=[[/dish|wash up|washing up/i,['Run some hot water','Wash 5 things','Wash 5 more','Leave the rest to soak']],[/shower|bath|wash (me|my|hair)|hair/i,['Walk to the bathroom','Turn the water on','Wash just the basics','Dry off and put on something comfy']],[/clean|tidy|room|hoover|vacuum/i,['Set a 10-minute timer','Pick up clothes','Bin any rubbish','Clear one surface','Put things back where they live']],[/email|message|reply|text|inbox/i,['Open the app','Reply to the easiest one first','Answer one more','Archive the rest for later']],[/call|phone|appointment|book|doctor|dentist/i,['Find the number or website','Write what you need in one line','Call or book (it can be short)','Write down what they said']],[/bill|pay|tax|form|admin|bank|letter/i,['Find the letter or login','Open it, just look','Do the first bit','Save, send or pay']],[/laundry|wash|clothes/i,['Gather clothes into the basket','Start the machine','Hang or dry them','Fold and put away']],[/study|homework|assignment|essay|revise|exam/i,['Open the file','Read the task again','Write 3 bullet points','Work for 15 minutes']],[/report|project|presentation|slides|code|write|work/i,['Open the file','Write one messy first line','Work for 10 minutes','Note where you stopped']],[/cook|meal|dinner|lunch|breakfast/i,['Choose what to make','Get ingredients out','Cook','Wash up as you go']],[/shop|groceries|errand/i,['Write the list','Get bags and keys','Go','Put the shopping away']],[/exercise|gym|walk|run|workout|yoga|stretch/i,['Put on comfy shoes','Step outside or start a video','Move for 5 minutes','Keep going if it feels okay']],[/.*/,['Get what you need ready','Do just the first 2 minutes','Decide the next tiny step','Keep going or stop, both are fine']]];
-const VIEWS=[['today','Today','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['work','Work','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/>'],['tidy','Tidy','<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],['feelings','Feelings','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],['health','Health','<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.3 8.2l4.9 7"/>'],['diary','Diary','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'],['stats','Stats','<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
+const VIEWS=[['today','Today','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['work','Work','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/>'],['tidy','Tidy','<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],['feelings','Feelings','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],['health','Health','<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.3 8.2l4.9 7"/>'],['diary','Diary','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'],['stats','Stats','<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],['screen','Screen time','<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>'],['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1194,7 +1247,7 @@ function renderShell(){
  if(lastNav!==view){lastNav=view;
   const icon=v=>`<svg viewBox="0 0 24 24">${v[2]}</svg>`;
   $('sideNav').innerHTML=VIEWS.map(v=>`<button class="nav" data-go="${v[0]}" ${view===v[0]?'aria-current="page"':''}>${icon(v)}${v[1]}</button>`).join('');
-  $('tabbar').innerHTML=VIEWS.filter(v=>v[0]!=='profile').map(v=>`<button class="tab" data-go="${v[0]}" ${view===v[0]?'aria-current="page"':''}>${icon(v)}${v[1]}</button>`).join('');
+  $('tabbar').innerHTML=VIEWS.filter(v=>v[0]!=='profile'&&v[0]!=='screen').map(v=>`<button class="tab" data-go="${v[0]}" ${view===v[0]?'aria-current="page"':''}>${icon(v)}${v[1]}</button>`).join('');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
  }
  const n=st().name.trim();
@@ -1226,6 +1279,7 @@ function renderToday(){
  if(blocksFor(cur).some(b=>b.cat==='work'&&jobOf(b)?.mode==='hybrid'))p+=`<button class="pill" data-a="officeDay" aria-pressed="${!!d.office}">${d.office?'Office day':'Working from home'} · switch</button>`;
  if(isT&&now>=bd-150&&!st().sleepAt)p+=`<button class="pill" data-a="wind">Wind down</button>`;
  p+=`<button class="pill" data-a="low" aria-pressed="${!!d.low}">${d.low?'Low-energy day on':'Low-energy day'}</button>`;
+ if(st().scrT&&isT)p+=`<button class="pill" data-a="scrStop" style="background:#e0607e;color:#fff;border-color:transparent">On ${esc(sApp(st().scrT.app)[1])} · stop</button>`;
  p+=`<button class="pill" data-a="help" style="background:color-mix(in srgb,#8c7aa8 22%,var(--card))">I'm struggling</button><button class="pill" data-a="glance">Glance</button>`;
  const c=wins(cur);if(c)p+=`<span class="pill">${c} ${c===1?'thing':'things'} done</span>`;
  if(survOn())p=`<span class="pill">Survival mode · day ${diff(st().survival.since,today())+1}</span><button class="pill" data-a="breathe">Breathe</button><button class="pill" data-a="ground">Ground me</button>`+(c?`<span class="pill">${c} ${c===1?'thing':'things'} done</span>`:'');
@@ -1247,9 +1301,9 @@ function renderToday(){
  if(d.dump&&!d.dumpSeen)b+=`<div class="banner"><span>Note from last night: ${esc(d.dump)}</span><button class="ghost" data-a="dumpOk">Got it</button></div>`;
  $('banners').innerHTML=b;
  $('clearSample2').style.display=samples?'':'none';
- $('arcFig').style.display=st().showSun&&!sv?'':'none';$('why').hidden=sv;
+ $('jnCard').style.display=st().showSun&&!sv?'':'none';$('why').hidden=sv;
  renderSurv();renderCb();renderCare();renderTimes();
- {const H=st().hideC||{};['careCard','schedCard','rtCard','tkCard','hbCard','wkCard','sleepCard','waterCard','gdCard','gsCard'].forEach(i=>$(i)?.classList.toggle('hidc',!!H[i]&&!sv))}
+ {const H=st().hideC||{};['careCard','jnCard','schedCard','rtCard','tkCard','hbCard','wkCard','sleepCard','waterCard','gdCard','gsCard'].forEach(i=>$(i)?.classList.toggle('hidc',!!H[i]&&!sv))}
  renderTiles();renderTB();renderSetup();renderNext();renderSchedule();renderRoutine();renderTasks();renderWeek();renderHabits();renderSleep();renderGarden();drawArc();
 }
 function nextItem(){
@@ -1323,26 +1377,68 @@ function renderNext(){
  $('next').innerHTML=n?`<div class="next"><div style="flex:1 1 240px"><div class="note">One small step at a time</div><b class="nt">${esc(n.t)}</b><div class="note">${esc(n.m)}</div></div><div class="row" style="margin:0"><button class="btn" data-a="${n.a}" data-id="${n.id}" ${n.tid?`data-tid="${n.tid}"`:''}>Done</button><button class="ghost" data-a="focusOpen">Focus with me</button><button class="ghost" data-a="five">Just 5 minutes</button>${foc}</div></div>`:`<div class="next"><div><div class="note">Everything on today's list is done</div><b class="nt">You did ${wins(cur)} things today. Rest counts too.</b></div></div>`;
  tick();
 }
+const SAPPS=[['tiktok','TikTok','#25b9c4'],['insta','Instagram','#d9468f'],['yt','YouTube','#e5322d'],['reddit','Reddit','#ff6a2b'],['x','X','#5b6470'],['fb','Facebook','#3b6fd8'],['snap','Snapchat','#e0b800'],['games','Games','#7b5cd6'],['tv','TV and streaming','#a3243b'],['other','Other','#a89aa6']];
+const sApps=()=>SAPPS.concat((st().scrApps||[]).map(a=>[a.id,a.name,a.col||'#b07cc6']));
+const sApp=id=>sApps().find(a=>a[0]===id)||[id,'App','#a89aa6'];
+const scrTot=k=>(S.days[k]?.scr||[]).reduce((a,e)=>a+(+e.min||0),0);
+const scrBy=k=>{const o={};(S.days[k]?.scr||[]).forEach(e=>o[e.app]=(o[e.app]||0)+(+e.min||0));return o};
+function jnDays(){const W=$('jnBody').clientWidth||360;if(W>=600){const p=parse(cur),y=p.getFullYear(),m=p.getMonth(),n=new Date(y,m+1,0).getDate(),f=shift(cur,1-p.getDate());return [...Array(n)].map((_,i)=>shift(f,i))}return [...Array(14)].map((_,i)=>shift(cur,i-13))}
+function jnBars(k,mode){const T=today();if(k>T)return {};const d=S.days[k];
+ if(mode==='scr')return scrBy(k);
+ if(mode==='time'){const o={};(d?.log||[]).forEach(e=>o[e.cat]=(o[e.cat]||0)+(+e.min||0));return o}
+ const o={},now=k===T?nowPM():1e9;blocksFor(k).forEach(b=>{const sp=spanOf(b);if(!sp||sp[0]>=now)return;const m=Math.min(sp[1],now)-sp[0];if(m>0)o[b.cat]=(o[b.cat]||0)+m});return o}
 function drawArc(){
- const s=$('arc'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const wake=wakeFor(cur),bed=bedFor(cur),BL=sortedBlocks(blocksFor(cur).filter(jobVis)).map(b=>({b,sp:spanOf(b)})).filter(x=>x.sp);
- const lanes=[];BL.forEach(x=>{let i=0;while(lanes[i]!=null&&lanes[i]>x.sp[0])i++;lanes[i]=x.sp[1];x.lane=Math.min(i,2)});
- const A=Math.min(wake,...BL.map(x=>x.sp[0]))-40,B=Math.max(bed,...BL.map(x=>x.sp[1]))+40,x=m=>16+(Math.min(Math.max(m,A),B)-A)/(B-A)*(W-32),base=H-34;
- const x1=x(wake),x2=x(bed),peak=base-(H-64);
- let o=`<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>`;
- o+=`<path d="M${x1} ${base} C ${x1+(x2-x1)*.2} ${peak} ${x2-(x2-x1)*.2} ${peak} ${x2} ${base}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="3 6" opacity=".7"/>`;
- BL.forEach(({b,sp,lane})=>{const y=base-14-lane*17,w2=Math.max(4,x(sp[1])-x(sp[0]));o+=`<rect x="${x(sp[0])}" y="${y}" width="${w2}" height="13" rx="6.5" fill="${CAT[b.cat]?.col||'#999'}" opacity="${blockPast(cur,b)?.55:.9}"><title>${esc(b.label)} ${fmt(sp[0])}–${fmt(sp[1])}</title></rect>`;if(w2>64&&lane===0)o+=`<text x="${x(sp[0])+w2/2}" y="${y-6}" text-anchor="middle" style="font-size:12px">${esc(b.label.length>16?b.label.slice(0,15)+'…':b.label)}</text>`});
- o+=`<line x1="10" x2="${W-10}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-opacity=".25"/>`;
- const d=get(cur);routineFor(cur).forEach(r=>{o+=`<circle cx="${x(wake+r.off)}" cy="${base}" r="4.5" fill="${d.routine?.[r.id]?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2"/>`});
- const step=W<520?360:180;for(let m=Math.ceil(A/step)*step;m<=B;m+=step)if(Math.abs(x(m)-x1)>60&&Math.abs(x(m)-x2)>75)o+=`<text x="${x(m)}" y="${H-10}" text-anchor="middle" fill-opacity=".7">${fmt(m)}</text>`;
- const nm=nowPM(),isT=today()===cur,night=isT&&(nm>bed-60||nm<wake);let sm=(isT&&nm>=wake&&nm<=bed)?nm:(isT&&nm>bed?bed:(isT?wake:(wake+bed)/2));
- const t=(sm-wake)/(bed-wake),bz=(p0,p1,p2,p3)=>(1-t)**3*p0+3*(1-t)**2*t*p1+3*(1-t)*t*t*p2+t**3*p3;
- const sx=bz(x1,x1+(x2-x1)*.2,x2-(x2-x1)*.2,x2),sy=bz(base,peak,peak,base);
- if(night)o+=`<circle cx="${sx}" cy="${sy}" r="26" fill="#c9c2ff" opacity=".22"/><circle cx="${sx}" cy="${sy}" r="16" fill="#f4f0ff"/><circle cx="${sx+7}" cy="${sy-5}" r="14" fill="var(--h2)"/>`;
- else o+=`<circle cx="${sx}" cy="${sy}" r="30" fill="#ffd86b" opacity=".25"/><circle cx="${sx}" cy="${sy}" r="19" fill="url(#sun)"/>`;
- o+=`<text x="${Math.max(x1,44)}" y="${base+20}" text-anchor="middle">Wake ${fmt(wake)}</text>`;
- o+=`<text x="${Math.min(x2,W-44)}" y="${base+20}" text-anchor="middle">Bed ${fmt(bed)}</text>`;
- s.innerHTML=o;
+ const el=$('jnBody'),W=el.clientWidth;if(!W||view!=='today')return;
+ const K=jnDays(),T=today(),n=K.length,LW=W<480?100:128,R=8,cw=(W-LW-R)/n,ch=Math.min(cw,18);
+ const s=st(),H0=s.habits.slice(0,5),meds=s.meds;
+ const rows=[...H0.map(h=>[h.name,'#e8879a',k=>!!S.days[k]?.habits?.[h.id]]),['Wake routine','#f2a25c',k=>routineDone(k)],['Water goal','#6aaee0',k=>(S.days[k]?.water||0)>=s.waterGoal]];
+ if(meds.length)rows.push(['Medication','#6cc3a6',k=>meds.every(m=>S.days[k]?.meds?.[m.id])]);
+ rows.push(['Mood logged','#b49ad8',k=>!!S.days[k]?.mood]);
+ const anyS=K.some(k=>S.days[k]?.scr?.length),anyL=K.some(k=>S.days[k]?.log?.length);
+ const mode=s.jnBar||(anyS?'scr':anyL?'time':'plan');
+ $('jnSeg').innerHTML=[['scr','Screen time'],['time','Time logged'],['plan','My schedule']].map(t=>`<button data-a="jnBar" data-v="${t[0]}" aria-pressed="${mode===t[0]}">${t[1]}</button>`).join('');
+ $('jnM').textContent=n>14?dayLabel(cur,{month:'long'}):'Last 2 weeks';
+ const X=i=>LW+i*cw,cx=i=>LW+(i+.5)*cw,lbl=(t,x,y,c)=>`<circle cx="${x-4}" cy="${y-3.2}" r="3.6" fill="${c}" opacity=".8"/><text class="jt" x="${x-11}" y="${y}" text-anchor="end">${esc(t.length>12?t.slice(0,11)+'…':t)}</text>`;
+ const pen='var(--pen)';let o='',y=0;
+ const nums=y0=>K.map((k,i)=>`<text x="${cx(i)}" y="${y0}" text-anchor="middle" style="font-size:${cw<14?8:9.5}px;font-weight:${k===T?900:600}" ${k>T?'fill-opacity=".45"':''}>${parse(k).getDate()}</text>`).join('');
+ // today highlighter
+ const ti=K.indexOf(cur);
+ // 1) habit tracker
+ y=12;o+=nums(y);y+=6;const gy=y,gh=rows.length*ch;
+ if(ti>=0)o+=`<rect x="${X(ti)}" y="${gy}" width="${cw}" height="${gh}" fill="var(--acc)" opacity=".1"/>`;
+ rows.forEach((r,ri)=>{const yy=gy+ri*ch;o+=lbl(r[0],LW,yy+ch/2+3.5,r[1]);K.forEach((k,i)=>{if(k<=T&&r[2](k))o+=`<circle cx="${cx(i)}" cy="${yy+ch/2}" r="${Math.min(cw,ch)*.32}" fill="${r[1]}" opacity=".85"/>`})});
+ for(let i=0;i<=rows.length;i++)o+=`<line x1="${LW}" x2="${LW+n*cw}" y1="${gy+i*ch}" y2="${gy+i*ch}" stroke="${pen}" stroke-opacity=".55" stroke-width="1"/>`;
+ for(let i=0;i<=n;i++)o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${gy}" y2="${gy+gh}" stroke="${pen}" stroke-opacity=".55" stroke-width="1"/>`;
+ y=gy+gh+26;
+ // 2) bars
+ const BD=K.map(k=>jnBars(k,mode)),tot=BD.map(b=>Object.values(b).reduce((a,c)=>a+c,0)),mx=Math.max(60,...tot),stepH=mx>480?120:mx>180?60:30,top=Math.ceil(mx/stepH)*stepH,bh=118,by=y+bh;
+ const colOf=c=>mode==='scr'?sApp(c)[2]:(CAT[c]?.col||'#999'),nameOf=c=>mode==='scr'?sApp(c)[1]:(CAT[c]?.name||c);
+ const keys={};BD.forEach(b=>Object.entries(b).forEach(([c,m])=>keys[c]=(keys[c]||0)+m));const KS=Object.keys(keys).sort((a,b)=>keys[b]-keys[a]);
+ o+=nums(y-8);
+ if(ti>=0)o+=`<rect x="${X(ti)}" y="${y}" width="${cw}" height="${bh}" fill="var(--acc)" opacity=".08"/>`;
+ for(let v=stepH;v<=top;v+=stepH){const yy=by-v/top*bh;o+=`<line x1="${LW}" x2="${LW+n*cw}" y1="${yy}" y2="${yy}" stroke="${pen}" stroke-opacity=".18" stroke-dasharray="1 5"/><text x="${LW-3}" y="${yy+3}" text-anchor="end" style="font-size:8.5px" fill-opacity=".7">${v%60?hm(v):v/60+'h'}</text>`}
+ const bw=Math.max(3,cw*.62);
+ BD.forEach((b,i)=>{let acc=0;KS.forEach(c=>{const m=b[c];if(!m)return;const h2=m/top*bh;o+=`<rect x="${cx(i)-bw/2}" y="${by-acc-h2}" width="${bw}" height="${Math.max(1,h2-.6)}" rx="1.2" fill="${colOf(c)}" opacity=".72"><title>${esc(nameOf(c))} ${hm(m)} · ${dayLabel(K[i],{weekday:'short',day:'numeric'})}</title></rect>`;acc+=h2})});
+ o+=`<line x1="${LW}" x2="${LW+n*cw}" y1="${by}" y2="${by}" stroke="${pen}" stroke-opacity=".7"/>`;
+ KS.slice(0,6).forEach((c,i)=>o+=lbl(nameOf(c),LW-24,y+14+i*15,colOf(c)));
+ if(!KS.length)o+=`<text x="${LW+n*cw/2}" y="${y+bh/2}" text-anchor="middle" style="font-size:12.5px;font-weight:700" fill-opacity=".7">${mode==='scr'?'Log screen time and it shows up here':mode==='time'?'Time you log shows up here':'Nothing yet'}</text>`;
+ y=by+28;
+ // 3) lines: sleep (solid) vs screen (dashed)
+ const sl=K.map(k=>{if(k>T)return null;const x=nightInfo(k);return x.dur!=null?x.dur/60:null}),sc=K.map(k=>k>T?null:(S.days[k]?.scr?.length?scrTot(k)/60:null));
+ const lmax=Math.max(10,...sl.filter(v=>v!=null),...sc.filter(v=>v!=null)),lh=104,ly=y+lh,Y=v=>ly-v/lmax*lh;
+ o+=nums(y-8);
+ for(let v=2;v<=lmax;v+=2)o+=`<text x="${LW-3}" y="${Y(v)+3}" text-anchor="end" style="font-size:8.5px" fill-opacity=".7">${v}h</text><line x1="${LW}" x2="${LW+n*cw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${pen}" stroke-opacity=".14" stroke-dasharray="1 5"/>`;
+ if(ti>=0)o+=`<rect x="${X(ti)}" y="${y}" width="${cw}" height="${lh}" fill="var(--acc)" opacity=".08"/>`;
+ const goal=s.sleepGoal;o+=`<line x1="${LW}" x2="${LW+n*cw}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--ok)" stroke-opacity=".5" stroke-dasharray="6 4"/>`;
+ const path=(A,dash,col,fill)=>{let p='',seg=false,dots='';A.forEach((v,i)=>{if(v==null){seg=false;return}p+=(seg?'L':'M')+cx(i).toFixed(1)+' '+Y(v).toFixed(1);seg=true;dots+=`<circle cx="${cx(i)}" cy="${Y(v)}" r="${cw<12?2.4:3.2}" fill="${fill}" stroke="${col}" stroke-width="1.6"/>`});return `<path d="${p}" fill="none" stroke="${col}" stroke-width="1.6" ${dash?'stroke-dasharray="4 4"':''} stroke-linejoin="round"/>`+dots};
+ o+=path(sl,false,pen,pen)+path(sc,true,'#e0607e','var(--paper)');
+ o+=`<line x1="${LW}" x2="${LW+n*cw}" y1="${ly}" y2="${ly}" stroke="${pen}" stroke-opacity=".7"/>`;
+ o+=lbl('Screen',LW-24,y+16,'#e0607e')+lbl('Sleep',LW-24,y+32,'var(--pen)')+`<text class="jt" x="${LW-31}" y="${y+48}" text-anchor="end" fill-opacity=".6">${goal}h goal</text>`;
+ y=ly+8;
+ o+=K.map((k,i)=>k<=T?`<rect x="${X(i)}" y="0" width="${cw}" height="${y}" fill="transparent" data-a="jnDay" data-v="${k}" style="cursor:pointer"><title>${dayLabel(k,{weekday:'long',day:'numeric',month:'short'})}</title></rect>`:'').join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${y}" height="${y}" role="img" aria-label="Your ${n>14?'month':'last two weeks'}: habits, ${mode==='scr'?'screen time by app':mode==='time'?'time logged':'schedule'} and sleep against screen time">${o}</svg>`;
+ const sv=sl.filter(v=>v!=null),scv=sc.filter(v=>v!=null);
+ $('jnNote').textContent=(sv.length?`Sleep about ${(sv.reduce((a,b)=>a+b,0)/sv.length).toFixed(1)}h a night`:'Log your sleep to see the solid line')+(scv.length?` · screen about ${(scv.reduce((a,b)=>a+b,0)/scv.length).toFixed(1)}h a day.`:'. Log screen time for the dashed line.')+' Tap a day to open it.';
 }
 function renderRoutine(){
  const d=get(cur),rt=routineFor(cur),w=wakeFor(cur);
@@ -1369,7 +1465,7 @@ function renderTasks(){
  let list=t,more=0;
  if(bud&&d.fit){let used=t.filter(x=>x.done).reduce((a,x)=>a+spOf(x),0);const keep=new Set();t.forEach(x=>{if(x.done)return;const c=spOf(x);if(used+c<=bud){used+=c;keep.add(x.id)}else more++});list=t.filter(x=>x.done||keep.has(x.id))}
  $('tkEnergy').innerHTML=E?`<div class="energy"><span class="note" style="font-weight:700">How much energy do you have today?</span><div class="chips">${ENERGY.map(e=>`<button class="chip" data-a="spoons" data-v="${e[0]}" aria-pressed="${d.spoons===e[0]}">${e[1]}</button>`).join('')}</div>${bud?`<div class="emeter"><div class="meter"><i style="width:${Math.min(100,plan/bud*100)}%;background:${plan>bud?'#f5901e':'var(--ok)'}"></i></div><span class="note">${plan>bud?`Planned ${plan} energy, you have about ${bud}. It's okay to do less.`:`Planned ${plan} of about ${bud} energy. That fits.`} Tap the dots on a task to change its cost.</span>${plan>bud||d.fit?`<button class="mini" data-a="fit" aria-pressed="${!!d.fit}">${d.fit?'Show everything':'Show only what fits'}</button>`:''}</div>`:''}</div>`:'';
- $('tkList').innerHTML=(list.map(x=>{const sp=x.steps||[],sd=sp.filter(s=>s.done).length,c=spOf(x);return `<li class="item${x.done?' done':''}${bud?' e':''}${pickId===x.id&&!x.done?' pick':''}"><button class="hit" data-a="tk" data-id="${x.id}" aria-pressed="${!!x.done}"><span class="chk"></span><span class="lbl">${x.big?'★ ':''}${esc(x.text)}${(()=>{const e=estFor(x.text);return e&&!x.done&&(!x.min||Math.abs(e-x.min)/Math.max(x.min,1)>=.4)?`<small class="est">usually takes you about ${hm(e)}</small>`:''})()}</span></button><span class="tag" style="--c:${CAT[x.cat]?.col||'#999'}">${x.min?hm(x.min):esc(CAT[x.cat]?.name||'')}</span>${bud?`<button class="sp" data-a="tkSp" data-id="${x.id}" aria-label="Energy cost ${c} of 3. Tap to change" title="Energy cost">${'●'.repeat(c)}${'○'.repeat(3-c)}</button>`:''}${sp.length||x.done?`<button class="mini" data-a="split" data-id="${x.id}" aria-expanded="${openSteps===x.id}">${sp.length?sd+'/'+sp.length+' steps':'Steps'}</button>`:`<button class="mini" data-a="tooBig" data-id="${x.id}" title="Break it into 3 tiny first steps">Too big?</button>`}<button class="x" data-a="tkDel" data-id="${x.id}" aria-label="Remove">×</button></li>${openSteps===x.id?stepsHtml(x):''}`}).join('')||'<li class="empty">Nothing planned yet. Add a few small things you can finish today.</li>')+(more?`<li class="empty">If energy allows: ${more} more ${more===1?'task':'tasks'}. They can wait. <button class="mini" data-a="fit">Show ${more===1?'it':'them'}</button></li>`:'')+(hid>0?`<li class="empty">Low-energy day: showing 3. The other ${hid} can wait.</li>`:'');
+ $('tkList').innerHTML=(list.map(x=>{const sp=x.steps||[],sd=sp.filter(s=>s.done).length,c=spOf(x);return `<li class="item${x.done?' done':''}${bud?' e':''}${pickId===x.id&&!x.done?' pick':''}"><button class="hit" data-a="tk" data-id="${x.id}" aria-pressed="${!!x.done}"><span class="chk"></span><span class="lbl">${x.big?'★ ':''}${esc(x.text)}${(()=>{const e=estFor(x.text);return e&&!x.done&&(!x.min||Math.abs(e-x.min)/Math.max(x.min,1)>=.4)?`<small class="est">usually takes you about ${hm(e)}</small>`:''})()}${x.done&&x.act?`<small class="est">Took ${hm(x.act)}${x.min?' · planned '+hm(x.min):''}</small>`:''}</span></button><button class="tag" data-a="tkEdit" data-id="${x.id}" style="--c:${CAT[x.cat]?.col||'#999'}" aria-label="Change this task">${x.done&&x.act?'took '+hm(x.act):x.min?hm(x.min):esc(CAT[x.cat]?.name||'')}</button>${bud?`<button class="sp" data-a="tkSp" data-id="${x.id}" aria-label="Energy cost ${c} of 3. Tap to change" title="Energy cost">${'●'.repeat(c)}${'○'.repeat(3-c)}</button>`:''}${sp.length||x.done?`<button class="mini" data-a="split" data-id="${x.id}" aria-expanded="${openSteps===x.id}">${sp.length?sd+'/'+sp.length+' steps':'Steps'}</button>`:`<button class="mini" data-a="tooBig" data-id="${x.id}" title="Break it into 3 tiny first steps">Too big?</button>`}<button class="ted" data-a="tkEdit" data-id="${x.id}" aria-label="Change ${esc(x.text)}, its time or delete it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></li>${openSteps===x.id?stepsHtml(x):''}`}).join('')||'<li class="empty">Nothing planned yet. Add a few small things you can finish today.</li>')+(more?`<li class="empty">If energy allows: ${more} more ${more===1?'task':'tasks'}. They can wait. <button class="mini" data-a="fit">Show ${more===1?'it':'them'}</button></li>`:'')+(hid>0?`<li class="empty">Low-energy day: showing 3. The other ${hid} can wait.</li>`:'');
  {const pk=pickId&&list.find(q=>q.id===pickId&&!q.done);const und=list.filter(q=>!q.done).length;$('tkPick').innerHTML=pk?`<div class="banner" style="margin:0 0 10px"><span>Try this one: <b>${esc(pk.text)}</b>. Just the first 2 minutes.</span><span class="row" style="margin:0"><button class="ghost" data-a="pickFocus">Focus on it</button><button class="ghost" data-a="tkPick">Another</button></span></div>`:und>=2?`<div class="row" style="margin:0 0 8px"><button class="ghost" data-a="tkPick">Can't choose? Pick one for me</button></div>`:''}
  const ideas=isWork(cur)?(leaves(cur)?[['Prep tomorrow\'s outfit','tasks',10],['Lunch to take','tasks',15],['Quick tidy after work','clean',15],['Wind down, no screens','self',30]]:[['Set up my desk','tasks',10],['Make a proper lunch','self',20],['Stretch break away from the screen','move',10],['Step outside after work','move',15],['Close the laptop and log off','self',5]]):[['Go for a walk','move',40],['Treat myself to coffee','errand',30],['Movie or series','fun',90],['Call a friend','self',30],['Bath and skincare','self',40],['Groceries','errand',45]];
  const show=st().showIdeas;
@@ -1653,7 +1749,7 @@ function tick(){
  const F=st().focus,fe=$('fcount');if(F&&fe){const l=Math.max(0,Math.ceil((F.end-Date.now())/1000));fe.textContent=Math.floor(l/60)+':'+pad(l%60)+' left';if(!l){toast('5 minutes done. Nice start.');notify('5 minutes done','Nice start. Keep going or stop, both are fine.');renderNext()}}
  const T=st().timer,el=$('tick');if(!T||!el)return;const s=Math.floor((Date.now()-T.start)/1000);el.textContent=Math.floor(s/3600)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
 }
-setInterval(()=>{tick();focusTick()},1000);
+setInterval(()=>{tick();focusTick();if(view==='screen')scrTick()},1000);
 const catOpts=sel=>CATS.map(c=>`<option value="${c[0]}"${c[0]===sel?' selected':''}>${c[1]}</option>`).join('');
 
 /* ---------- Profile (typed changes wait for Save) ---------- */
@@ -1767,21 +1863,61 @@ function renderSchedule(){
  const PB=scTab==='day'&&isT&&!scPast?Lb.filter(b=>blockPast(cur,b)):[];
  if(PB.length>=2){h+=`<div class="agr"><span></span><button class="agpast" data-a="scPast"><span>✓ Earlier today: ${PB.map(b=>esc(b.label)).join(', ')}</span><span>Show</span></button></div>`;PB.forEach(b=>{const sp=spanOf(b);if(sp)prev=Math.max(prev,sp[1])})}
  else if(scPast&&scTab==='day'&&isT&&Lb.filter(b=>blockPast(cur,b)).length>=2)h+=`<div class="agr"><span></span><button class="agpast" data-a="scPast"><span>Showing earlier blocks</span><span>Hide</span></button></div>`;
- const outer2=[];
+ const outer2=[],nowRow=()=>`<div class="agr agnow"><span class="agt">${fmt(now)}</span><div class="agnl"><span>Now</span></div></div>`;
+ let nowDone=!(scTab==='day'&&isT&&now>wk&&now<bd)||Lb.some(b=>{const sp=spanOf(b);return sp&&now>=sp[0]&&now<sp[1]});
  Lb.forEach(b=>{const sp=spanOf(b);if(!sp)return;if(PB.length>=2&&PB.includes(b))return;
   const par=outer2.find(o=>o.sp[0]<=sp[0]&&o.sp[1]>=sp[1]);if(!par)outer2.push({sp,l:b.label});
-  if(!par&&sp[0]-prev>=30)h+=gap(prev,sp[0]-prev);
+  if(!par){if(!nowDone&&sp[0]>now){nowDone=true;h+=nowRow();if(sp[0]-now>=30)h+=gap(now,sp[0]-now)}else if(sp[0]-prev>=30)h+=gap(prev,sp[0]-prev)}
   prev=Math.max(prev,sp[1]);
   const day=scTab==='day',act=day&&isT&&now>=sp[0]&&now<sp[1],past=day&&blockPast(cur,b),soon=day&&isT&&now<sp[0]&&sp[0]-now<=120,c=blkCol(b),jb=b.cat==='work'||b.cat==='travel'?jobOf(b):null;
   const bad=act?`<span class="agbad">Now</span>`:past?`<span class="agbad lt">Done</span>`:soon?`<span class="agbad lt">In ${hm(sp[0]-now)}</span>`:'';
   const btn=act?`<button class="mini" data-a="sbNow" data-v="end" data-id="${b.id}">${b.cat==='work'?'Finish now':'End now'}</button>`:soon?`<button class="mini" data-a="sbNow" data-v="start" data-id="${b.id}">Start now</button>`:'';
-  h+=`<div class="agr${par?' in':''}"><span class="agt">${fmt(sp[0])}<small>${fmt(sp[1])}</small></span><div class="agc${act?' now':''}${past?' past':''}" style="--c:${c}"><button class="agb" data-a="sbEdit" data-id="${b.id}" aria-label="Change ${esc(b.label)}">${catIc(b.cat,c)}<span class="agx"><b>${esc(b.label)}</b><span>${bad}${par?'During '+esc(par.l)+' · ':''}${hm(sp[1]-sp[0])} · ${b.cat==='work'&&jb?esc(jb.name)+' · '+(JMODE.find(m=>m[0]===jb.mode)?.[2]||''):CAT[b.cat]?.name||''}${b.fixed?' · set time':''}</span></span></button>${btn}${act?'':EDI}${act?`<i class="agp" style="width:${((now-sp[0])/(sp[1]-sp[0])*100).toFixed(1)}%"></i>`:''}</div></div>`});
- if(bd-prev>=30&&Lb.length)h+=gap(prev,bd-prev);
+  h+=`<div class="agr ab${par?' in':''}" style="--c:${c}"><span class="agt">${fmt(sp[0])}<small>${fmt(sp[1])}</small></span><div class="agc${act?' now':''}${past?' past':''}" style="--c:${c}"><button class="agb" data-a="sbEdit" data-id="${b.id}" aria-label="Change ${esc(b.label)}">${catIc(b.cat,c)}<span class="agx"><b>${esc(b.label)}</b><span>${bad}${par?'During '+esc(par.l)+' · ':''}${hm(sp[1]-sp[0])} · ${b.cat==='work'&&jb?esc(jb.name)+' · '+(JMODE.find(m=>m[0]===jb.mode)?.[2]||''):CAT[b.cat]?.name||''}${b.fixed?' · set time':''}</span></span></button>${btn}${act?'':EDI}${act?`<i class="agp" style="width:${((now-sp[0])/(sp[1]-sp[0])*100).toFixed(1)}%"></i>`:''}</div></div>`});
+ if(!nowDone){h+=nowRow();if(bd-now>=30&&Lb.length)h+=gap(now,bd-now)}else if(bd-prev>=30&&Lb.length)h+=gap(prev,bd-prev);
  if(!Lb.length)h+=`<div class="agr agg"><span></span><div class="agf">Nothing planned yet. Add work, travel or anything else below.</div></div>`;
  h+=`<div class="agr agm"><span class="agt">${fmt(bd)}</span><div class="agf">${MOONI}Bedtime</div></div>`;
  $('scList').innerHTML=h;
  $('scBtns').innerHTML=`<button class="btn scAdd" data-a="sbEdit">+ Add to schedule</button>`+(scTab==='day'?(custom?`<button class="ghost" data-a="scUse" data-v="${isWork(cur)?'work':'off'}">Make this my usual ${isWork(cur)?'work day':'day off'}</button><button class="ghost" data-a="scReset">Go back to usual</button>`:`<span class="note">Tap any block to change it. Blocks move with your ${fmt(wakeFor(cur))} wake-up.</span>`):'<span class="note">The plan for every '+(scTab==='work'?'work day':'day off')+'. Tap a block to change it.</span>');
 }
+
+/* ---------- screen time ---------- */
+let scrSel='tiktok';
+function scrLog(m){const k=cur,x=mut(k);(x.scr=x.scr||[]).push({id:uid(),app:scrSel,min:m,t:k===today()?nowPM():null});const f=$('scrMin');if(f)f.value='';const f2=$('scrHr');if(f2)f2.value='';after(k);const L=st().scrLimit,t=scrTot(k);toast(`${hm(m)} on ${sApp(scrSel)[1]} logged.`+(L&&t>L&&t-m<=L?' That\'s past your limit. No guilt, just a nudge.':''))}
+function renderScreen(){
+ const k=cur,isT=k===today(),T=scrTot(k),by=scrBy(k),L=st().scrLimit||0,R=st().scrT,A=sApps();if(!A.some(a=>a[0]===scrSel))scrSel=A[0][0];
+ const wk=[...Array(7)].map((_,i)=>shift(k,i-6)),pw=wk.map(q=>shift(q,-7)),wt=wk.reduce((a,q)=>a+scrTot(q),0),pt=pw.reduce((a,q)=>a+scrTot(q),0),dl=wk.filter(q=>S.days[q]?.scr?.length).length;
+ const over=L&&T>L;
+ $('scrHero').innerHTML=`<h1>Screen time</h1><p class="note" style="margin:2px 0 10px">${isT?'Today':dayLabel(k)} · log time spent scrolling, gaming or watching, no judgement.</p>
+ <div class="scrBig">${T?hm(T):'0m'}</div>
+ ${L?`<div class="meter" style="margin:10px 0 4px;max-width:520px"><i style="width:${Math.min(100,T/L*100)}%;background:${over?'#f5901e':T>L*.8?'#f2c12e':'var(--ok)'}"></i></div><div class="note">${over?`${hm(T-L)} over your ${hm(L)} limit. Tomorrow is a fresh start.`:`${hm(L-T)} left of your ${hm(L)} daily limit.`}</div>`:`<div class="note">Set a daily limit below if you'd like one.</div>`}
+ ${R?`<div class="scrRun" id="scrRun"><span><b>On ${esc(sApp(R.app)[1])}</b> for <b id="scrRunT">${hm(Math.max(0,Math.round((Date.now()-R.at)/60000)))}</b></span><span class="row" style="margin:0"><button class="btn" data-a="scrStop">I put it down</button><button class="ghost" data-a="scrCancel">Cancel</button></span></div>`:isT?`<div class="scrRun"><span>About to scroll? Start a timer and it logs itself.</span><button class="ghost" data-a="scrStart">Start timer · ${esc(sApp(scrSel)[1])}</button></div>`:''}`;
+ $('scrLog').innerHTML=`<div class="head"><h2>Log time</h2></div><div class="sub" style="margin-top:0">Which app?</div><div class="chips sm scrApps">${A.map(a=>`<button class="chip" data-a="scrApp" data-v="${a[0]}" aria-pressed="${scrSel===a[0]}" style="--c:${a[2]}"><i></i>${esc(a[1])}</button>`).join('')}</div>
+ <div class="sub">How long? Tap to log</div><div class="chips sm">${[5,10,15,30,45,60,90,120,180].map(m=>`<button class="chip" data-a="scrAdd" data-v="${m}">${hm(m)}</button>`).join('')}</div>
+ <form class="row" id="scrForm" style="margin-top:10px"><input type="number" id="scrHr" min="0" max="24" inputmode="numeric" placeholder="Hours" aria-label="Hours" style="max-width:6.5em"><input type="number" id="scrMin" min="0" max="999" inputmode="numeric" placeholder="Minutes" aria-label="Minutes" style="max-width:7.5em"><button class="btn">Log ${esc(sApp(scrSel)[1])}</button></form>
+ <p class="note">Tip: copy the numbers from your phone's Screen Time (iPhone) or Digital Wellbeing (Android) at the end of the day. Use the arrows at the top to log a different day.</p>`;
+ const E=(S.days[k]?.scr||[]),bk=Object.entries(by).sort((a,b)=>b[1]-a[1]),bm=bk[0]?.[1]||1;
+ $('scrToday').innerHTML=`<div class="head"><h2>${isT?'Today':'This day'}</h2><span class="count">${E.length?E.length+' logged':''}</span></div>
+ ${bk.length?bk.map(([a,m])=>`<div class="hb" style="--c:${sApp(a)[2]}"><span>${esc(sApp(a)[1])}</span><div class="bar"><i style="width:${m/bm*100}%"></i></div><span>${hm(m)}</span></div>`).join(''):'<p class="empty">Nothing logged yet.</p>'}
+ ${E.length?`<ul class="scrL" style="margin-top:10px">${E.slice().reverse().map(e=>`<li style="--c:${sApp(e.app)[2]}"><i></i><span><b>${esc(sApp(e.app)[1])}</b> ${e.t!=null?`<small>${fmt(e.t)}</small>`:''}</span><b>${hm(e.min)}</b><button class="x" data-a="scrDel" data-id="${e.id}" aria-label="Remove">×</button></li>`).join('')}</ul>`:''}`;
+ const wmx=Math.max(L||0,60,...wk.map(scrTot)),apps=[...new Set(wk.flatMap(q=>Object.keys(scrBy(q))))];
+ $('scrWeek').innerHTML=`<div class="head"><h2>Last 7 days</h2><span class="count">${wt?hm(Math.round(wt/Math.max(1,dl)))+' a day':''}</span></div>
+ <div class="scw" style="position:relative">${wk.map(q=>{const b2=scrBy(q),t=scrTot(q);return `<div class="${q===k?'cur':''}"><span>${t?hm(t):''}</span><div class="stk" style="height:${Math.max(2,t/wmx*120)}px">${Object.entries(b2).map(([a,m])=>`<i style="--c:${sApp(a)[2]};height:${m/Math.max(1,t)*100}%" title="${esc(sApp(a)[1])} ${hm(m)}"></i>`).join('')}</div><span>${dayLabel(q,{weekday:'short'})}</span></div>`}).join('')}</div>
+ ${apps.length?`<div class="chips sm scrApps" style="margin-top:6px">${apps.map(a=>`<span class="chip" style="--c:${sApp(a)[2]};cursor:default"><i></i>${esc(sApp(a)[1])}</span>`).join('')}</div>`:''}
+ <p class="note">${!wt?'Log a few days to see your week.':pt?(wt<pt?`${hm(pt-wt)} less than the week before. That's time back for you.`:wt>pt?`${hm(wt-pt)} more than the week before. Hard weeks happen, and scrolling is often how we cope.`:'About the same as the week before.'):'Next week you can compare with this one.'}</p>`;
+ // insight
+ const days=[...Array(28)].map((_,i)=>shift(k,-i)).filter(q=>S.days[q]?.scr?.length),lim=L||120,hv=days.filter(q=>scrTot(q)>lim),lt=days.filter(q=>scrTot(q)<=lim),avg=(Q,f)=>{const v=Q.map(f).filter(x=>x!=null);return v.length>=2?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const mH=avg(hv,q=>S.days[q]?.mood||null),mL=avg(lt,q=>S.days[q]?.mood||null),sH=avg(hv,q=>nightInfo(q).dur??null),sL=avg(lt,q=>nightInfo(q).dur??null);
+ const ins=[];if(mH!=null&&mL!=null&&Math.abs(mH-mL)>=.4)ins.push(`On days over ${hm(lim)} of screen time your mood was ${mH<mL?'lower':'higher'} (${MOODS[Math.round(mH)-1].toLowerCase()} vs ${MOODS[Math.round(mL)-1].toLowerCase()}).`);
+ if(sH!=null&&sL!=null&&Math.abs(sH-sL)>=20)ins.push(`You slept ${hm(Math.abs(Math.round(sH-sL)))} ${sH<sL?'less':'more'} after heavy screen days.`);
+ const topA=Object.entries(days.reduce((o,q)=>{Object.entries(scrBy(q)).forEach(([a,m])=>o[a]=(o[a]||0)+m);return o},{})).sort((a,b)=>b[1]-a[1])[0];if(topA)ins.push(`${sApp(topA[0])[1]} takes the most time lately: ${hm(topA[1])} over ${days.length} logged ${days.length===1?'day':'days'}.`);
+ $('scrTips').innerHTML=`<div class="head"><h2>What it tells you</h2></div>${ins.length?`<ul class="list">${ins.map(t=>`<li class="item" style="grid-template-columns:1fr">${esc(t)}</li>`).join('')}</ul>`:'<p class="note">Log a week or so, with your mood and sleep, and patterns show up here.</p>'}
+ <div class="sub">If you want to scroll less</div><ul class="list">${['Put the phone in another room for the first 20 minutes of the day.','Move the apps that pull you in off your home screen.','Before you open one, name what you need: rest, company or distraction. Is there a kinder way to get it?','Scrolling in bed? Try the sleep story under Wind down instead.','Doomscrolling is often a sign of being tired or overwhelmed, not lazy.'].map(t=>`<li class="item" style="grid-template-columns:1fr">${t}</li>`).join('')}</ul>`;
+ const C=st().scrApps||[];
+ $('scrSet').innerHTML=`<div class="head"><h2>Settings</h2></div><div class="sub" style="margin-top:0">Daily limit</div><div class="chips sm">${[[0,'No limit'],[60,'1h'],[120,'2h'],[180,'3h'],[240,'4h'],[300,'5h']].map(x=>`<button class="chip" data-a="scrLimit" data-v="${x[0]}" aria-pressed="${L===x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="sub">Your own apps</div>${C.length?`<ul class="scrL">${C.map(a=>`<li style="--c:${a.col}"><i></i><b>${esc(a.name)}</b><span></span><button class="x" data-a="scrAppDel" data-id="${a.id}" aria-label="Remove ${esc(a.name)}">×</button></li>`).join('')}</ul>`:''}
+ <form class="row" id="scrAppForm" style="margin-top:8px"><input type="text" id="scrAppName" maxlength="24" placeholder="For example Pinterest" aria-label="App name" autocomplete="off"><button class="ghost">Add app</button></form>`;
+}
+function scrTick(){const R=st().scrT,el=$('scrRunT');if(R&&el)el.textContent=hm(Math.max(0,Math.round((Date.now()-R.at)/60000)))}
 /* ---------- mood this week ---------- */
 let mwShow={m:true,e:true,s:false};
 function faceMini(cx,cy,r,v){const mo=[-1,-.5,0,.55,1][v-1]*r*.45;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${MCOL[v-1]}" stroke="var(--card)" stroke-width="2.5"/><circle cx="${cx-r*.33}" cy="${cy-r*.2}" r="${r*.11}" fill="#2b1830"/><circle cx="${cx+r*.33}" cy="${cy-r*.2}" r="${r*.11}" fill="#2b1830"/><path d="M${cx-r*.38} ${cy+r*.3-mo/3}Q${cx} ${cy+r*.3+mo} ${cx+r*.38} ${cy+r*.3-mo/3}" stroke="#2b1830" stroke-width="${Math.max(1.4,r*.13)}" fill="none" stroke-linecap="round"/>`}
@@ -1843,6 +1979,16 @@ function shInfo(){const x=SH.d,el=$('shInfo');if(!el)return;const sp=spanOf(x);i
  const o=sortedBlocks(scSrc(SH.tab==='day'&&SH.scope==='usual'?(isWork(cur)?'work':'off'):SH.tab)).filter(q=>q.id!==x.id).find(q=>{const p=spanOf(q);return p&&p[0]<sp[1]&&sp[0]<p[1]});
  el.className='shinfo'+(o?' warn':'');el.textContent=`${hm(sp[1]-sp[0])}, from ${fmt(sp[0])} to ${fmt(sp[1])}${sp[1]>=1440+DS?' (past midnight)':''}.`+(o?` Overlaps with ${o.label}.`:'')}
 function renderSheet(){const b=$('shBody');if(!SH)return;
+ if(SH.mode==='task'){const t=(get(SH.k).tasks||[]).find(x=>x.id===SH.id);if(!t){sheetClose();return}const MC=[5,10,15,20,30,45,60,90,120],e=estFor(t.text);
+  b.innerHTML=`<h2 id="shH">Change task</h2>
+  <label class="lab">Task<input type="text" id="teText" value="${esc(t.text)}" autocomplete="off"></label>
+  <div class="sub">Type</div><div class="chips sm" id="teCats">${CATS.map(c=>`<button class="chip" data-a="teCat" data-v="${c[0]}" aria-pressed="${SH.cat===c[0]}">${c[1]}</button>`).join('')}</div>
+  <div class="tegrid" style="margin-top:12px"><div><label class="lab">Planned minutes<input type="number" id="teMin" min="0" step="5" inputmode="numeric" value="${t.min||''}" placeholder="${e?'About '+e:'For example 20'}"></label><div class="chips sm" style="margin-top:6px">${MC.slice(0,6).map(m=>`<button class="chip" data-a="teSet" data-f="teMin" data-v="${m}">${hm(m)}</button>`).join('')}</div></div>
+  <div><label class="lab">How long it actually took<input type="number" id="teAct" min="0" step="1" inputmode="numeric" value="${t.act||''}" placeholder="Minutes"></label><div class="chips sm" style="margin-top:6px">${MC.slice(1,8).map(m=>`<button class="chip" data-a="teSet" data-f="teAct" data-v="${m}">${hm(m)}</button>`).join('')}</div></div></div>
+  <p class="note" style="margin:8px 0 0">${t.fm?`The focus timer counted ${hm(t.fm)} on this. `:''}${e?`Tasks like this usually take you about ${hm(e)}. `:''}Saving the real time teaches the planner your own estimates and adds it to your time log.</p>
+  <div class="sub">Energy it costs</div><div class="seg">${[[1,'Light'],[2,'Medium'],[3,'Heavy']].map(x=>`<button data-a="teSp" data-v="${x[0]}" aria-pressed="${(SH.sp||spOf(t))===x[0]}">${'●'.repeat(x[0])} ${x[1]}</button>`).join('')}</div>
+  <button class="tog" data-a="teDone" aria-pressed="${SH.done}" style="margin-top:12px">Done<i></i></button>
+  <div class="row shact"><button class="btn" data-a="teSave">Save</button><button class="ghost" data-a="teDel">Delete task</button><button class="ghost" data-a="shClose">Cancel</button></div>`;return}
  if(SH.mode==='look'){const s=st();b.innerHTML=`<h2 id="shH">Themes and look</h2>
  <div class="sub" style="margin-top:0">Theme</div><div class="pals">${PALS.map(p=>`<button class="pal" data-a="pal" data-v="${p[0]}" aria-pressed="${(s.pal||'sunrise')===p[0]}"><span style="--a:${p[2]};--b:${p[3]};--c:${p[4]}"></span>${p[1]}</button>`).join('')}</div>
  <div class="sub">Light or dark</div><div class="seg">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(t=>`<button data-a="theme" data-v="${t[0]}" aria-pressed="${s.theme===t[0]}">${t[1]}</button>`).join('')}</div>
@@ -1851,7 +1997,7 @@ function renderSheet(){const b=$('shBody');if(!SH)return;
  <div class="sub">Easier on the eyes and brain</div>
  <button class="tog" data-a="tog" data-k="simpleFont" aria-pressed="${!!s.simpleFont}">Plain, easy-to-read font<i></i></button>
  <button class="tog" data-a="tog" data-k="lessMotion" aria-pressed="${!!s.lessMotion}">Less movement and animation<i></i></button>
- <div class="sub">Show on Today</div><div class="chk2">${[['careCard','Basic care'],['schedCard','My schedule'],['rtCard','Wake-up routine'],['tkCard','Daily tasks'],['hbCard','Habits'],['wkCard','Week ahead'],['sleepCard','Sleep'],['waterCard','Water'],['gdCard','Garden']].map(c=>`<button class="chip" data-a="hideC" data-v="${c[0]}" aria-pressed="${!s.hideC?.[c[0]]}">${s.hideC?.[c[0]]?'':'✓ '}${c[1]}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">Tap to show or hide. You can also tap a card's title to fold it.</p>
+ <div class="sub">Show on Today</div><div class="chk2">${[['careCard','Basic care'],['jnCard','Month graph'],['schedCard','My schedule'],['rtCard','Wake-up routine'],['tkCard','Daily tasks'],['hbCard','Habits'],['wkCard','Week ahead'],['sleepCard','Sleep'],['waterCard','Water'],['gdCard','Garden']].map(c=>`<button class="chip" data-a="hideC" data-v="${c[0]}" aria-pressed="${!s.hideC?.[c[0]]}">${s.hideC?.[c[0]]?'':'✓ '}${c[1]}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">Tap to show or hide. You can also tap a card's title to fold it.</p>
  <div class="row shact"><button class="btn" data-a="shClose">Done</button></div>`;return}
  if(SH.mode==='setup'){b.innerHTML=setupHtml();return}
  if(SH.mode==='jar'){b.innerHTML=jarHtml();return}
@@ -1901,6 +2047,7 @@ function renderTiles(){const el=$('todayTiles');if(survOn()){el.innerHTML='';ret
  if(M.length){const n=M.filter(m=>d.meds?.[m.id]).length;tl.push(['go:health',`${n}/${M.length}`,'medication',n===M.length])}
  tl.push(['sleepCard',L.dur!=null?hm(L.dur):'–','sleep last night',L.dur!=null&&L.dur>=st().sleepGoal*60]);
  tl.push(['go:feelings',d.mood?MOODS[d.mood-1]:'Log it','mood',!!d.mood]);
+ {const t=scrTot(cur),L=st().scrLimit;tl.push(['go:screen',t?hm(t):'Log it','screen time',!!(t&&L&&t<=L)])}
  el.innerHTML=tl.map(t=>`<button ${t[0].startsWith('go:')?`data-go="${t[0].slice(3)}"`:`data-a="jump" data-v="${t[0]}"`} class="${t[3]?'ok':''}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}
 function tomorrowHtml(){const k=cur,t2=shift(k,1),now=nowPM(),bd=bedFor(k),ws=shiftFor(k),wsp=ws&&spanOf(ws);if(k!==today()||survOn())return '';if(!(now>=bd-240||(wsp&&now>=wsp[1])))return '';if(now<wakeFor(k)+360)return '';
  const sh=shiftFor(t2),n=(S.days[t2]?.tasks||[]).length;return `<div class="banner"><span><b>Tomorrow, ${dayLabel(t2,{weekday:'long'})}:</b> ${sh?`work ${fmt(toM(sh.start))}–${fmt(toM(sh.end))}`:'day off'} · wake ${fmt(wakeFor(t2))}${n?` · ${n} ${n===1?'task':'tasks'} planned`:''}</span><button class="ghost" data-a="next">Plan tomorrow</button></div>`}
@@ -2048,7 +2195,7 @@ function suDone(){suSync();const U=SU,wid=uid(),ok=t=>toM(t)!=null;
   if(ok(U.start)&&ok(U.end)&&U.start!==U.end){const L=s.schedWork,wb=L.find(b=>b.cat==='work'&&(!b.job||b.job===j.id));if(wb){wb.start=U.start;wb.end=U.end;wb.fixed=true;wb.job=j.id}else L.push({id:wid,label:'Work',cat:'work',start:U.start,end:U.end,job:j.id,fixed:true})}});
  if(U.work==='yes'){const jid=st().jobs[0].id,on=U.mode==='inperson';editBlocks(L=>travelOps(L,jid,on),false,'work');editBlocks(L=>travelOps(L,jid,on),false,'off')}
  SU=null;WH=null;sheetClose();applyLook();after('settings');toast('All set. Your planner is ready.')}
-const APP_VER='2.4',WHATSNEW=['A tidier schedule: hour markers on the timeline, blocks during work shown inside it, and earlier blocks tucked away.','Tap any free time in your schedule to add something there.','Today so far: tasks, routine, water, medication, sleep and mood at a glance. Tap one to jump to it.','In the evening, a look at tomorrow so there are no surprises.','Choose which cards show on Today, under the palette button.','Deleted something by mistake? Tap Undo.'];
+const APP_VER='2.5',WHATSNEW=['A new month graph on Today, drawn like a bullet journal: habit dots, coloured bars for each day, and your sleep against screen time.','Screen time: log how long you spent on TikTok, Instagram, YouTube and more, with a daily limit, a timer and your week at a glance.','Tap the pencil on any task to change it, including how long it really took. The planner learns from it.','A cleaner schedule timeline with a line that shows where you are now.'];
 
 /* ---------- rough patches ---------- */
 function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
@@ -2191,7 +2338,7 @@ function renderFocus(){
  $('fArc').setAttribute('stroke-dashoffset',(C*p).toFixed(2));$('fMsg').textContent=F.paused?'Paused. Come back when you\'re ready.':msg;$('fPauseB').textContent=F.paused?'Resume':'Pause';
 }
 function chime(){if(!st().chime)return;try{const A=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;const t=A.currentTime+i*.28;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(A.destination);o.start(t);o.stop(t+1.7)});setTimeout(()=>A.close(),2600)}catch(e){}}
-function logFocus(F,mins){if(F.brk||mins<1)return;const k=F.day||today();{const tk=(mut(k).tasks||[]).find(t=>nkey(t.text)===nkey(F.label));if(tk)tk.act=(tk.act||0)+mins}mut(k).log.push({id:uid(),cat:F.cat||'tasks',min:mins,note:(F.label||'Focus')+' (focus)'});save(k)}
+function logFocus(F,mins){if(F.brk||mins<1)return;const k=F.day||today();{const tk=(mut(k).tasks||[]).find(t=>nkey(t.text)===nkey(F.label));if(tk){tk.act=(tk.act||0)+mins;tk.fm=(tk.fm||0)+mins}}mut(k).log.push({id:uid(),cat:F.cat||'tasks',min:mins,note:(F.label||'Focus')+' (focus)'});save(k)}
 function focusTick(){const F=st().fs;if(!F||F.paused)return;if(Date.now()>=F.end&&!F.rang){both(s=>s.fs.rang=true);save('settings');sndStop(true);chime();notify(F.brk?'Break\'s over':'Focus done',F.brk?'Ready when you are.':'You focused for '+F.min+' minutes.');if(!$('focus').classList.contains('on')){$('focus').classList.add('on')}if(!F.brk)logFocus(F,F.min);$('fBody').innerHTML=''}renderFocus()}
 /* ---------- monthly summary ---------- */
 let repMonth=null;
@@ -2251,7 +2398,7 @@ function restoreFrom(txt){try{const o=JSON.parse(txt);if(!o||!o.settings||!o.day
 function renderAll(){
  calcDS();gpC=null;rotC=null;if(st().lastOpen!==today())checkBack();applyLook();renderShell();
  if(SH&&SH.mode==='look')renderSheet();
- ({work:renderWork,today:renderToday,tidy:renderTidy,feelings:renderFeelings,health:renderHealth,diary:renderDiary,stats:renderStats,profile:renderProfile})[view]();
+ ({work:renderWork,today:renderToday,tidy:renderTidy,feelings:renderFeelings,health:renderHealth,diary:renderDiary,stats:renderStats,screen:renderScreen,profile:renderProfile})[view]();
 }
 
 /* ---------- actions ---------- */
@@ -2259,7 +2406,7 @@ let rq=0;const after=key=>{save(key);cancelAnimationFrame(rq);rq=requestAnimatio
 let bT=null;
 function breathe(on){const B=$('breath'),orb=$('orb'),txt=$('bText');clearInterval(bT);B.classList.toggle('on',on);if(!on)return;
  const Q=[['Breathe in',1],['Hold',1],['Breathe out',.55],['Hold',.55]];let i=0;const step=()=>{txt.textContent=Q[i][0];orb.style.transform='scale('+Q[i][1]+')';i=(i+1)%4};orb.style.transform='scale(.55)';setTimeout(step,60);bT=setInterval(step,4000);B.querySelector('button').focus()}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='shLabel'){e.preventDefault();shSave();return}if(e.key==='Escape'){if($('sheet').classList.contains('on')){sheetClose();return}if($('story').classList.contains('on')){storyClose();return}if($('glance').classList.contains('on')){clearInterval(glT);$('glance').classList.remove('on');renderAll();return}breathe(false);$('wind').classList.remove('on');$('ground').classList.remove('on');$('report').classList.remove('on');if(!st().fs)focusClose()}if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='shLabel'){e.preventDefault();shSave();return}if(e.key==='Enter'&&/^te(Text|Min|Act)$/.test(e.target.id)){e.preventDefault();document.querySelector('[data-a=teSave]')?.click();return}if(e.key==='Escape'){if($('sheet').classList.contains('on')){sheetClose();return}if($('story').classList.contains('on')){storyClose();return}if($('glance').classList.contains('on')){clearInterval(glT);$('glance').classList.remove('on');renderAll();return}breathe(false);$('wind').classList.remove('on');$('ground').classList.remove('on');$('report').classList.remove('on');if(!st().fs)focusClose()}if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
 function taskDone(t){const s=t.steps||[];if(s.length)t.done=s.every(x=>x.done)}
 const foldKey=c=>c.id||c.querySelector(':scope>.head>h2')?.textContent.trim().slice(0,40);
 function applyFolds(){const F=st().fold||{};document.querySelectorAll('.card').forEach(c=>{if(!c.querySelector(':scope>.head>h2'))return;const k=foldKey(c),tx=c.querySelector(':scope>.head>h2').textContent.trim().slice(0,40);if(c.id&&F[tx]){F[c.id]=1;delete F[tx];save('settings')}if(!c.dataset.fk)c.dataset.fk=k;c.classList.toggle('fold',!!F[c.dataset.fk])})}
@@ -2284,6 +2431,30 @@ document.addEventListener('click',e=>{
   case 'low':{const x=d();x.low=!x.low;if(x.low)toast('Low-energy day: just the essentials.');after(cur);break}
   case 'rt':{const x=d();x.routine[id]=!x.routine[id];after(cur);if(x.routine[id]){const R0=routineFor(cur);if(R0.length>1&&R0.every(r=>x.routine[r.id])){confetti();toast('Wake-up routine done!')}else cheer(id)}break}
   case 'tk':{const t=task();if(t){t.done=!t.done;if(t.done&&t.act&&!t.learned){t.learned=1;const key=nkey(t.text),a2=t.act;both(s=>{s.est=s.est||{};s.est[key]=(s.est[key]||[]).concat(a2).slice(-5)});save('settings')}if(pickId===t.id)pickId=null;if(t.steps?.length)t.steps.forEach(s=>s.done=t.done);after(cur);if(t.done){const T=tasksFor(cur);if(T.length>1&&T.every(q=>q.done)){confetti();toast('Every task done today!')}else cheer(id)}}break}
+  case 'tkEdit':{const t=task();if(!t)break;SH={mode:'task',id:t.id,k:cur,cat:t.cat,sp:t.sp||null,done:!!t.done};sheetOpen();renderSheet();break}
+  case 'teCat':SH.cat=v;document.querySelectorAll('#teCats .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));break;
+  case 'teSet':{const f=$(b.dataset.f);if(f){f.value=v;f.focus({preventScroll:true})}break}
+  case 'teSp':SH.sp=+v;b.parentElement.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));break;
+  case 'teDone':SH.done=!SH.done;b.setAttribute('aria-pressed',SH.done);break;
+  case 'teSave':{const k=SH.k,x=mut(k),t=x.tasks.find(q=>q.id===SH.id);if(!t){sheetClose();break}const txt=$('teText').value.trim();if(!txt){toast('Give the task a name.');$('teText').focus();break}
+   const oldKey=nkey(t.text),oldAct=t.act||0,act=Math.max(0,Math.round(+$('teAct').value||0));
+   t.text=txt;t.cat=SH.cat||t.cat;t.min=Math.max(0,Math.round(+$('teMin').value||0));if(SH.sp)t.sp=SH.sp;if(t.done!==SH.done){t.done=SH.done;if(t.steps?.length)t.steps.forEach(s=>s.done=t.done)}
+   if(act)t.act=act;else delete t.act;
+   if(t.done&&act&&(act!==oldAct||!t.learned||nkey(t.text)!==oldKey)){const key=nkey(t.text),re=t.learned&&key===oldKey;both(s=>{s.est=s.est||{};let L=(s.est[key]||[]).slice();const i=re?L.lastIndexOf(oldAct):-1;if(i>=0)L[i]=act;else L.push(act);s.est[key]=L.slice(-5)});t.learned=1;save('settings')}
+   const extra=act-(t.fm||0),lg=x.log.find(l=>l.id===t.logId);
+   if(extra>0){if(lg){lg.min=extra;lg.cat=t.cat;lg.note=t.text+' (task)'}else{const id2=uid();x.log.push({id:id2,cat:t.cat,min:extra,note:t.text+' (task)'});t.logId=id2}}else if(lg){x.log.splice(x.log.indexOf(lg),1);delete t.logId}
+   sheetClose();after(k);toast(act?`Saved. It took ${hm(act)}${t.min?act>t.min?`, ${hm(act-t.min)} more than planned. That's useful to know.`:act<t.min?`, ${hm(t.min-act)} less than planned.`:', right on plan.':'.'}`:'Task updated.');break}
+  case 'teDel':{const k=SH.k,x=mut(k),i=x.tasks.findIndex(t=>t.id===SH.id),it=x.tasks[i];sheetClose();if(i<0)break;x.tasks.splice(i,1);const li=it.logId?x.log.findIndex(l=>l.id===it.logId):-1,lg=li>=0?x.log.splice(li,1)[0]:null;after(k);toastUndo('Task removed.',()=>{const y=mut(k);y.tasks.splice(i,0,it);if(lg)y.log.push(lg);after(k)});break}
+  case 'jnBar':both(s=>s.jnBar=v);save('settings');drawArc();break;
+  case 'jnDay':cur=v;renderAll();break;
+  case 'scrApp':scrSel=v;renderScreen();break;
+  case 'scrAdd':scrLog(+v);break;
+  case 'scrDel':{const k=cur,x=mut(k),i=(x.scr||[]).findIndex(e=>e.id===id);if(i<0)break;const it=x.scr.splice(i,1)[0];after(k);toastUndo('Removed.',()=>{const y=mut(k);(y.scr=y.scr||[]).splice(i,0,it);after(k)});break}
+  case 'scrStart':both(s=>s.scrT={app:scrSel,at:Date.now()});after('settings');toast('Timer on. Tap stop when you put the phone down.');break;
+  case 'scrStop':{const T0=st().scrT;if(!T0)break;const m=Math.round((Date.now()-T0.at)/60000);both(s=>{delete s.scrT});save('settings');if(m>=1){const k=today(),x=mut(k);(x.scr=x.scr||[]).push({id:uid(),app:T0.app,min:m,t:nowPM()});after(k);toast(`${hm(m)} on ${sApp(T0.app)[1]} logged. Noticing is the first step.`)}else{after('settings');toast('Under a minute, so nothing logged.')}break}
+  case 'scrCancel':both(s=>{delete s.scrT});after('settings');break;
+  case 'scrLimit':both(s=>s.scrLimit=+v);after('settings');break;
+  case 'scrAppDel':both(s=>s.scrApps=(s.scrApps||[]).filter(a=>a.id!==id));if(scrSel===id)scrSel='tiktok';after('settings');break;
   case 'tkDel':{const x=d(),i=x.tasks.findIndex(t=>t.id===id),it=x.tasks[i],k=cur;if(i<0)break;x.tasks.splice(i,1);after(cur);toastUndo('Task removed.',()=>{mut(k).tasks.splice(i,0,it);after(k)});break}
   case 'undo':{const f=undoFn;undoFn=null;$('toast').classList.remove('on','act');if(f){f();toast('Put back.')}break}
   case 'split':openSteps=openSteps===id?null:id;renderTasks();break;
@@ -2550,6 +2721,10 @@ $('hdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hdText')
 $('menuForm').addEventListener('submit',e=>{e.preventDefault();const v=$('menuText').value.trim();if(!v)return;const m={id:uid(),k:$('menuKind').value,t:v};both(s=>s.menu.push(clone(m)));$('menuText').value='';after('settings')});
 if(window.claude)document.querySelectorAll('[data-a="dlBackup"]').forEach(b=>b.hidden=true);
 $('restoreFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(restoreFrom);e.target.value=''});
+document.addEventListener('submit',e=>{const f=e.target;
+ if(f.id==='scrForm'){e.preventDefault();const m=Math.round(+$('scrMin').value||0)+Math.round(+$('scrHr').value||0)*60;if(m<1){toast('Add the minutes first.');return}scrLog(m);return}
+ if(f.id==='scrAppForm'){e.preventDefault();const n=$('scrAppName').value.trim();if(!n)return;if(sApps().some(a=>a[1].toLowerCase()===n.toLowerCase())){toast('That one is already there.');return}const C=['#b07cc6','#4fa38a','#d98b3a','#5f8fd6','#c95f7a','#8a9a3a'],o={id:'c'+uid(),name:n.slice(0,24),col:C[(st().scrApps||[]).length%C.length]};both(s=>s.scrApps=(s.scrApps||[]).concat(clone(o)));scrSel=o.id;after('settings');toast(n+' added.');return}
+});
 $('tkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('tkText').value.trim();if(!v)return;mut(cur).tasks.push({id:uid(),text:v,cat:$('tkCat').value,min:+$('tkMin').value||estFor(v)||0,done:false});$('tkText').value='';$('tkMin').value='';after(cur);$('tkText').focus()});
 $('hbForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hbText').value.trim();if(!v)return;const h={id:uid(),name:v};both(s=>{s.habits.push(clone(h));s.gs=s.gs||{};s.gs.habit=true});$('hbText').value='';after('settings')});
 $('lgForm').addEventListener('submit',e=>{e.preventDefault();const m=+$('lgMin').value;if(!(m>0))return;mut(cur).log.push({id:uid(),cat:$('lgCat').value,min:m,note:$('lgNote').value.trim(),amt:+$('lgAmt').value||0});['lgMin','lgNote','lgAmt'].forEach(i=>$(i).value='');after(cur);toast('Logged.')});
@@ -2569,7 +2744,7 @@ renderAll();applyFolds();checkLock();
 if(st().fs){$('focus').classList.add('on');renderFocus()}
 {const q=new URLSearchParams(location.search).get('do');if(q){history.replaceState(null,'',location.pathname+location.hash);if(q==='focus')focusOpen();if(q==='breathe')breathe(true);if(q==='survival'){if(!survOn()){const x=document.createElement('button');x.dataset.a='survOn';x.hidden=true;document.body.appendChild(x);x.click();x.remove()}}if(q==='ground')openGround();if(q==='glance')glanceOpen()}}
 let rT=null;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>{if(view==='today'){drawArc();drawSleep()}if(view==='stats'){drawDonut();drawRings()}if(view==='feelings'){drawMoodWeek();drawEmoDonut();drawSpark()}},60)});
-['arcFig','donut','emoDonut','moodSpark','slChart','moodWeek'].forEach(i=>ro.observe($(i).parentElement));
+['jnBody','donut','emoDonut','moodSpark','slChart','moodWeek'].forEach(i=>ro.observe($(i).parentElement));
 setInterval(()=>{if(document.hidden)return;const t=today();if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t;renderAll();return}if(view==='today'){drawArc();renderTB();renderSchedule();if(st().sleepAt)renderSleep();if(cur===t&&brkState()!==lastBrk&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))renderToday()}},60000);
 let lastToday=today();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=today();if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t;renderAll()}checkReminders()});
 if('serviceWorker'in navigator&&isSecureContext&&!window.claude){
