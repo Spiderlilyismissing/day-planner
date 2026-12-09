@@ -256,9 +256,48 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
 @container (min-width:640px){.gsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .menuPick{background:linear-gradient(135deg,light-dark(#fff4cf,#3a2a1a),light-dark(#ffe0ea,#33182a));border-radius:20px;padding:16px;margin-bottom:12px;text-align:center}
 .menuPick b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;margin:4px 0 10px}
-#focus,#report,#wind{position:fixed;inset:0;z-index:22;background:var(--bg);display:none;overflow:auto}
-#focus.on,#report.on,#wind.on{display:block}
-#focus,#wind{background:linear-gradient(170deg,var(--h1),var(--h2) 60%,var(--h3))}
+#focus,#report,#wind,#ground{position:fixed;inset:0;z-index:22;background:var(--bg);display:none;overflow:auto}
+#focus.on,#report.on,#wind.on,#ground.on{display:block}
+#focus,#wind,#ground{background:linear-gradient(170deg,var(--h1),var(--h2) 60%,var(--h3))}
+/* ---- survival, care, kit ---- */
+body.surv .view[data-v=today] .nsv{display:none}
+.care{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cr{display:flex;gap:10px;align-items:center;text-align:left;min-height:58px;padding:8px 12px;border-radius:16px;background:var(--soft);font-weight:800;font-size:15px;line-height:1.2;width:100%}
+.cr small{display:block;font-weight:600;font-size:12.5px;color:var(--mute);margin-top:2px}
+.cr i{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--c);flex:none;display:grid;place-items:center;font-style:normal}
+.cr[aria-pressed=true]{background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.cr[aria-pressed=true] i{background:var(--c)}
+.cr[aria-pressed=true] i::after{content:"✓";color:#fff;font-size:14px;font-weight:900}
+#survCard{background:linear-gradient(160deg,var(--h1),var(--h3));border:0}
+#survCard .fmsg{min-height:0;margin:4px 0 8px}
+.fnote{background:var(--card);border-radius:18px;padding:12px 16px;margin-top:12px;font-family:Caveat,cursive;font-size:23px;line-height:1.25;border-left:4px solid var(--acc)}
+.fnote .note{font-family:"Nunito Sans",system-ui,sans-serif}
+a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.ladder{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}
+.ladder li{color:var(--mute);font-weight:600}
+.ladder li.past{text-decoration:line-through}
+.ladder li.now{color:var(--ink);list-style:none;margin-left:-22px}
+.tpanel{display:block}
+.tsec{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.tsec+.tsec,.trow+.tsec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;margin-bottom:10px}
+.trow>b{grid-column:1/-1;font-size:15px}
+.trow>.note,.trow>.row{grid-column:1/-1;margin:0}
+@container (min-width:560px){.trow{grid-template-columns:9.5em minmax(0,1fr) minmax(0,1fr) 7.5em}.trow>b{grid-column:auto;align-self:center}.trow>.note{grid-column:auto;align-self:center}.trow>.row{grid-column:auto}}
+.ptl{position:relative;height:26px;border-radius:9px;background:var(--soft);margin-top:12px;overflow:hidden}
+.ptl i{position:absolute;top:0;bottom:0;background:#8c7aa8;border-radius:5px}
+.ptlx{position:relative;height:18px;font-size:11.5px;font-weight:700;color:var(--mute)}
+.ptlx span{position:absolute;top:2px;white-space:nowrap}
+.cgrid{display:grid;gap:5px 3px;align-items:center;font-size:12.5px;font-weight:700;margin-top:6px}
+.cgrid i{aspect-ratio:1;border-radius:50%;background:var(--soft);width:100%;max-width:20px;justify-self:center}
+.cgrid i.on{background:var(--c)}
+.cgrid i.rp{outline:3px solid color-mix(in srgb,#8c7aa8 35%,transparent)}
+.cgrid .cd{text-align:center;color:var(--mute);font-size:11px}
+.gnum{font-family:Fraunces,Georgia,serif;font-size:104px;line-height:1;margin:8px 0 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gBody h1{margin:0 0 8px}
+.kitd{border-top:1px solid var(--line);padding:4px 0}
+.kitd summary{min-height:46px;display:flex;align-items:center;gap:6px;font-weight:800;cursor:pointer}
+.kitd[open] summary{margin-bottom:4px}
 /* ---- themes ---- */
 :root{--h1:light-dark(#ffe6d2,#2e1636);--h2:light-dark(#ffd0dc,#1c1532);--h3:light-dark(#f8d6f0,#191334);--g1:light-dark(#ffe3d3,#2b1435);--g2:light-dark(#ffe2ec,#1b1a3a);--g3:light-dark(#fff0d8,#20122a)}
 [data-pal=midnight]{--bg:light-dark(#f4f3fb,#0a0c1b);--card:light-dark(#fdfcff,#151933);--line:light-dark(#e3e2f3,#272c4d);--soft:light-dark(#efeefb,#1c2142);--dawn1:light-dark(#e3e4fb,#191c3d);--dawn2:light-dark(#ead9f6,#121530);--h1:light-dark(#dfe3ff,#1f2352);--h2:light-dark(#e9dcff,#171a3c);--h3:light-dark(#f6dff1,#2a1b48);--g1:light-dark(#dfe4ff,#1b2050);--g2:light-dark(#efdcff,#2a1846);--g3:light-dark(#e6f0ff,#101a3a);--ink:light-dark(#1e1b3a,#eceaff);--mute:light-dark(#67628c,#a9a6cc)}
@@ -413,18 +452,26 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
      <h1 id="greet">Good morning</h1>
      <div class="pills" id="pills"></div>
      <div id="wakeEdit"></div>
+     <div id="timesEdit"></div>
      <p class="why" id="why"></p>
      <div id="next"></div>
      <div id="banners"></div>
      <div class="fig" id="arcFig"><svg id="arc" role="img" aria-label="Your day from wake to bed"></svg></div>
     </div>
-    <div class="card span" id="gsCard" hidden>
+    <div class="card span" id="survCard" hidden></div>
+    <div class="card span" id="cbCard" hidden></div>
+    <div class="card span" id="careCard">
+     <div class="head"><h2><i class="ic" style="--c:#22b0a0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Basic care</h2><span class="count" id="careN"></span></div>
+     <p class="note" id="careNote" style="margin:-4px 0 10px"></p>
+     <div class="care" id="careList"></div>
+    </div>
+    <div class="card span nsv" id="gsCard" hidden>
      <div class="head"><h2><i class="ic" style="--c:#e8505b"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i>Getting started</h2><span class="count" id="gsCount"></span></div>
      <div class="bar"><i id="gsBar" style="background:var(--ok)"></i></div>
      <div class="gsgrid" id="gsList"></div>
      <div class="row"><button class="ghost" data-a="gsHide">Hide this list</button><span class="note">One at a time. There's no rush.</span></div>
     </div>
-    <div class="card wide" id="schedCard">
+    <div class="card wide nsv" id="schedCard">
      <div class="head"><h2><i class="ic" style="--c:#7c5cd6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>My schedule</h2><span class="count" id="scCount"></span></div>
      <div class="seg" id="scTabs"></div>
      <div class="strip" id="scStrip"></div>
@@ -432,13 +479,13 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
      <form class="row" id="scForm"><input type="text" id="scLabel" placeholder="What, like Work or Drive to work" aria-label="What" autocomplete="off"><input type="time" id="scStart" aria-label="Starts" required><input type="time" id="scEnd" aria-label="Ends" required><select id="scCat" aria-label="Type"></select><button class="btn">Add</button></form>
      <div class="row" id="scBtns"></div>
     </div>
-    <div class="card">
+    <div class="card nsv">
      <div class="head"><h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i>Wake-up routine</h2><span class="count" id="rtCount"></span></div>
      <div class="bar"><i id="rtBar"></i></div>
      <ul class="list rt" id="rtList"></ul>
      <p class="note" id="rtNote"></p>
     </div>
-    <div class="card">
+    <div class="card nsv">
      <div class="head"><h2><i class="ic" style="--c:#7c5cd6"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></svg></i>Daily tasks</h2><span class="count" id="tkCount"></span></div>
      <div class="bar"><i id="tkBar"></i></div>
      <ul class="list" id="tkList"></ul>
@@ -451,12 +498,12 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
      <div class="sub" id="ideaH"></div>
      <div class="chips" id="ideas"></div>
     </div>
-    <div class="card">
+    <div class="card nsv">
      <div class="head"><h2><i class="ic" style="--c:#e0457b"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-6.6 0-3.4 2.6-5.4 3.6-8.4.4 2 1.6 3.2 2.6 3.6C12 6.4 13.6 4 15.6 3c-.4 3 3.4 5.4 3.4 10.4C19 18.2 16 21 12 21z"/></svg></i>Habits</h2><span class="count" id="hbCount"></span></div>
      <div id="hbList"></div>
      <form class="row" id="hbForm"><input type="text" id="hbText" placeholder="New habit, like Read 10 pages" aria-label="New habit" autocomplete="off"><button class="btn">Add</button></form>
     </div>
-    <div class="card">
+    <div class="card nsv">
      <div class="head"><h2><i class="ic" style="--c:#2a8fd8"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Week ahead</h2><span class="count" id="wkCount"></span></div>
      <div id="wkList"></div>
      <form class="row" id="wkForm"><input type="text" id="wkText" placeholder="Plan something for later" aria-label="Task for later" autocomplete="off"><select id="wkDay" aria-label="Which day"></select><button class="btn">Add</button></form>
@@ -464,6 +511,7 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
     <div class="card wide" id="sleepCard">
      <div class="head"><h2><i class="ic" style="--c:#6a4fa3"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></i>Sleep</h2><span class="count" id="slAvg"></span></div>
      <div id="slPlan"></div>
+     <div class="row" style="margin-top:8px"><button class="mini" data-a="timesOpen" data-v="scroll">Change my usual sleep and wake times</button></div>
      <div class="timer" id="sleepTimer" style="margin-top:12px"></div>
      <div class="sstat" id="slStats"></div>
      <div class="sub">Last 7 nights</div>
@@ -479,7 +527,7 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
      <div class="head"><h2><i class="ic" style="--c:#2a8fd8"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></i>Water</h2><span class="count" id="waterLbl"></span></div>
      <div class="water" id="water"></div>
     </div>
-    <div class="card">
+    <div class="card nsv">
      <div class="head"><h2><i class="ic" style="--c:#3c9d74"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></svg></i>Your garden</h2><span class="count" id="gdPts"></span></div>
      <div class="garden"><svg id="garden" viewBox="0 0 120 140" role="img" aria-label="Your rewards garden"></svg><div><b id="gdTitle" style="font-family:Fraunces,Georgia,serif;font-size:20px"></b><p class="note" id="gdNote" style="margin:4px 0 0"></p><div class="meter"><i id="gdBar" style="background:var(--ok)"></i></div></div></div>
     </div>
@@ -500,6 +548,7 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
      <div id="clEdit"></div>
      <form class="row" id="clForm"><input type="text" id="clText" placeholder="Add a job" aria-label="Cleaning job" autocomplete="off"><select id="clFreq" aria-label="How often"></select><input type="number" id="clMin" min="1" step="5" placeholder="min" aria-label="Minutes"><button class="btn">Add</button></form>
     </div>
+    <div class="card" id="resetCard"></div>
    </div>
   </section>
 
@@ -544,7 +593,9 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
       <div class="fig" id="mwFig"><svg id="moodWeek" role="img" aria-label="Mood this week"></svg></div>
       <p class="note" id="mwSum" style="margin:6px 0 0"></p>
      </div>
+     <div class="card" id="signsCard"></div>
      <div class="card" id="cope"></div>
+     <div class="card" id="kitCard"></div>
      <div class="card">
       <div class="head"><h2><i class="ic" style="--c:#22b0a0"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i>Today's check-ins</h2><span class="count" id="emoN"></span></div>
       <div id="emoList"></div>
@@ -646,6 +697,8 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
      <div class="week" id="week"></div>
      <div class="legend" id="legend"></div>
     </div>
+    <div class="card" id="patchCard"></div>
+    <div class="card" id="careStat"></div>
     <div class="card span" id="review"></div>
     <div class="card span" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h2><i class="ic" style="--c:#6a4fa3"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></i>Monthly summary</h2><p class="note" style="margin:4px 0 0">Mood, sleep, medication and period on one page. Handy for a doctor or therapist. Your diary is never included.</p></div><button class="btn" data-a="report">Open summary</button></div>
    </div>
@@ -736,6 +789,7 @@ input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc
 <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 <div class="savebar" id="savebar"><span>Unsaved changes</span><button class="ghost" data-a="discardS">Undo</button><button class="btn" data-a="saveS">Save</button></div>
 <div id="focus" role="dialog" aria-label="Focus session"><div class="fwrap"><div id="fBody"></div></div></div>
+<div id="ground" role="dialog" aria-label="Grounding exercise"><div class="fwrap"><div id="gBody"></div></div></div>
 <div id="wind" role="dialog" aria-label="Wind down"><div class="fwrap"><div id="wBody"></div></div></div>
 <div id="report" role="dialog" aria-label="Monthly summary"></div>
 <div id="breath" role="dialog" aria-label="Breathing exercise"><div><div class="orb" id="orb"></div><p id="bText">Breathe in</p><div class="note">In for 4, hold for 4, out for 4, hold for 4</div><div class="row" style="justify-content:center;margin-top:20px"><button class="btn" data-a="breathEnd">I feel calmer</button></div></div></div>
@@ -783,7 +837,11 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const dayLabel=(k,o)=>parse(k).toLocaleDateString(undefined,o||{weekday:'long',day:'numeric',month:'long'});
 
 const DEF={workDays:[1,2,3,4,5],shiftStart:'09:00',shiftEnd:'17:00',wakeWork:'06:30',wakeOff:'08:30',bedGoal:'22:45',bedWork:'22:45',bedOff:'23:30',pal:'sunrise',schedOff:[],sleepGoal:8,waterGoal:8,cur:'$',budget:0,why:'Future me will thank me for today.',name:'',accent:'rose',theme:'auto',clock:'12',hideScores:false,showSun:true,showIdeas:true,showPeriod:true,
- reminders:{on:false,wake:true,water:true,meds:true,bed:true},pin:null,lockMode:'app',meds:[],habits:[],worries:[],hard:[],chime:true,gs:{},lastBackup:null,bkSnooze:null,
+ reminders:{on:false,wake:true,water:true,meds:true,bed:true},survival:null,patches:[],comeback:null,people:[],futureNote:'',perDay:false,dayTimes:{},lastOpen:null,warnSnooze:null,back:null,
+ smsText:"Hey, I'm having a rough few days. You don't need to fix anything, could you just check in on me?",
+ foods:['Toast','Cereal','A banana','Yoghurt','Crackers and cheese','Instant noodles','A protein shake','Leftovers','Ordering in (that counts)'],
+ ladder:['Have a shower or a bath. Slowly is fine.','Bring cups, plates and rubbish out of your room.','Put one load of laundry on.','Reply to one message you have been avoiding.','Go outside for 10 minutes.','Try the first 3 steps of your wake-up routine.'],
+ signs:['Sleeping much more than usual','Skipping meals','Not replying to messages','Not showering','Staying in bed past lunch','Everything feels pointless','Cancelling plans'].map(t=>({id:uid(),t})),pin:null,lockMode:'app',meds:[],habits:[],worries:[],hard:[],chime:true,gs:{},lastBackup:null,bkSnooze:null,
  routineWork:[[0,'Wake up, drink a glass of water'],[5,'Open the curtains and make the bed'],[15,'Stretch for 10 minutes'],[30,'Shower and get dressed'],[50,'Breakfast, phone stays down'],[70,'Write my top 3 for today'],[85,'Pack my bag and head out']].map(([off,t])=>({id:uid(),off,t})),
  routineOff:[[0,'Wake up slowly, water first'],[10,'Make the bed'],[20,'Walk outside for 20 minutes'],[50,'Shower and a proper breakfast'],[80,'Journal for 5 minutes'],[90,'Pick one thing to enjoy today']].map(([off,t])=>({id:uid(),off,t})),
  clean:[['Make the bed','daily',5],['Clear the desk and bedside table','daily',10],['Put clothes away','daily',10],['Take out the trash','3',5],['Vacuum the floor','6',20],['Laundry','0',45],['Change the bedsheets','0',15],['Dust shelves and surfaces','4',15],['Wipe the mirror and windows','2',10]].map(([t,f,min])=>({id:uid(),t,f,min}))};
@@ -795,13 +853,13 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)||S}catch(e){}
 if(!S.days||typeof S.days!=='object')S.days={};
 const fresh=!S.settings;
 const genWork=(a,b)=>{const A=toM(a)??540,B=toM(b)??1020;return [{id:uid(),label:'Travel to work',cat:'travel',start:toT(A-30),end:toT(A)},{id:uid(),label:'Work',cat:'work',start:toT(A),end:toT(B)},{id:uid(),label:'Travel home',cat:'travel',start:toT(B),end:toT(B+30)}]};
-const fill=s=>{const o=Object.assign(clone(DEF),s||{});o.reminders=Object.assign(clone(DEF.reminders),o.reminders||{});['meds','habits','worries','hard','schedOff'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});if(!Array.isArray(o.menu))o.menu=DEFMENU();if(!o.gs||typeof o.gs!=='object')o.gs={};
+const fill=s=>{const o=Object.assign(clone(DEF),s||{});o.reminders=Object.assign(clone(DEF.reminders),o.reminders||{});['meds','habits','worries','hard','schedOff','patches','people','foods','ladder','signs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});if(!o.dayTimes||typeof o.dayTimes!=='object')o.dayTimes={};if(!Array.isArray(o.menu))o.menu=DEFMENU();if(!o.gs||typeof o.gs!=='object')o.gs={};
  if(s&&s.bedGoal&&!s.bedWork){o.bedWork=s.bedGoal;o.bedOff=s.bedGoal}
  if(!Array.isArray(o.schedWork))o.schedWork=genWork(o.shiftStart,o.shiftEnd);
  return o};
 S.settings=fill(S.settings);
 const st=()=>S.settings;
-function calcDS(){const s=st(),w=Math.min(toM(s.wakeWork)??420,toM(s.wakeOff)??480),b=Math.max(relBed(toM(s.bedWork))??-60,relBed(toM(s.bedOff))??-60);let v=b<w?Math.round((b+w)/2):w-60;DS=Math.min(Math.max(v,0),660)}
+function calcDS(){const s=st();let W=[s.wakeWork,s.wakeOff],B=[s.bedWork,s.bedOff];if(s.perDay){const V=Object.values(s.dayTimes||{});if(V.length){W=V.map(x=>x.wake);B=V.map(x=>x.bed)}}const w=Math.min(...W.map(t=>toM(t)??480)),b=Math.max(...B.map(t=>relBed(toM(t))??-60));let v=b<w?Math.round((b+w)/2):w-60;DS=Math.min(Math.max(v,0),660)}
 calcDS();
 let cur=today(),view='today',rtTab='routineWork',sel=null,emoSel=null,emoDraft={feels:[],int:3,help:[],note:''},promptOff=0,dyQuery='',wipeArmed=false,D=null,wakeOpen=false,openSteps=null,unlocked=false;
 
@@ -810,13 +868,16 @@ const blank=()=>({tasks:[],routine:{},clean:{},log:[],feel:[],emo:[],grat:['',''
 const get=k=>S.days[k]||blank();
 const mut=k=>{let d=S.days[k];if(!d)d=S.days[k]=blank();if(d.sample)d.sample=false;for(const[f,v]of Object.entries(blank()))if(d[f]==null)d[f]=clone(v);return d};
 const isWork=k=>{const d=S.days[k];if(d&&d.work!=null)return d.work;return st().workDays.includes(parse(k).getDay())};
-const baseWake=k=>toM(isWork(k)?st().wakeWork:st().wakeOff)??420;
+const dayT=k=>st().perDay?st().dayTimes?.[parse(k).getDay()]:null;
+const baseWake=k=>toM(dayT(k)?.wake)??toM(isWork(k)?st().wakeWork:st().wakeOff)??420;
 const wakeFor=k=>toM(get(k).wakeAt)??baseWake(k);
 const routineFor=k=>{const l=(isWork(k)?st().routineWork:st().routineOff).slice().sort((a,b)=>a.off-b.off);return get(k).low?l.slice(0,3):l};
 const tasksFor=k=>{const t=get(k).tasks||[];return get(k).low?t.slice(0,3):t};
 const cleanAll=k=>{const w=String(parse(k).getDay());return st().clean.filter(c=>c.f==='daily'||c.f===w)};
 const cleanFor=k=>get(k).low?cleanAll(k).slice(0,1):cleanAll(k);
-const bedBase=k=>toM(isWork(shift(k,1))?st().bedWork:st().bedOff)??1380;
+const bedBase=k=>toM(dayT(k)?.bed)??toM(isWork(shift(k,1))?st().bedWork:st().bedOff)??1380;
+const survOn=()=>!!st().survival;
+const inPatch=k=>st().patches.some(p=>k>=p.start&&k<=(p.end||today()));
 const bedFor=k=>pm(toM(get(k).bedAt)??bedBase(k));
 const blocksFor=k=>(S.days[k]&&S.days[k].sched)||(isWork(k)?st().schedWork:st().schedOff);
 const spanOf=b=>{let s=pm(toM(b.start)),e=pm(toM(b.end));if(s==null||e==null)return null;if(e<=s)e+=1440;return [s,e]};
@@ -840,7 +901,7 @@ function score(k){
  return tot?Math.round(done/tot*100):0;
 }
 const cnt=o=>Object.values(o||{}).filter(Boolean).length;
-function wins(k){const d=get(k);return cnt(d.routine)+(d.tasks||[]).filter(t=>t.done).length+cnt(d.clean)+(d.log||[]).length+(workedDone(k)?1:0)+((d.journal||'').trim()?1:0)+(d.emo||[]).length+cnt(d.habits)+cnt(d.meds)}
+function wins(k){const d=get(k);return cnt(d.routine)+(d.tasks||[]).filter(t=>t.done).length+cnt(d.clean)+(d.log||[]).length+(workedDone(k)?1:0)+((d.journal||'').trim()?1:0)+(d.emo||[]).length+cnt(d.habits)+cnt(d.meds)+cnt(d.care)+(d.cb?1:0)+cnt(d.reset)}
 
 /* ---------- saving: this device first (batched), then a private copy in your account ---------- */
 let R=null,lT=null;const writing={},again={},timers={};
@@ -947,39 +1008,100 @@ let tt=null;function toast(m){const t=$('toast');t.textContent=m;t.classList.add
 function renderToday(){
  const d=get(cur),w=isWork(cur),n=st().name.trim(),isT=cur===today(),now=nowPM(),wk=wakeFor(cur),bd=bedFor(cur),custom=d.wakeAt!=null;
  const since=now-wk,greet=since<0?'Up early':since<240?'Good morning':since<540?'Good afternoon':now<bd-90?'Good evening':'Winding down';
- $('greet').textContent=isT?greet+(n?', '+n:''):'Planning '+dayLabel(cur);
+ $('greet').textContent=survOn()&&isT?(n?'Hey '+n+'. Just the basics.':'Just the basics today.'):isT?greet+(n?', '+n:''):'Planning '+dayLabel(cur);
+ document.body.classList.toggle('surv',survOn());
  $('heroCard').classList.toggle('night',isT&&(now>=bd-120||now<wk));
  const wb=blocksFor(cur).find(b=>b.cat==='work'),ws=wb&&spanOf(wb);
  let p=`<button class="pill" data-a="daytype" title="Switch between work day and day off">${w?'Work day'+(ws?' · '+fmt(ws[0])+'–'+fmt(ws[1]):''):'Day off'}</button>`;
- p+=`<button class="pill" data-a="wakeOpen" aria-expanded="${wakeOpen}">Wake ${fmt(wk)}${custom?' (today only)':''} · change</button>`;
- p+=`<button class="pill" data-a="bedOpen" aria-expanded="${bedOpenS}">Bed ${fmt(bd)} · change</button>`;
+ p+=`<button class="pill" data-a="timesOpen" aria-expanded="${timesOpen}">Wake ${fmt(wk)} · bed ${fmt(bd)}${custom||d.bedAt!=null?' (changed)':''} · change</button>`;
  if(isT&&ws){if(now>=ws[0]&&now<ws[1])p+=`<button class="pill" data-a="sbNow" data-v="end" data-id="${wb.id}" data-tab="day" style="background:var(--grad);color:#fff;border-color:transparent">Finish work now</button>`;else if(now>=ws[1])p+=`<span class="pill">Work done ✓</span>`}
  if(isT&&now>=bd-150&&!st().sleepAt)p+=`<button class="pill" data-a="wind">Wind down</button>`;
  p+=`<button class="pill" data-a="low" aria-pressed="${!!d.low}">${d.low?'Low-energy day on':'Low-energy day'}</button>`;
- p+=`<button class="pill" data-a="breathe">Breathe</button>`;
+ p+=`<button class="pill" data-a="survOn">Survival mode</button><button class="pill" data-a="breathe">Breathe</button><button class="pill" data-a="ground">Ground me</button>`;
  const c=wins(cur);if(c)p+=`<span class="pill">${c} ${c===1?'thing':'things'} done</span>`;
+ if(survOn())p=`<span class="pill">Survival mode · day ${diff(st().survival.since,today())+1}</span><button class="pill" data-a="breathe">Breathe</button><button class="pill" data-a="ground">Ground me</button>`+(c?`<span class="pill">${c} ${c===1?'thing':'things'} done</span>`:'');
  $('pills').innerHTML=p;
  $('wakeEdit').innerHTML=wakeOpen?`<div class="panel"><label class="lab" style="flex:1 1 150px">New wake-up time<input type="time" id="wakeNew" value="${toT(wk)}"></label><div class="row" style="margin:0"><button class="btn" data-a="wakeSave" data-v="day">Save for today</button><button class="ghost" data-a="wakeSave" data-v="all">Every ${w?'work day':'day off'}</button>${custom?'<button class="ghost" data-a="wakeSave" data-v="reset">Use usual time</button>':''}<button class="ghost" data-a="wakeOpen">Cancel</button></div></div>`:'';
  $('why').textContent=(st().why?st().why.trim()+' ':'')+LINES[parse(cur).getDate()%LINES.length];
- const samples=Object.values(S.days).some(x=>x.sample);let b='';
+ const samples=Object.values(S.days).some(x=>x.sample);let b='';const sv=survOn();
+ if(!sv&&isT&&st().back)b+=`<div class="banner"><span>Welcome back. You don't need to catch up on anything. Were the last few days a rough patch?</span><span class="row" style="margin:0"><button class="ghost" data-a="backLog">Yes, log it</button><button class="ghost" data-a="survOn">Survival mode</button><button class="ghost" data-a="backNo">Just busy</button></span></div>`;
+ if(!sv&&!st().back&&dipRisk())b+=`<div class="banner"><span>The last few days look heavy. This might be the start of a dip. Want to make everything smaller for a while?</span><span class="row" style="margin:0"><button class="ghost" data-a="survOn">Survival mode</button><button class="ghost" data-a="warnNo">I'm okay</button></span></div>`;
  if(samples)b+=`<div class="banner"><span>The past six days are an example week so you can see the charts.</span><button class="ghost" data-a="clearSample">Clear examples</button></div>`;
- if(parse(cur).getDay()===0&&cur===today()&&!get(cur).review?.done)b+=`<div class="banner"><span>It's Sunday. Take two minutes for your look-back.</span><button class="ghost" data-go="stats">Open look-back</button></div>`;
- if(cur===today()){const y=shift(cur,-1),yd=S.days[y],left=yd&&!yd.sample&&!yd.carried?(yd.tasks||[]).filter(t=>!t.done):[];
+ if(!sv&&parse(cur).getDay()===0&&cur===today()&&!get(cur).review?.done)b+=`<div class="banner"><span>It's Sunday. Take two minutes for your look-back.</span><button class="ghost" data-go="stats">Open look-back</button></div>`;
+ if(cur===today()&&!sv){const y=shift(cur,-1),yd=S.days[y],left=yd&&!yd.sample&&!yd.carried&&!st().back&&!inPatch(y)?(yd.tasks||[]).filter(t=>!t.done):[];
   if(left.length)b+=`<div class="banner"><span>${left.length} ${left.length===1?'task':'tasks'} from yesterday ${left.length===1?"isn't":"aren't"} done. That's okay.</span><span class="row" style="margin:0"><button class="ghost" data-a="carry" data-v="bring">Bring to today</button><button class="ghost" data-a="carry" data-v="drop">Let ${left.length===1?'it':'them'} go</button></span></div>`;
   if(isHard(cur))b+=`<div class="banner"><span>Today feels heavy. Go gently. ${st().hard.length?'Your hard-day plan is ready.':''}</span><button class="ghost" data-a="openHard">${st().hard.length?'Open my plan':'Things that help'}</button></div>`}
- if(cur===today()&&needBackup())b+=`<div class="banner"><span>Your planner lives only on this device. ${st().lastBackup?'It\'s been a week since your last backup.':'Save a backup file so nothing gets lost.'}</span><span class="row" style="margin:0"><button class="ghost" data-a="dlBackup">Download backup</button><button class="ghost" data-a="bkLater">Later</button></span></div>`;
+ if(!sv&&cur===today()&&needBackup())b+=`<div class="banner"><span>Your planner lives only on this device. ${st().lastBackup?'It\'s been a week since your last backup.':'Save a backup file so nothing gets lost.'}</span><span class="row" style="margin:0"><button class="ghost" data-a="dlBackup">Download backup</button><button class="ghost" data-a="bkLater">Later</button></span></div>`;
  if(d.dump&&!d.dumpSeen)b+=`<div class="banner"><span>Note from last night: ${esc(d.dump)}</span><button class="ghost" data-a="dumpOk">Got it</button></div>`;
  $('banners').innerHTML=b;
  $('clearSample2').style.display=samples?'':'none';
- $('arcFig').style.display=st().showSun?'':'none';
+ $('arcFig').style.display=st().showSun&&!sv?'':'none';$('why').hidden=sv;
+ renderSurv();renderCb();renderCare();renderTimes();
  renderSetup();renderNext();renderSchedule();renderRoutine();renderTasks();renderWeek();renderHabits();renderSleep();renderGarden();drawArc();
 }
 function nextItem(){
  const d=get(cur),w=wakeFor(cur);
+ if(survOn()){const c=CARE.find(x=>!d.care?.[x[0]]);return c?{a:'care',id:c[0],t:c[1],m:c[2]}:null}
  const r=routineFor(cur).find(x=>!d.routine?.[x.id]);if(r)return{a:'rt',id:r.id,t:r.t,m:fmt(w+r.off)+' · wake-up routine'};
  const t=tasksFor(cur).find(x=>!x.done);if(t){const s=(t.steps||[]).find(x=>!x.done);if(s)return{a:'step',id:s.id,t:s.t,m:'Next small step of: '+t.text,tid:t.id};return{a:'tk',id:t.id,t:t.text,m:'Task'+(t.min?' · about '+hm(t.min):'')}}
  const c=cleanFor(cur).find(x=>!d.clean?.[x.id]);if(c)return{a:'cl',id:c.id,t:c.t,m:'Cleaning · about '+hm(c.min||0)};
  return null;
+}
+const CARE=[['drink','Drink something','Any drink counts','#2a8fd8','Drink'],['eat','Eat anything','A snack counts','#f5901e','Eat'],['teeth','Brush teeth','Mouthwash or gum counts','#22b0a0','Teeth'],['wash','Wash','A face wipe or a splash of water counts','#7c5cd6','Wash'],['clothes','Fresh clothes','Clean underwear or a top counts','#e0457b','Clothes'],['up','Sit up or move rooms','Sitting by a window counts','#3c9d74','Up'],['air','Daylight or fresh air','Opening the curtains counts','#e3a21a','Daylight'],['talk','Reach out to someone','Sending an emoji counts','#e8505b','Reach out']];
+const RESET=['Open the curtains and a window','All rubbish into one bag','Cups and plates to the kitchen','Clothes into one pile (sorting can wait)','Fresh pillowcase, or just shake out the duvet','Put water, chargers and meds where you can reach them','Spray something that smells nice'];
+function renderCare(){
+ const d=get(cur),n=CARE.filter(c=>d.care?.[c[0]]).length;
+ $('careN').textContent=`${n} of ${CARE.length}`;
+ $('careNote').textContent=survOn()?'Each one counts as a win. Even one is enough today.':n>=CARE.length?'All the basics today. That is real self-care.':'The small things that keep you going. Tick what you managed. The easy version always counts.';
+ $('careList').innerHTML=CARE.map(c=>`<button class="cr" style="--c:${c[3]}" data-a="care" data-v="${c[0]}" aria-pressed="${!!d.care?.[c[0]]}"><i></i><span>${c[1]}<small>${c[2]}</small></span></button>`).join('');
+}
+function renderSurv(){
+ const c=$('survCard'),s=st();c.hidden=!survOn();if(c.hidden){c.innerHTML='';return}
+ const n=diff(s.survival.since,today())+1,past=s.patches.filter(p=>p.end),avg=past.length?Math.round(past.reduce((a,p)=>a+diff(p.start,p.end)+1,0)/past.length):0,d=get(cur);
+ c.innerHTML=`<div class="head"><h2><i class="ic" style="--c:#8c7aa8"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></i>Survival mode</h2><span class="count">Day ${n}</span></div>
+ <p class="fmsg">The only goal is to get through today. Everything else is paused, and nothing is falling behind.</p>
+ <p class="note">${past.length?`You've come out of every rough patch so far: ${past.length} ${past.length===1?'time':'times'}${avg?', usually after about '+avg+' '+(avg===1?'day':'days'):''}. This one will pass too.`:'This is a rough patch, not who you are. It will pass.'} Habit streaks are paused, so nothing breaks.</p>
+ ${s.futureNote.trim()?`<div class="fnote"><span class="note">A note from you, on a better day</span><br>${esc(s.futureNote.trim()).replace(/\n/g,'<br>')}</div>`:''}
+ ${s.meds.length?`<div class="sub">Medication</div><div class="chips">${s.meds.map(m=>`<button class="chip" data-a="md" data-id="${m.id}" aria-pressed="${!!d.meds?.[m.id]}">${d.meds?.[m.id]?'✓ ':''}${esc(m.name)}</button>`).join('')}</div>`:''}
+ <div class="sub">Easy food, no cooking</div><div class="chips">${s.foods.map((f,i)=>`<button class="chip" data-a="food" data-v="${i}">${esc(f)}</button>`).join('')||'<span class="note">Add easy foods in My low-tide kit on Feelings.</span>'}</div>
+ <div class="sub">Reach out</div><div class="chips">${s.people.map(p=>`<a class="chip" href="sms:${String(p.phone).replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(s.smsText)}" data-a="texted">Text ${esc(p.name)}</a>`).join('')||'<span class="note">Add someone you trust in My low-tide kit on Feelings. A message is ready to send.</span>'}</div>
+ <div class="row"><button class="ghost" data-a="breathe">Breathe</button><button class="ghost" data-a="ground">Ground me</button><button class="btn" data-a="survOff">I'm starting to feel a bit better</button></div>`;
+}
+function renderCb(){
+ const c=$('cbCard'),s=st(),cb=s.comeback;c.hidden=!cb||survOn()||cur!==today();if(c.hidden){c.innerHTML='';return}
+ const L=s.ladder,n=diff(cb.since,today())+1,d=get(cur);
+ if(!L.length||n>L.length){both(x=>x.comeback=null);save('settings');c.hidden=true;return}
+ c.innerHTML=`<div class="head"><h2><i class="ic" style="--c:#3c9d74"><svg viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></i>Coming back</h2><span class="count">Day ${n} of ${L.length}</span></div>
+ <p class="note" style="margin:0">One small step a day after a rough patch. Go at your own pace.</p>
+ <div class="bar" style="margin-top:10px"><i style="width:${(n-1+(d.cb?1:0))/L.length*100}%;background:var(--ok)"></i></div>
+ <ol class="ladder">${L.map((t,i)=>`<li class="${i<n-1?'past':i===n-1?'now':''}">${i===n-1?`<button class="cr" style="--c:var(--ok)" data-a="cbDone" aria-pressed="${!!d.cb}"><i></i><span>Today: ${esc(t)}</span></button>`:esc(t)}</li>`).join('')}</ol>
+ <div class="row"><button class="ghost" data-a="cbStay">Stay on this step tomorrow</button><button class="ghost" data-go="tidy">Room reset</button><button class="ghost" data-a="cbEnd">I'm back to normal</button></div>`;
+}
+function dipRisk(){const s=st();if(survOn()||cur!==today())return 0;if(s.warnSnooze&&diff(s.warnSnooze,today())<3)return 0;
+ const ks=[0,1,2].map(i=>shift(today(),-i)),R0=ks.map(k=>S.days[k]).filter(x=>x&&!x.sample);
+ const low=R0.filter(x=>x.mood&&x.mood<=2).length,long=R0.filter(x=>(sleepMin(x)||0)>=s.sleepGoal*60+120).length,sg=(get(today()).signs||[]).filter(id=>s.signs.some(x=>x.id===id)).length;
+ const usedCare=realDays().some(k=>cnt(S.days[k].care)),noCare=usedCare?ks.slice(1).filter(k=>S.days[k]&&!S.days[k].sample&&cnt(S.days[k].care)<=1).length:0;
+ return (low>=2||sg>=2||(low>=1&&(long>=2||noCare>=2))||(long>=2&&noCare>=2))?1:0}
+function checkBack(){const s=st(),t=today();if(s.lastOpen&&s.lastOpen<t&&diff(s.lastOpen,t)>=3&&!survOn()&&realDays().length)s.back={from:shift(s.lastOpen,1),to:shift(t,-1)};s.lastOpen=t;if(D){D.lastOpen=t;D.back=s.back}save('settings')}
+/* sleep and wake times editor */
+let timesOpen=false,TM=null;
+function tmDraft(){const s=st();TM={perDay:!!s.perDay,wakeWork:s.wakeWork,wakeOff:s.wakeOff,bedWork:s.bedWork,bedOff:s.bedOff,dayTimes:clone(s.dayTimes||{})};fillDT()}
+function fillDT(){const s=st();for(let i=0;i<7;i++)if(!TM.dayTimes[i]){const w=s.workDays.includes(i),wn=s.workDays.includes((i+1)%7);TM.dayTimes[i]={wake:w?TM.wakeWork:TM.wakeOff,bed:wn?TM.bedWork:TM.bedOff}}}
+const durOf=(b,w)=>{const B=toM(b),W=toM(w);if(B==null||W==null)return '';let m=W-B;if(m<=0)m+=1440;const g=st().sleepGoal*60;return hm(m)+' of sleep'+(m<g-10?' · under your goal':'')};
+const WDN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function tmDurs(){document.querySelectorAll('#timesEdit [data-dur]').forEach(el=>{const id=el.dataset.dur;el.textContent=id==='work'?durOf(TM.bedWork,TM.wakeWork):id==='off'?durOf(TM.bedOff,TM.wakeOff):durOf(TM.dayTimes[(+id+6)%7].bed,TM.dayTimes[id].wake)})}
+function renderTimes(){const el=$('timesEdit');if(!timesOpen||!TM||survOn()){el.innerHTML='';return}
+ if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+ const d=get(cur),isT=cur===today();
+ const night=(id,lbl,b,w)=>`<div class="trow"><b>${lbl}</b><label class="lab">Go to bed<input type="time" data-tm="${id}" data-k="bed" value="${b||''}"></label><label class="lab">Wake up<input type="time" data-tm="${id}" data-k="wake" value="${w||''}"></label><span class="note" data-dur="${id}"></span></div>`;
+ const dayRow=i=>`<div class="trow"><b>${WDN[i]}</b><label class="lab">Wake up<input type="time" data-tm="${i}" data-k="wake" value="${TM.dayTimes[i].wake||''}"></label><label class="lab">Bed that night<input type="time" data-tm="${i}" data-k="bed" value="${TM.dayTimes[i].bed||''}"></label><span class="note" data-dur="${i}"></span></div>`;
+ el.innerHTML=`<div class="panel tpanel">
+ <div class="tsec"><b>${isT?'Just today':'Just '+dayLabel(cur,{weekday:'long'})}</b><span class="note">For a late night or a lie-in.</span></div>
+ <div class="trow"><label class="lab">Wake up<input type="time" id="tmWakeT" value="${toT(wakeFor(cur))}"></label><label class="lab">Go to bed<input type="time" id="tmBedT" value="${toT(bedFor(cur))}"></label><span class="row" style="margin:0"><button class="btn" data-a="tmToday">Save for ${isT?'today':'this day'}</button>${d.wakeAt!=null||d.bedAt!=null?'<button class="ghost" data-a="tmTodayReset">Use my usual</button>':''}</span></div>
+ <div class="tsec"><b>My usual times</b><div class="seg"><button data-a="tmMode" data-v="0" aria-pressed="${!TM.perDay}">Work days and days off</button><button data-a="tmMode" data-v="1" aria-pressed="${TM.perDay}">Each day of the week</button></div></div>
+ ${TM.perDay?'<p class="note" style="margin:0 0 8px">Sleep is shown for the night before each day.</p>'+[1,2,3,4,5,6,0].map(dayRow).join(''):night('work','Night before a work day',TM.bedWork,TM.wakeWork)+night('off','Night before a day off',TM.bedOff,TM.wakeOff)}
+ <div class="row"><button class="btn" data-a="tmSave">Save my usual times</button><button class="ghost" data-a="timesOpen">Close</button></div></div>`;
+ tmDurs();
 }
 function renderNext(){
  const n=nextItem(),F=st().focus;
@@ -1033,7 +1155,7 @@ function renderTasks(){
  $('ideaH').textContent=show?(isWork(cur)?'Work-day ideas':'Ideas for your day off'):'';
  $('ideas').innerHTML=show?ideas.map(i=>`<button class="chip" data-a="idea" data-t="${esc(i[0])}" data-c="${i[1]}" data-m="${i[2]}">+ ${esc(i[0])}</button>`).join(''):'';
 }
-function habitStreak(id){let n=0,k=today();if(!get(k).habits?.[id])k=shift(k,-1);while(get(k).habits?.[id]&&n<999){n++;k=shift(k,-1)}return n}
+function habitStreak(id){let n=0,k=today(),i=0;if(!get(k).habits?.[id])k=shift(k,-1);while(i++<1500){if(get(k).habits?.[id])n++;else if(!inPatch(k))break;k=shift(k,-1)}return n}
 function renderHabits(){
  const d=get(cur),H=st().habits;
  $('hbCount').textContent=H.length?`${H.filter(h=>d.habits?.[h.id]).length} of ${H.length}`:'';
@@ -1107,6 +1229,7 @@ function renderGarden(){
 
 /* ---------- Tidy ---------- */
 function renderTidy(){
+ renderReset();
  const d=get(cur),list=cleanFor(cur),other=st().clean.filter(c=>!list.includes(c));
  const n=list.filter(c=>d.clean?.[c.id]).length;
  $('clCount').textContent=`${n} of ${list.length}`;$('clBar').style.width=(list.length?n/list.length*100:0)+'%';
@@ -1120,6 +1243,7 @@ function renderTidy(){
 /* ---------- Feelings ---------- */
 function faceSvg(i,c){const mo=[-7,-3.5,0,4,8][i];return `<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="${c}"/><circle cx="14.5" cy="17" r="2.4" fill="#2b1830"/><circle cx="27.5" cy="17" r="2.4" fill="#2b1830"/><path d="M12 ${28-mo/3} Q21 ${28+mo} 30 ${28-mo/3}" stroke="#2b1830" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`}
 function renderFeelings(){
+ renderSigns();renderKit();
  const d=get(cur);
  $('faces').innerHTML=MOODS.map((m,i)=>`<button class="face" data-a="mood" data-v="${i+1}" aria-pressed="${d.mood===i+1}">${faceSvg(i,MCOL[i])}${m}</button>`).join('');
  ['energy','stress','focusL'].forEach(f=>{$(f).value=d[f]||3;$(f+'V').textContent=d[f]||'–'});
@@ -1246,6 +1370,7 @@ function drawRings(){
 }
 const weekSpent=ks=>ks.reduce((a,k)=>a+(get(k).log||[]).reduce((b,e)=>b+(+e.amt||0),0),0);
 function renderStats(){
+ renderPatches();renderCareStat();
  const ks=[...Array(7)].map((_,i)=>shift(cur,i-6)),data=ks.map(minutesBy);
  const tots=data.map(o=>Object.values(o).reduce((a,b)=>a+b,0)),mx=Math.max(60,...tots),sc=ks.map(score);
  $('week').innerHTML=ks.map((k,i)=>`<div class="wd${k===cur?' cur':''}"><span class="pct">${S.days[k]&&!st().hideScores?sc[i]+'%':''}</span><div class="stk">${CATS.map(c=>data[i][c[0]]?`<i style="height:${data[i][c[0]]/mx*100}%;background:${c[2]}" title="${c[1]}: ${hm(data[i][c[0]])}"></i>`:'').join('')}</div><span class="dn">${WD[parse(k).getDay()]} ${parse(k).getDate()}<br>${tots[i]?hm(tots[i]):''}</span></div>`).join('');
@@ -1336,11 +1461,12 @@ const fired=new Set();
 function checkReminders(){
  const R=st().reminders;if(!R.on)return;
  const k=today(),m=nowPM(),wk=wakeFor(k),bed=bedFor(k),list=[];
- if(R.wake)list.push(['wake',wk,'Good morning','Your first small step: '+(routineFor(k)[0]?.t||'drink some water')]);
+ const sv=survOn();
+ if(R.wake&&!sv)list.push(['wake',wk,'Good morning','Your first small step: '+(routineFor(k)[0]?.t||'drink some water')]);
  if(R.water)for(let t=wk+120;t<bed-60;t+=120)list.push(['water'+t,t,'Water break','Have a glass of water.']);
  if(R.meds)st().meds.forEach(md=>{const t=pm(toM(md.time));if(t!=null&&!get(k).meds?.[md.id])list.push(['med'+md.id,t,'Medication',md.name])});
- if(R.bed)list.push(['bed',bed-30,'Wind-down time','Bed at '+fmt(bed)+'. Open Sunrise to wind down.']);
- blocksFor(k).forEach(b=>{const sp=spanOf(b);if(sp&&b.cat==='travel')list.push(['blk'+b.id,sp[0]-10,'Heads up',b.label+' at '+fmt(sp[0])])});
+ if(R.bed&&!sv)list.push(['bed',bed-30,'Wind-down time','Bed at '+fmt(bed)+'. Open Sunrise to wind down.']);
+ if(!sv)blocksFor(k).forEach(b=>{const sp=spanOf(b);if(sp&&b.cat==='travel')list.push(['blk'+b.id,sp[0]-10,'Heads up',b.label+' at '+fmt(sp[0])])});
  list.forEach(([id,t,title,body])=>{const key=k+id;if(m>=t&&m<t+20&&!fired.has(key)){fired.add(key);toast(title+': '+body);notify(title,body)}});
 }
 setInterval(checkReminders,30000);
@@ -1413,6 +1539,49 @@ function drawMoodWeek(){
 
 /* ---------- celebrations ---------- */
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';document.body.appendChild(c);const cols=['#e8505b','#f2c12e','#22b0a0','#7c5cd6','#2a8fd8','#f5901e'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.background=cols[i%6];p.style.left=(35+Math.random()*30)+'vw';c.appendChild(p);const dx=(Math.random()-.5)*90,dy=-(40+Math.random()*45);p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.7}vw,${dy}vh) rotate(${Math.random()*540}deg)`,opacity:1,offset:.45},{transform:`translate(${dx}vw,${dy+75}vh) rotate(${Math.random()*1080}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'cubic-bezier(.2,.65,.4,1)'})}setTimeout(()=>c.remove(),2600)}
+
+/* ---------- rough patches ---------- */
+function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
+ $('resetCard').innerHTML=`<div class="head"><h2><i class="ic" style="--c:#22b0a0"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg></i>Room reset after a rough patch</h2><span class="count">${n} of ${RESET.length}</span></div>
+ <p class="note" style="margin:0 0 8px">${hl?'You are coming back. ':''}About 15 minutes. Go in order and stop whenever you like. It doesn't need to be perfect, just a bit lighter.</p>
+ <ul class="list">${RESET.map((t,i)=>`<li class="item${d.reset?.[i]?' done':''}" style="--c:var(--ok);grid-template-columns:minmax(0,1fr)"><button class="hit" data-a="reset" data-v="${i}" aria-pressed="${!!d.reset?.[i]}"><span class="chk"></span><span class="lbl">${esc(t)}</span></button></li>`).join('')}</ul>
+ <div class="row"><button class="ghost" data-a="resetTimer">Start a 15-minute timer</button></div>`}
+function renderSigns(){const s=st(),on=get(cur).signs||[],n=s.signs.filter(x=>on.includes(x.id)).length;
+ $('signsCard').innerHTML=`<div class="head"><h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg></i>Early warning signs</h2><span class="count">${n?n+' today':''}</span></div>
+ <p class="note" style="margin:0 0 10px">Your own signs that a dip might be starting. Tick any you notice today.</p>
+ <div class="chips">${s.signs.map(x=>`<button class="chip" data-a="sign" data-id="${x.id}" aria-pressed="${on.includes(x.id)}">${esc(x.t)}</button>`).join('')||'<span class="note">Add your signs in My low-tide kit below.</span>'}</div>
+ ${survOn()?'<p class="note">Survival mode is on. Be gentle with yourself.</p>':n>=2?`<div class="banner"><span>A few of your signs are showing. Making things smaller early can soften a dip.</span><button class="ghost" data-a="survOn">Switch on survival mode</button></div>`:''}`}
+const kitOpen={};
+function renderKit(){const el=$('kitCard');if(el.contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA')return;const s=st();
+ const list=(key,arr,lbl,ph)=>`<details class="kitd"${kitOpen[key]?' open':''} data-k="${key}"><summary>${lbl} <span class="note">· ${arr.length}</span></summary>${arr.map((x,i)=>`<div class="edit" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(typeof x==='string'?x:x.t)}</span><button class="x" data-a="kitDel" data-k="${key}" data-v="${i}" aria-label="Remove">×</button></div>`).join('')}<form class="row kitForm" data-k="${key}"><input type="text" placeholder="${ph}" aria-label="${lbl}" autocomplete="off" style="flex:1 1 180px"><button class="btn">Add</button></form></details>`;
+ el.innerHTML=`<div class="head"><h2><i class="ic" style="--c:#8c7aa8"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M12 11v5M9.5 13.5h5"/></svg></i>My low-tide kit</h2></div>
+ <p class="note" style="margin:0 0 10px">Fill this in on a good day. When a dip comes, survival mode shows it back to you, so you don't have to think.</p>
+ <label class="lab">A note to me for the bad days<textarea id="kitNote" rows="3" placeholder="You always come back from this. Remember how good the sea felt last summer.">${esc(s.futureNote)}</textarea></label>
+ ${list('signs',s.signs,'My warning signs','Like Not replying to messages')}
+ <details class="kitd"${kitOpen.people||!s.people.length?' open':''} data-k="people"><summary>People I can message <span class="note">· ${s.people.length}</span></summary>${s.people.map((p,i)=>`<div class="edit" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(p.name)} <span class="note">· ${esc(p.phone)}</span></span><button class="x" data-a="kitDel" data-k="people" data-v="${i}" aria-label="Remove">×</button></div>`).join('')}
+ <form class="row" id="pplForm"><input type="text" id="pplName" placeholder="Name" aria-label="Name" autocomplete="off" style="flex:1 1 120px"><input type="tel" id="pplPhone" placeholder="Phone number" aria-label="Phone number" autocomplete="off" style="flex:1 1 140px"><button class="btn">Add</button></form>
+ <label class="lab" style="margin-top:12px">The message to send them<textarea id="kitSms" rows="2">${esc(s.smsText)}</textarea></label></details>
+ ${list('foods',s.foods,'Easy food, no cooking','Like Toast with peanut butter')}
+ ${list('ladder',s.ladder,'Coming-back steps, one a day','Like Shower and fresh pyjamas')}`}
+function renderPatches(){const s=st(),t=today(),P=s.patches.slice().sort((a,b)=>a.start<b.start?1:-1),done=P.filter(p=>p.end),len=p=>diff(p.start,p.end||t)+1,avg=done.length?Math.round(done.reduce((a,p)=>a+len(p),0)/done.length):0;
+ const asc=done.slice().reverse(),gaps=[];for(let i=1;i<asc.length;i++)gaps.push(diff(asc[i-1].end,asc[i].start)-1);const gap=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):0;
+ const from=shift(t,-179),segs=P.filter(p=>(p.end||t)>=from).map(p=>{const a=Math.max(0,diff(from,p.start)),b=Math.min(179,diff(from,p.end||t));return `<i style="left:${a/180*100}%;width:${Math.max((b-a+1)/180*100,1)}%"></i>`}).join('');
+ let ml='';for(let i=0;i<180;i++){const k=shift(from,i);if(parse(k).getDate()===1&&i<170)ml+=`<span style="left:${i/180*100}%">${parse(k).toLocaleDateString(undefined,{month:'short'})}</span>`}
+ const sd=k=>dayLabel(k,{day:'numeric',month:'short'});
+ $('patchCard').innerHTML=`<div class="head"><h2><i class="ic" style="--c:#8c7aa8"><svg viewBox="0 0 24 24"><path d="M2 12c3-6 5-6 8 0s5 6 8 0 3-3 4-2"/></svg></i>Rough patches</h2><span class="count">Last 6 months</span></div>
+ <p class="note" style="margin:0">${done.length?`You've come through ${done.length} ${done.length===1?'rough patch':'rough patches'}. They lasted about ${avg} ${avg===1?'day':'days'}${gap>0?`, with about ${gap} ${gap===1?'day':'days'} in between`:''}. Knowing your rhythm helps you get ready for the next one.`:'When you use survival mode, the dates are kept here so you can see your pattern. You can add past ones too.'}</p>
+ <div class="ptl">${segs}</div><div class="ptlx">${ml}</div>
+ ${P.slice(0,8).map(p=>`<div class="edit" style="grid-template-columns:minmax(0,1fr) auto"><span>${sd(p.start)} – ${p.end?sd(p.end):'now'} <span class="note">· ${len(p)} ${len(p)===1?'day':'days'}</span></span><button class="x" data-a="patchDel" data-id="${p.id}" aria-label="Remove">×</button></div>`).join('')}
+ <details style="margin-top:10px"><summary>Add a past rough patch</summary><form class="row" id="patchForm"><label class="lab">From<input type="date" id="ptFrom" required></label><label class="lab">To<input type="date" id="ptTo" required></label><button class="btn">Add</button></form></details>`}
+function renderCareStat(){const ks=[...Array(14)].map((_,i)=>shift(cur,i-13));
+ $('careStat').innerHTML=`<div class="head"><h2><i class="ic" style="--c:#22b0a0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Basic care, last 14 days</h2></div>
+ <div class="cgrid" style="grid-template-columns:5.2em repeat(14,minmax(0,1fr))">${CARE.map(c=>`<span>${c[4]}</span>${ks.map(k=>`<i style="--c:${c[3]}" class="${get(k).care?.[c[0]]?'on':''}${inPatch(k)?' rp':''}"></i>`).join('')}`).join('')}<span></span>${ks.map(k=>`<span class="cd">${parse(k).getDate()}</span>`).join('')}</div>
+ <p class="note">Ringed days were rough patches. Gaps are information, not failures.</p>`}
+/* ---------- grounding ---------- */
+let gStep=0;const GROUND=[[5,'things you can see','Look around slowly and name them in your head.'],[4,'things you can touch','Your clothes, the bed, your hair, something cool.'],[3,'things you can hear','Near and far. Even a quiet hum counts.'],[2,'things you can smell','Or two smells you like, if nothing is around.'],[1,'thing you can taste','Or take a sip of water.']];
+function openGround(){gStep=0;$('ground').classList.add('on');renderGround();$('gBody').querySelector('.btn')?.focus()}
+function renderGround(){const b=$('gBody');if(gStep<5){const g=GROUND[gStep];b.innerHTML=`<div class="note">Grounding · ${gStep+1} of 5</div><div class="gnum">${g[0]}</div><h1>${g[1]}</h1><p class="fmsg">${g[2]}</p><div class="row" style="justify-content:center;margin-top:18px">${gStep?'<button class="ghost" data-a="gBack">Back</button>':''}<button class="btn" data-a="gNext">Done</button><button class="ghost" data-a="gClose">Stop</button></div>`}
+ else b.innerHTML=`<h1>You're here</h1><p class="fmsg" style="margin-top:10px">Feel your feet on the floor, or your body on the bed. You are here, right now, and this moment is okay.</p><div class="row" style="justify-content:center;margin-top:18px"><button class="ghost" data-a="gBreathe">Breathe too</button><button class="btn" data-a="gClose">Close</button></div>`}
 
 /* ---------- wind down ---------- */
 let windStep=0,windBig='',windDump='';
@@ -1543,7 +1712,7 @@ function downloadBackup(){const t=today();both(s=>s.lastBackup=t);save('settings
 function restoreFrom(txt){try{const o=JSON.parse(txt);if(!o||!o.settings||!o.days)throw 0;S.settings=fill(o.settings);S.days=o.days;D=null;setDirty(false);save('settings');Object.keys(S.days).forEach(save);renderAll();toast('Backup restored.')}catch(e){toast('That doesn\'t look like a backup.')}}
 
 function renderAll(){
- calcDS();gpC=null;applyLook();renderShell();
+ calcDS();gpC=null;if(st().lastOpen!==today())checkBack();applyLook();renderShell();
  ({today:renderToday,tidy:renderTidy,feelings:renderFeelings,health:renderHealth,diary:renderDiary,stats:renderStats,profile:renderProfile})[view]();
 }
 
@@ -1552,7 +1721,7 @@ let rq=0;const after=key=>{save(key);cancelAnimationFrame(rq);rq=requestAnimatio
 let bT=null;
 function breathe(on){const B=$('breath'),orb=$('orb'),txt=$('bText');clearInterval(bT);B.classList.toggle('on',on);if(!on)return;
  const Q=[['Breathe in',1],['Hold',1],['Breathe out',.55],['Hold',.55]];let i=0;const step=()=>{txt.textContent=Q[i][0];orb.style.transform='scale('+Q[i][1]+')';i=(i+1)%4};orb.style.transform='scale(.55)';setTimeout(step,60);bT=setInterval(step,4000);B.querySelector('button').focus()}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){breathe(false);$('wind').classList.remove('on');$('report').classList.remove('on');if(!st().fs)focusClose()}if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){breathe(false);$('wind').classList.remove('on');$('ground').classList.remove('on');$('report').classList.remove('on');if(!st().fs)focusClose()}if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
 function taskDone(t){const s=t.steps||[];if(s.length)t.done=s.every(x=>x.done)}
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g&&!g.dataset.a){go(g.dataset.go);return}
@@ -1621,6 +1790,32 @@ document.addEventListener('click',e=>{
   case 'rtDel':edit();D[rtTab]=D[rtTab].filter(x=>x.id!==id);document.activeElement?.blur();renderProfile();break;
   case 'clDel':both(s=>s.clean=s.clean.filter(x=>x.id!==id));after('settings');break;
   case 'pal':both(s=>s.pal=v);after('settings');break;
+  case 'care':{const x=d();x.care=x.care||{};x.care[v]=!x.care[v];after(cur);if(x.care[v]){if(CARE.every(c=>x.care[c[0]])){confetti();toast('Every basic today. Proud of you.')}else{const T=['That counts.','One thing done. That matters.','Well done for looking after you.','Small and real. Nice.','Your body says thank you.'];toast(T[Math.floor(Math.random()*T.length)])}}break}
+  case 'food':{const x=d();x.care=x.care||{};x.care.eat=true;after(cur);toast((st().foods[+v]||'That')+' counts as eating. Good choice.');break}
+  case 'texted':{const x=d();x.care=x.care||{};x.care.talk=true;save(cur);setTimeout(renderAll,300);break}
+  case 'survOn':{if(survOn())break;const t=today(),id0=uid();both(s=>{s.survival={since:t};s.back=null;s.comeback=null;if(!s.patches.some(p=>!p.end))s.patches.push({id:id0,start:t,end:null})});timesOpen=false;save('settings');if(view!=='today')go('today');else{renderAll();scrollTo(0,0)}toast('Survival mode on. Just the basics now. You are doing enough.');break}
+  case 'survOff':{const t=today();both(s=>{const p=s.patches.find(p=>!p.end);if(p)p.end=t;s.survival=null;s.comeback=s.ladder.length?{since:t}:null});after('settings');scrollTo(0,0);confetti();toast('Welcome back. Your coming-back plan starts today, one step at a time.');break}
+  case 'cbDone':{const x=d();x.cb=!x.cb;after(cur);if(x.cb)toast('Step done. That is how coming back works.');break}
+  case 'cbStay':both(s=>{if(s.comeback)s.comeback.since=shift(s.comeback.since,1)});after('settings');toast('Tomorrow stays on this step. No rush.');break;
+  case 'cbEnd':both(s=>s.comeback=null);after('settings');confetti();toast('Back on your feet. Proud of you.');break;
+  case 'reset':{const x=d();x.reset=x.reset||{};x.reset[v]=!x.reset[v];after(cur);if(x.reset[v]&&RESET.every((_,i)=>x.reset[i])){confetti();toast('Room reset done. Breathe it in.')}break}
+  case 'resetTimer':focusOpen();fSetup={label:'Room reset',min:15,cat:'clean'};renderFocus();break;
+  case 'sign':{const x=d();x.signs=x.signs||[];const i=x.signs.indexOf(id);if(i>=0)x.signs.splice(i,1);else x.signs.push(id);after(cur);break}
+  case 'kitDel':{const k=b.dataset.k;if(!['signs','people','foods','ladder'].includes(k))break;both(s=>s[k].splice(+v,1));after('settings');break}
+  case 'patchDel':{const p=st().patches.find(p=>p.id===id);both(s=>{s.patches=s.patches.filter(p=>p.id!==id);if(p&&!p.end)s.survival=null});after('settings');break}
+  case 'warnNo':both(s=>s.warnSnooze=today());after('settings');toast("Okay. I'll check in again in a few days.");break;
+  case 'backLog':{const b0=st().back;if(!b0)break;const id0=uid();both(s=>{s.patches.push({id:id0,start:b0.from,end:b0.to});s.back=null;s.comeback=s.ladder.length?{since:today()}:null});after('settings');toast('Logged. You came through it. Welcome back.');break}
+  case 'backNo':both(s=>s.back=null);after('settings');break;
+  case 'ground':openGround();break;
+  case 'gNext':gStep++;renderGround();break;
+  case 'gBack':gStep=Math.max(0,gStep-1);renderGround();break;
+  case 'gClose':$('ground').classList.remove('on');break;
+  case 'gBreathe':$('ground').classList.remove('on');breathe(true);break;
+  case 'timesOpen':{timesOpen=v==='scroll'?true:!timesOpen;if(timesOpen)tmDraft();renderToday();if(timesOpen)requestAnimationFrame(()=>$('timesEdit').scrollIntoView({block:'start',behavior:'smooth'}));break}
+  case 'tmMode':document.activeElement?.blur();TM.perDay=v==='1';fillDT();renderTimes();break;
+  case 'tmSave':{const bad=TM.perDay?Object.values(TM.dayTimes).some(x=>toM(x.wake)==null||toM(x.bed)==null):[TM.wakeWork,TM.wakeOff,TM.bedWork,TM.bedOff].some(t=>toM(t)==null);if(bad){toast('Fill in every time first.');break}const T0=clone(TM);both(s=>Object.assign(s,clone(T0)));timesOpen=false;after('settings');toast('Saved. Sunrise now runs on your times.');break}
+  case 'tmToday':{const w=$('tmWakeT').value,bt=$('tmBedT').value;if(toM(w)==null&&toM(bt)==null)break;const x=d();if(toM(w)!=null)x.wakeAt=w;if(toM(bt)!=null)x.bedAt=bt;timesOpen=false;after(cur);toast('Changed for '+(cur===today()?'today':dayLabel(cur,{weekday:'long'}))+' only.');break}
+  case 'tmTodayReset':{const x=d();delete x.wakeAt;delete x.bedAt;timesOpen=false;after(cur);toast('Back to your usual times.');break}
   case 'preset':{const P0=v==='owl'?{wakeWork:'11:00',wakeOff:'12:00',bedWork:'03:00',bedOff:'04:00',pal:'midnight',accent:'lilac'}:{wakeWork:'06:30',wakeOff:'08:30',bedWork:'22:30',bedOff:'23:30',pal:'sunrise',accent:'rose'};both(s=>Object.assign(s,P0));after('settings');toast(v==='owl'?'Night-owl times set. Change any of them below.':'Early-bird times set. Change any of them below.');break}
   case 'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderInstall()})}break;
   case 'scTab':scTab=v;renderSchedule();break;
@@ -1700,6 +1895,8 @@ document.addEventListener('input',e=>{
  if(t.id==='fLabel'){fSetup.label=t.value;return}
  if(t.dataset.sb==='label'){editBlocks(L=>{const q=L.find(q=>q.id===t.dataset.id);if(q)q.label=t.value},false);return}
  if(t.id==='bedNew'||t.id==='wakeNew2'){planDur();return}
+ if(t.dataset.tm!=null&&TM){if(!t.value)return;const id=t.dataset.tm,k=t.dataset.k;if(id==='work')TM[k==='wake'?'wakeWork':'bedWork']=t.value;else if(id==='off')TM[k==='wake'?'wakeOff':'bedOff']=t.value;else TM.dayTimes[id][k]=t.value;tmDurs();return}
+ if(t.id==='kitNote'||t.id==='kitSms'){const v=t.value,k=t.id==='kitNote'?'futureNote':'smsText';both(s=>s[k]=v);save('settings');return}
  if(t.id==='dySearch'){dyQuery=t.value;renderDiaryList();return}
  if(t.dataset.rte){edit();const x=D[rtTab].find(r=>r.id===t.dataset.id);if(x){if(t.dataset.rte==='off')x.off=Math.max(0,+t.value||0);else x.t=t.value}return}
  if(f){const x=mut(cur);
@@ -1710,6 +1907,7 @@ document.addEventListener('input',e=>{
   return}
  if(s){if(t.type==='time'&&!t.value)return;edit();const n=['sleepGoal','waterGoal','budget'].includes(s);D[s]=n?Math.max(0,+t.value||0):t.value}
 });
+document.addEventListener('toggle',e=>{const t=e.target;if(t.classList?.contains('kitd'))kitOpen[t.dataset.k]=t.open},true);
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='date'&&t.value){cur=t.value;renderAll();return}
@@ -1720,6 +1918,11 @@ document.addEventListener('change',e=>{
  if(t.dataset.a2==='mdTime'&&t.value){both(s=>{const m=s.meds.find(m=>m.id===t.dataset.id);if(m)m.time=t.value});after('settings')}
 });
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList.contains('stepForm'))return;e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim();if(!v)return;const t=mut(cur).tasks.find(t=>t.id===f.dataset.tid);if(t){t.steps=t.steps||[];t.steps.push({id:uid(),t:v,done:false});t.done=false;save(cur);renderTasks();document.querySelector(`.stepForm[data-tid="${t.id}"] input`)?.focus()}});
+document.addEventListener('submit',e=>{const f=e.target;
+ if(f.classList.contains('kitForm')){e.preventDefault();const inp=f.querySelector('input'),v=inp.value.trim(),k=f.dataset.k;if(!v||!['signs','foods','ladder'].includes(k))return;const item=k==='signs'?{id:uid(),t:v}:v;kitOpen[k]=true;both(s=>s[k].push(clone(item)));inp.value='';save('settings');renderKit();renderSigns();f.ownerDocument.querySelector(`.kitForm[data-k="${k}"] input`)?.focus();return}
+ if(f.id==='pplForm'){e.preventDefault();const n=$('pplName').value.trim(),p=$('pplPhone').value.trim();if(!n||!p){toast('Add a name and a phone number.');return}const o={id:uid(),name:n,phone:p};kitOpen.people=true;both(s=>s.people.push(clone(o)));save('settings');renderKit();toast(n+' added. A message is ready for them in survival mode.');return}
+ if(f.id==='patchForm'){e.preventDefault();let a=$('ptFrom').value,b2=$('ptTo').value;if(!a||!b2)return;if(b2<a)[a,b2]=[b2,a];if(b2>today())b2=today();const o={id:uid(),start:a,end:b2};both(s=>s.patches.push(clone(o)));after('settings');toast('Added. You came through that one too.');return}
+});
 $('wkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('wkText').value.trim(),k=$('wkDay').value;if(!v||!k)return;mut(k).tasks.push({id:uid(),text:v,cat:'tasks',min:0,done:false});save(k);$('wkText').value='';renderWeek();toast('Added to '+dayLabel(k,{weekday:'long'})+'.')});
 $('hdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hdText').value.trim();if(!v)return;const h={id:uid(),k:$('hdKind').value,t:v};both(s=>s.hard.push(clone(h)));$('hdText').value='';after('settings')});
 $('menuForm').addEventListener('submit',e=>{e.preventDefault();const v=$('menuText').value.trim();if(!v)return;const m={id:uid(),k:$('menuKind').value,t:v};both(s=>s.menu.push(clone(m)));$('menuText').value='';after('settings')});
@@ -1742,7 +1945,7 @@ addEventListener('beforeunload',e=>{if(D){e.preventDefault();e.returnValue=''}})
 const h0=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h0)&&!(h0==='diary'&&st().pin&&st().lockMode==='diary')?h0:'today';
 renderAll();checkLock();
 if(st().fs){$('focus').classList.add('on');renderFocus()}
-{const q=new URLSearchParams(location.search).get('do');if(q){history.replaceState(null,'',location.pathname+location.hash);if(q==='focus')focusOpen();if(q==='breathe')breathe(true)}}
+{const q=new URLSearchParams(location.search).get('do');if(q){history.replaceState(null,'',location.pathname+location.hash);if(q==='focus')focusOpen();if(q==='breathe')breathe(true);if(q==='survival'){if(!survOn())document.querySelector('[data-a="survOn"]')?.click()}if(q==='ground')openGround()}}
 let rT=null;const ro=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>{if(view==='today'){drawArc();drawSleep()}if(view==='stats'){drawDonut();drawRings()}if(view==='feelings'){drawMoodWeek();drawEmoDonut();drawSpark()}},60)});
 ['arcFig','donut','emoDonut','moodSpark','slChart','moodWeek'].forEach(i=>ro.observe($(i).parentElement));
 setInterval(()=>{if(document.hidden)return;const t=today();if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t;renderAll();return}if(view==='today'){drawArc();renderSchedule();if(st().sleepAt)renderSleep()}},60000);

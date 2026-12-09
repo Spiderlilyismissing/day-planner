@@ -44,6 +44,30 @@
    ]
   },
   {
+   "name": "I'm struggling: survival mode",
+   "short_name": "Survival",
+   "url": "./?do=survival#today",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Ground me (5-4-3-2-1)",
+   "short_name": "Ground me",
+   "url": "./?do=ground#today",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "How am I feeling?",
    "short_name": "Feelings",
    "url": "./#feelings",
