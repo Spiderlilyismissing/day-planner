@@ -207,7 +207,7 @@ input[type=range]{accent-color:var(--acc);border:0;padding:0;background:none}
 .keys button{width:72px;height:72px;border-radius:50%;background:var(--card);font:650 26px Fraunces,Georgia,serif}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.toast{white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast{white-space:normal;width:max-content;max-width:min(92vw,520px);text-align:center;line-height:1.35;position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 /* ---- refresh: soft layered dawn look ---- */
@@ -356,6 +356,13 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 #upd.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 #upd button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800}
 @media (prefers-reduced-motion:reduce){.shp,.shbg{animation:none}#upd{transition:none}}
+.tgl{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--soft);cursor:pointer}
+.tgl input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;min-height:0;padding:0;border-radius:999px;border:0;background:var(--line);position:relative;transition:background .2s;margin-top:2px}
+.tgl input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.tgl input:checked{background:var(--acc)}
+.tgl input:checked::after{transform:translateX(18px)}
+.tgl b{display:block;font-size:15px}
+.tgl small{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:2px}
 /* ---- themes ---- */
 :root{--h1:light-dark(#ffe6d2,#2e1636);--h2:light-dark(#ffd0dc,#1c1532);--h3:light-dark(#f8d6f0,#191334);--g1:light-dark(#ffe3d3,#2b1435);--g2:light-dark(#ffe2ec,#1b1a3a);--g3:light-dark(#fff0d8,#20122a)}
 [data-pal=midnight]{--bg:light-dark(#f4f3fb,#0a0c1b);--card:light-dark(#fdfcff,#151933);--line:light-dark(#e3e2f3,#272c4d);--soft:light-dark(#efeefb,#1c2142);--dawn1:light-dark(#e3e4fb,#191c3d);--dawn2:light-dark(#ead9f6,#121530);--h1:light-dark(#dfe3ff,#1f2352);--h2:light-dark(#e9dcff,#171a3c);--h3:light-dark(#f6dff1,#2a1b48);--g1:light-dark(#dfe4ff,#1b2050);--g2:light-dark(#efdcff,#2a1846);--g3:light-dark(#e6f0ff,#101a3a);--ink:light-dark(#1e1b3a,#eceaff);--mute:light-dark(#67628c,#a9a6cc)}
@@ -915,6 +922,7 @@ const genWork=(a,b)=>{const A=toM(a)??540,B=toM(b)??1020;return [{id:uid(),label
 const fill=s=>{const o=Object.assign(clone(DEF),s||{});o.reminders=Object.assign(clone(DEF.reminders),o.reminders||{});['meds','habits','worries','hard','schedOff','patches','people','foods','ladder','signs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});if(!o.dayTimes||typeof o.dayTimes!=='object')o.dayTimes={};if(!Array.isArray(o.menu))o.menu=DEFMENU();if(!o.gs||typeof o.gs!=='object')o.gs={};
  if(s&&s.bedGoal&&!s.bedWork){o.bedWork=s.bedGoal;o.bedOff=s.bedGoal}
  if(!Array.isArray(o.schedWork))o.schedWork=genWork(o.shiftStart,o.shiftEnd);
+ if(!o.schedWorkWake)o.schedWorkWake=o.wakeWork;if(!o.schedOffWake)o.schedOffWake=o.wakeOff;
  return o};
 S.settings=fill(S.settings);
 const st=()=>S.settings;
@@ -938,7 +946,15 @@ const bedBase=k=>toM(dayT(k)?.bed)??toM(isWork(shift(k,1))?st().bedWork:st().bed
 const survOn=()=>!!st().survival;
 const inPatch=k=>st().patches.some(p=>k>=p.start&&k<=(p.end||today()));
 const bedFor=k=>pm(toM(get(k).bedAt)??bedBase(k));
-const blocksFor=k=>(S.days[k]&&S.days[k].sched)||(isWork(k)?st().schedWork:st().schedOff);
+/* the schedule follows your wake-up time: blocks move by however much later or earlier you wake, unless pinned */
+const nrm=m=>((m%1440)+2160)%1440-720;
+const shiftB=(L,dl)=>dl?L.map(b=>b.fixed?b:Object.assign({},b,{start:toT(toM(b.start)+dl),end:toT(toM(b.end)+dl)})):L;
+const tplKey=w=>w?'schedWork':'schedOff';
+const tplAnchor=w=>toM(st()[w?'schedWorkWake':'schedOffWake'])??toM(st()[w?'wakeWork':'wakeOff'])??420;
+const tplRef=w=>toM(st()[w?'wakeWork':'wakeOff'])??420;
+const tplEff=w=>shiftB(st()[tplKey(w)],nrm(tplRef(w)-tplAnchor(w)));
+const blocksFor=k=>{const d=S.days[k];if(d&&d.sched)return shiftB(d.sched,nrm(wakeFor(k)-(toM(d.schedWake)??wakeFor(k))));const w=isWork(k);return shiftB(st()[tplKey(w)],nrm(wakeFor(k)-tplAnchor(w)))};
+const schedMove=(k,before)=>{const dl=nrm(wakeFor(k)-before);if(!dl||!blocksFor(k).some(b=>!b.fixed))return '';return ' Your schedule moved '+hm(Math.abs(dl))+(dl>0?' later':' earlier')+' to match.'};
 const spanOf=b=>{let s=pm(toM(b.start)),e=pm(toM(b.end));if(s==null||e==null)return null;if(e<=s)e+=1440;return [s,e]};
 const sortedBlocks=L=>L.slice().sort((a,b)=>(spanOf(a)?.[0]??0)-(spanOf(b)?.[0]??0));
 const blockPast=(k,b)=>{const sp=spanOf(b);if(!sp)return false;const t=today();return k<t||(k===t&&sp[1]<=nowPM())};
@@ -1557,11 +1573,13 @@ function checkLock(){if(st().pin&&st().lockMode==='app'&&!unlocked)askPin(null)}
 
 /* ---------- my schedule ---------- */
 let scTab='day',bedOpenS=false;
-function editBlocks(fn,render=true,tab=scTab){if(tab==='day'){const x=mut(cur);if(!x.sched)x.sched=clone(isWork(cur)?st().schedWork:st().schedOff);fn(x.sched);render?after(cur):save(cur)}else{const key=tab==='work'?'schedWork':'schedOff';both(s=>fn(s[key]));render?after('settings'):save('settings')}}
+function editBlocks(fn,render=true,tab=scTab){
+ if(tab==='day'){const x=mut(cur),eff=clone(blocksFor(cur));fn(eff);x.sched=eff;x.schedWake=toT(wakeFor(cur));render?after(cur):save(cur)}
+ else{const w=tab==='work',key=tplKey(w),ref=toT(tplRef(w)),eff=clone(tplEff(w));fn(eff);both(s=>{s[key]=clone(eff);s[w?'schedWorkWake':'schedOffWake']=ref});render?after('settings'):save('settings')}}
 const CATICON={work:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/>',travel:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 21l1-4M15.5 21l-1-4"/>',tasks:'<path d="M5 12.5l4.5 4.5L19 7"/>',clean:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',self:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',move:'<circle cx="13" cy="4.5" r="2"/><path d="M9 21l3-7 3 3v5M6.5 12l3.5-4 4 1 3 3"/>',fun:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>',errand:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'};
 const catIc=c=>`<span class="agi" style="--c:${CAT[c]?.col||'#999'}"><svg viewBox="0 0 24 24">${CATICON[c]||CATICON.tasks}</svg></span>`;
 const SUNI='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOONI='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
-const scSrc=(tab=scTab)=>tab==='day'?blocksFor(cur):tab==='work'?st().schedWork:st().schedOff;
+const scSrc=(tab=scTab)=>tab==='day'?blocksFor(cur):tplEff(tab==='work');
 function renderSchedule(){
  const isT=cur===today(),now=nowPM(),Lb=sortedBlocks(scSrc()),custom=!!S.days[cur]?.sched;
  $('scTabs').innerHTML=[['day',isT?'Today':dayLabel(cur,{weekday:'short',day:'numeric'})],['work','Work days'],['off','Days off']].map(t=>`<button data-a="scTab" data-v="${t[0]}" aria-pressed="${scTab===t[0]}">${t[1]}</button>`).join('');
@@ -1580,12 +1598,12 @@ function renderSchedule(){
   const day=scTab==='day',act=day&&isT&&now>=sp[0]&&now<sp[1],past=day&&blockPast(cur,b),soon=day&&isT&&now<sp[0]&&sp[0]-now<=120,c=CAT[b.cat]?.col||'#999';
   const bad=act?`<span class="agbad">Now</span>`:past?`<span class="agbad lt">Done</span>`:soon?`<span class="agbad lt">In ${hm(sp[0]-now)}</span>`:'';
   const btn=act?`<button class="mini" data-a="sbNow" data-v="end" data-id="${b.id}">${b.cat==='work'?'Finish now':'End now'}</button>`:soon?`<button class="mini" data-a="sbNow" data-v="start" data-id="${b.id}">Start now</button>`:'';
-  h+=`<div class="agr"><span class="agt">${fmt(sp[0])}<small>${fmt(sp[1])}</small></span><div class="agc${act?' now':''}${past?' past':''}" style="--c:${c}"><button class="agb" data-a="sbEdit" data-id="${b.id}" aria-label="Change ${esc(b.label)}">${catIc(b.cat)}<span class="agx"><b>${esc(b.label)}</b><span>${bad}${hm(sp[1]-sp[0])} · ${CAT[b.cat]?.name||''}</span></span></button>${btn}${act?'':EDI}${act?`<i class="agp" style="width:${((now-sp[0])/(sp[1]-sp[0])*100).toFixed(1)}%"></i>`:''}</div></div>`});
+  h+=`<div class="agr"><span class="agt">${fmt(sp[0])}<small>${fmt(sp[1])}</small></span><div class="agc${act?' now':''}${past?' past':''}" style="--c:${c}"><button class="agb" data-a="sbEdit" data-id="${b.id}" aria-label="Change ${esc(b.label)}">${catIc(b.cat)}<span class="agx"><b>${esc(b.label)}</b><span>${bad}${hm(sp[1]-sp[0])} · ${CAT[b.cat]?.name||''}${b.fixed?' · set time':''}</span></span></button>${btn}${act?'':EDI}${act?`<i class="agp" style="width:${((now-sp[0])/(sp[1]-sp[0])*100).toFixed(1)}%"></i>`:''}</div></div>`});
  if(bd-prev>=30&&Lb.length)h+=`<div class="agr agg"><span></span><div class="agf">Free time · ${hm(bd-prev)}</div></div>`;
  if(!Lb.length)h+=`<div class="agr agg"><span></span><div class="agf">Nothing planned yet. Add work, travel or anything else below.</div></div>`;
  h+=`<div class="agr agm"><span class="agt">${fmt(bd)}</span><div class="agf">${MOONI}Bedtime</div></div>`;
  $('scList').innerHTML=h;
- $('scBtns').innerHTML=`<button class="btn scAdd" data-a="sbEdit">+ Add to schedule</button>`+(scTab==='day'?(custom?`<button class="ghost" data-a="scUse" data-v="${isWork(cur)?'work':'off'}">Make this my usual ${isWork(cur)?'work day':'day off'}</button><button class="ghost" data-a="scReset">Go back to usual</button>`:'<span class="note">Tap any block to change it.</span>'):'<span class="note">The plan for every '+(scTab==='work'?'work day':'day off')+'. Tap a block to change it.</span>');
+ $('scBtns').innerHTML=`<button class="btn scAdd" data-a="sbEdit">+ Add to schedule</button>`+(scTab==='day'?(custom?`<button class="ghost" data-a="scUse" data-v="${isWork(cur)?'work':'off'}">Make this my usual ${isWork(cur)?'work day':'day off'}</button><button class="ghost" data-a="scReset">Go back to usual</button>`:`<span class="note">Tap any block to change it. Blocks move with your ${fmt(wakeFor(cur))} wake-up.</span>`):'<span class="note">The plan for every '+(scTab==='work'?'work day':'day off')+'. Tap a block to change it.</span>');
 }
 /* ---------- mood this week ---------- */
 let mwShow={m:true,e:true,s:false};
@@ -1635,22 +1653,23 @@ function renderSheet(){const b=$('shBody');if(!SH)return;
  <div class="two"><label class="lab">Starts<input type="time" id="shStart" value="${esc(x.start)}"></label><label class="lab">Ends<input type="time" id="shEnd" value="${esc(x.end)}"></label></div>
  <div class="chips" style="margin-top:8px">${[15,30,45,60,90,120,240,480].map(m=>`<button class="chip" data-a="shLen" data-v="${m}">${hm(m)}</button>`).join('')}</div>
  <p id="shInfo" class="shinfo"></p>
+ <label class="tgl"><input type="checkbox" id="shFollow" ${x.fixed?'':'checked'}><span><b>Moves with my wake-up time</b><small>If you wake up later or earlier, this moves too. Turn it off for things at a set time, like a shift that always starts at 9.</small></span></label>
  ${SH.tab==='day'?`<div class="sub">Save it for</div><div class="seg"><button data-a="shScope" data-v="day" aria-pressed="${SH.scope==='day'}">${cur===today()?'Just today':'Just '+dayLabel(cur,{weekday:'long'})}</button><button data-a="shScope" data-v="usual" aria-pressed="${SH.scope==='usual'}">Every ${usualName}</button></div>`:`<p class="note">This changes every ${usualName}.</p>`}
  <div class="row shact"><button class="btn" data-a="shSave">Save</button><button class="ghost" data-a="shClose">Cancel</button>${x.id?`<button class="ghost danger" data-a="shDel">${SH.del?'Tap again to delete':'Delete'}</button>`:''}</div>`;
  shInfo()}
-function shSync(){const l=$('shLabel'),s=$('shStart'),e=$('shEnd');if(!SH||!l)return;SH.d.label=l.value;if(s.value)SH.d.start=s.value;if(e.value)SH.d.end=e.value}
+function shSync(){const l=$('shLabel'),s=$('shStart'),e=$('shEnd'),f=$('shFollow');if(!SH||!l)return;SH.d.label=l.value;if(f){if(f.checked)delete SH.d.fixed;else SH.d.fixed=true}if(s.value)SH.d.start=s.value;if(e.value)SH.d.end=e.value}
 function shSave(){shSync();const x=SH.d;x.label=x.label.trim()||CAT[x.cat].name;
  if(toM(x.start)==null||toM(x.end)==null){toast('Pick a start and end time.');return}
  if(x.start===x.end){toast('The start and end need to be different.');return}
  if(!x.id)x.id=uid();
  const blk=clone(x),put=L=>{const i=L.findIndex(q=>q.id===blk.id);if(i>=0)L[i]=clone(blk);else L.push(clone(blk))};
  if(SH.tab==='day'&&SH.scope==='day')editBlocks(put,false,'day');
- else{const key=SH.tab==='day'?(isWork(cur)?'work':'off'):SH.tab;editBlocks(put,false,key);if(SH.tab==='day'&&S.days[cur]?.sched)editBlocks(put,false,'day')}
+ else{const key=SH.tab==='day'?(isWork(cur)?'work':'off'):SH.tab;if(SH.tab==='day'){const dl=nrm(tplRef(key==='work')-wakeFor(cur)),tb=shiftB([blk],dl)[0];editBlocks(L=>{const i=L.findIndex(q=>q.id===tb.id);if(i>=0)L[i]=clone(tb);else L.push(clone(tb))},false,key);if(S.days[cur]?.sched)editBlocks(put,false,'day')}else editBlocks(put,false,key)}
  const nm=blk.label;sheetClose();after(cur);after('settings');toast(`Saved ${nm}. Your day and charts are updated.`)}
 function shDelete(){if(!SH.del){SH.del=true;renderSheet();return}const id=SH.d.id,rm=L=>{const i=L.findIndex(q=>q.id===id);if(i>=0)L.splice(i,1)};
  if(SH.tab==='day'&&SH.scope==='day')editBlocks(rm,false,'day');else{editBlocks(rm,false,SH.tab==='day'?(isWork(cur)?'work':'off'):SH.tab);if(SH.tab==='day'&&S.days[cur]?.sched)editBlocks(rm,false,'day')}
  sheetClose();after(cur);after('settings');toast('Removed.')}
-const APP_VER='1.6',WHATSNEW=['A prettier schedule. Tap any block to change it, then press Save.','Updates install by themselves. No more reopening the app twice.','Survival mode, basic care and a coming-back plan for the hard stretches.','Change your sleep and wake times for today, or for each day of the week.'];
+const APP_VER='1.7',WHATSNEW=['Your schedule now follows your wake-up time. Wake up later and everything moves with you, automatically.','Pin anything that happens at a set time, like a shift, so it stays put.','A prettier schedule. Tap any block to change it, then press Save.','Updates install by themselves. No more reopening the app twice.','Survival mode, basic care and a coming-back plan for the hard stretches.','Change your sleep and wake times for today, or for each day of the week.'];
 
 /* ---------- rough patches ---------- */
 function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
@@ -1848,7 +1867,7 @@ document.addEventListener('click',e=>{
   case 'wakeOpen':wakeOpen=!wakeOpen;renderToday();if(wakeOpen)$('wakeNew')?.focus();break;
   case 'wakeSave':{if(v==='reset'){delete d().wakeAt;wakeOpen=false;after(cur);toast('Back to your usual wake time.');break}
    const t=$('wakeNew')?.value;if(toM(t)==null){toast('Pick a time first.');break}
-   if(v==='day'){d().wakeAt=t;toast('Wake time saved for today.');wakeOpen=false;after(cur)}
+   if(v==='day'){const w0=wakeFor(cur);d().wakeAt=t;toast('Wake time saved for today.'+schedMove(cur,w0));wakeOpen=false;after(cur)}
    else{const k=isWork(cur)?'wakeWork':'wakeOff';both(s=>{s[k]=t;s.gs=s.gs||{};s.gs.wake=true});const x=S.days[cur];if(x&&x.wakeAt!=null){delete x.wakeAt;save(cur)}wakeOpen=false;toast('Saved for every '+(isWork(cur)?'work day.':'day off.'));after('settings')}
    break}
   case 'low':{const x=d();x.low=!x.low;if(x.low)toast('Low-energy day: just the essentials.');after(cur);break}
@@ -1934,17 +1953,17 @@ document.addEventListener('click',e=>{
   case 'gBreathe':$('ground').classList.remove('on');breathe(true);break;
   case 'timesOpen':{timesOpen=v==='scroll'?true:!timesOpen;if(timesOpen)tmDraft();renderToday();if(timesOpen)requestAnimationFrame(()=>$('timesEdit').scrollIntoView({block:'start',behavior:'smooth'}));break}
   case 'tmMode':document.activeElement?.blur();TM.perDay=v==='1';fillDT();renderTimes();break;
-  case 'tmSave':{const bad=TM.perDay?Object.values(TM.dayTimes).some(x=>toM(x.wake)==null||toM(x.bed)==null):[TM.wakeWork,TM.wakeOff,TM.bedWork,TM.bedOff].some(t=>toM(t)==null);if(bad){toast('Fill in every time first.');break}const T0=clone(TM);both(s=>Object.assign(s,clone(T0)));timesOpen=false;after('settings');toast('Saved. Sunrise now runs on your times.');break}
-  case 'tmToday':{const w=$('tmWakeT').value,bt=$('tmBedT').value;if(toM(w)==null&&toM(bt)==null)break;const x=d();if(toM(w)!=null)x.wakeAt=w;if(toM(bt)!=null)x.bedAt=bt;timesOpen=false;after(cur);toast('Changed for '+(cur===today()?'today':dayLabel(cur,{weekday:'long'}))+' only.');break}
-  case 'tmTodayReset':{const x=d();delete x.wakeAt;delete x.bedAt;timesOpen=false;after(cur);toast('Back to your usual times.');break}
+  case 'tmSave':{const bad=TM.perDay?Object.values(TM.dayTimes).some(x=>toM(x.wake)==null||toM(x.bed)==null):[TM.wakeWork,TM.wakeOff,TM.bedWork,TM.bedOff].some(t=>toM(t)==null);if(bad){toast('Fill in every time first.');break}const T0=clone(TM),w0=wakeFor(cur);both(s=>Object.assign(s,clone(T0)));timesOpen=false;after('settings');toast('Saved. Sunrise now runs on your times.'+schedMove(cur,w0));break}
+  case 'tmToday':{const w=$('tmWakeT').value,bt=$('tmBedT').value;if(toM(w)==null&&toM(bt)==null)break;const x=d(),w0=wakeFor(cur);if(toM(w)!=null)x.wakeAt=w;if(toM(bt)!=null)x.bedAt=bt;timesOpen=false;after(cur);toast('Changed for '+(cur===today()?'today':dayLabel(cur,{weekday:'long'}))+' only.'+schedMove(cur,w0));break}
+  case 'tmTodayReset':{const x=d(),w0=wakeFor(cur);delete x.wakeAt;delete x.bedAt;timesOpen=false;after(cur);toast('Back to your usual times.'+schedMove(cur,w0));break}
   case 'preset':{const P0=v==='owl'?{wakeWork:'11:00',wakeOff:'12:00',bedWork:'03:00',bedOff:'04:00',pal:'midnight',accent:'lilac'}:{wakeWork:'06:30',wakeOff:'08:30',bedWork:'22:30',bedOff:'23:30',pal:'sunrise',accent:'rose'};both(s=>Object.assign(s,P0));after('settings');toast(v==='owl'?'Night-owl times set. Change any of them below.':'Early-bird times set. Change any of them below.');break}
   case 'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;renderInstall()})}break;
   case 'scTab':scTab=v;renderSchedule();break;
   case 'sbDel':editBlocks(L=>{const i=L.findIndex(q=>q.id===id);if(i>=0)L.splice(i,1)});break;
   case 'sbCat':editBlocks(L=>{const q=L.find(q=>q.id===id);if(q){const i=CATS.findIndex(c=>c[0]===q.cat);q.cat=CATS[(i+1)%CATS.length][0]}});break;
   case 'sbNow':{const tab=b.dataset.tab||scTab,t=toT(nowM());let lbl='';editBlocks(L=>{const q=L.find(q=>q.id===id);if(q){q[v]=t;lbl=q.label;if(v==='end'&&q.cat==='work')lbl='work'}},true,tab);toast(v==='end'?(lbl==='work'?'Work finished at '+fmt(nowM())+'. Well done.':'Ended at '+fmt(nowM())+'.'):'Started at '+fmt(nowM())+'.');if(lbl==='work')confetti();break}
-  case 'scUse':{const key=v==='work'?'schedWork':'schedOff',L=clone(blocksFor(cur));both(s=>s[key]=clone(L));const x=mut(cur);delete x.sched;save(cur);after('settings');toast('Saved as your usual '+(v==='work'?'work day.':'day off.'));break}
-  case 'scReset':{const x=mut(cur);delete x.sched;after(cur);toast('Back to your usual schedule.');break}
+  case 'scUse':{const key=v==='work'?'schedWork':'schedOff',L=clone(blocksFor(cur)),aw=toT(wakeFor(cur));both(s=>{s[key]=clone(L);s[v==='work'?'schedWorkWake':'schedOffWake']=aw});const x=mut(cur);delete x.sched;delete x.schedWake;save(cur);after('settings');toast('Saved as your usual '+(v==='work'?'work day.':'day off.'));break}
+  case 'scReset':{const x=mut(cur);delete x.sched;delete x.schedWake;after(cur);toast('Back to your usual schedule.');break}
   case 'bedOpen':bedOpenS=!bedOpenS;renderToday();if(bedOpenS)requestAnimationFrame(()=>{$('sleepCard').scrollIntoView({block:'center',behavior:'smooth'});$('bedNew')?.focus({preventScroll:true})});break;
   case 'bedSave':{const nk=shift(cur,1);if(v==='reset'){delete mut(cur).bedAt;if(S.days[nk])delete S.days[nk].wakeAt;save(nk);bedOpenS=false;after(cur);toast('Back to your usual times.');break}
    const bt=$('bedNew')?.value,wt=$('wakeNew2')?.value;if(toM(bt)==null||toM(wt)==null){toast('Pick both times first.');break}
@@ -2016,7 +2035,7 @@ document.addEventListener('input',e=>{
  if(t.id==='fLabel'){fSetup.label=t.value;return}
  if(t.dataset.sb==='label'){editBlocks(L=>{const q=L.find(q=>q.id===t.dataset.id);if(q)q.label=t.value},false);return}
  if(t.id==='bedNew'||t.id==='wakeNew2'){planDur();return}
- if(SH&&(t.id==='shLabel'||t.id==='shStart'||t.id==='shEnd')){shSync();if(t.id!=='shLabel')shInfo();if(SH.del){SH.del=false}return}
+ if(SH&&(t.id==='shLabel'||t.id==='shStart'||t.id==='shEnd'||t.id==='shFollow')){shSync();if(t.id!=='shLabel')shInfo();if(SH.del){SH.del=false}return}
  if(t.dataset.tm!=null&&TM){if(!t.value)return;const id=t.dataset.tm,k=t.dataset.k;if(id==='work')TM[k==='wake'?'wakeWork':'bedWork']=t.value;else if(id==='off')TM[k==='wake'?'wakeOff':'bedOff']=t.value;else TM.dayTimes[id][k]=t.value;tmDurs();return}
  if(t.id==='kitNote'||t.id==='kitSms'){const v=t.value,k=t.id==='kitNote'?'futureNote':'smsText';both(s=>s[k]=v);save('settings');return}
  if(t.id==='dySearch'){dyQuery=t.value;renderDiaryList();return}
@@ -2064,6 +2083,7 @@ $('quick').innerHTML=[['Walk','move',30],['Workout','move',45],['Shopping','erra
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==view)go(h)});
 addEventListener('beforeunload',e=>{if(D){e.preventDefault();e.returnValue=''}});
 const h0=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h0)&&!(h0==='diary'&&st().pin&&st().lockMode==='diary')?h0:'today';
+for(const k in S.days){const x=S.days[k];if(x&&x.sched&&!x.schedWake)x.schedWake=toT(wakeFor(k))}
 renderAll();checkLock();
 if(st().fs){$('focus').classList.add('on');renderFocus()}
 {const q=new URLSearchParams(location.search).get('do');if(q){history.replaceState(null,'',location.pathname+location.hash);if(q==='focus')focusOpen();if(q==='breathe')breathe(true);if(q==='survival'){if(!survOn())document.querySelector('[data-a="survOn"]')?.click()}if(q==='ground')openGround()}}
