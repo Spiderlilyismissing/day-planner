@@ -1323,7 +1323,7 @@ function renderMenu(){
 }
 /* ---------- backups ---------- */
 function backupText(){return JSON.stringify({app:'sunrise-planner',v:2,settings:S.settings,days:Object.fromEntries(Object.entries(S.days).filter(([,x])=>!x.sample))})}
-function needBackup(){const R0=realDays();if(R0.length<3)return false;if(st().bkSnooze&&diff(st().bkSnooze,today())<3)return false;return !st().lastBackup||diff(st().lastBackup,today())>=7}
+function needBackup(){if(window.claude)return false;const R0=realDays();if(R0.length<3)return false;if(st().bkSnooze&&diff(st().bkSnooze,today())<3)return false;return !st().lastBackup||diff(st().lastBackup,today())>=7}
 function downloadBackup(){const t=today();both(s=>s.lastBackup=t);save('settings');const blob=new Blob([backupText()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sunrise-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);after('settings');toast('Backup saved to your downloads.')}
 function restoreFrom(txt){try{const o=JSON.parse(txt);if(!o||!o.settings||!o.days)throw 0;S.settings=fill(o.settings);S.days=o.days;D=null;setDirty(false);save('settings');Object.keys(S.days).forEach(save);renderAll();toast('Backup restored.')}catch(e){toast('That doesn\'t look like a backup.')}}
 
@@ -1483,6 +1483,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList.contains
 $('wkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('wkText').value.trim(),k=$('wkDay').value;if(!v||!k)return;mut(k).tasks.push({id:uid(),text:v,cat:'tasks',min:0,done:false});save(k);$('wkText').value='';renderWeek();toast('Added to '+dayLabel(k,{weekday:'long'})+'.')});
 $('hdForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hdText').value.trim();if(!v)return;const h={id:uid(),k:$('hdKind').value,t:v};both(s=>s.hard.push(clone(h)));$('hdText').value='';after('settings')});
 $('menuForm').addEventListener('submit',e=>{e.preventDefault();const v=$('menuText').value.trim();if(!v)return;const m={id:uid(),k:$('menuKind').value,t:v};both(s=>s.menu.push(clone(m)));$('menuText').value='';after('settings')});
+if(window.claude)document.querySelectorAll('[data-a="dlBackup"]').forEach(b=>b.hidden=true);
 $('restoreFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(restoreFrom);e.target.value=''});
 $('tkForm').addEventListener('submit',e=>{e.preventDefault();const v=$('tkText').value.trim();if(!v)return;mut(cur).tasks.push({id:uid(),text:v,cat:$('tkCat').value,min:+$('tkMin').value||0,done:false});$('tkText').value='';$('tkMin').value='';after(cur);$('tkText').focus()});
 $('hbForm').addEventListener('submit',e=>{e.preventDefault();const v=$('hbText').value.trim();if(!v)return;const h={id:uid(),name:v};both(s=>{s.habits.push(clone(h));s.gs=s.gs||{};s.gs.habit=true});$('hbText').value='';after('settings')});
