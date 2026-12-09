@@ -279,11 +279,11 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 .ladder li.now{color:var(--ink);list-style:none;margin-left:-22px}
 .tpanel{display:block}
 .tsec{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:4px 0 8px}
-.tsec+.tsec,.trow+.tsec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;margin-bottom:10px}
-.trow>b{grid-column:1/-1;font-size:15px}
-.trow>.note,.trow>.row{grid-column:1/-1;margin:0}
-@container (min-width:560px){.trow{grid-template-columns:9.5em minmax(0,1fr) minmax(0,1fr) 7.5em}.trow>b{grid-column:auto;align-self:center}.trow>.note{grid-column:auto;align-self:center}.trow>.row{grid-column:auto}}
+.tsec+.tsec,.tmrow+.tsec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tmrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;margin-bottom:10px}
+.tmrow>b{grid-column:1/-1;font-size:15px}
+.tmrow>.note,.tmrow>.row{grid-column:1/-1;margin:0}
+@container (min-width:560px){.tmrow{grid-template-columns:9.5em minmax(0,1fr) minmax(0,1fr) 7.5em}.tmrow>b{grid-column:auto;align-self:center}.tmrow>.note{grid-column:auto;align-self:center}.tmrow>.row{grid-column:auto}}
 .ptl{position:relative;height:26px;border-radius:9px;background:var(--soft);margin-top:12px;overflow:hidden}
 .ptl i{position:absolute;top:0;bottom:0;background:#8c7aa8;border-radius:5px}
 .ptlx{position:relative;height:18px;font-size:11.5px;font-weight:700;color:var(--mute)}
@@ -365,6 +365,30 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 .tgl small{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:2px}
 .woke{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:10px;border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--ink);font-weight:700}
 .woke span{flex:1 1 200px}
+.tbtns{display:flex;gap:8px;align-items:center;order:1}
+.tbtns .round{color:var(--ink)}
+.dnav{order:2}
+@media(min-width:900px){.dnav{order:1}.tbtns{order:2}}
+.jsel{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--mute)}
+.jsel select{min-height:40px;padding:6px 12px;border-radius:999px;font-weight:700;color:var(--ink)}
+#scJob .jsel{margin-top:12px}
+.job{border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:20px;padding:12px 14px;margin-top:12px;background:color-mix(in srgb,var(--c) 5%,var(--card))}
+.jrow{display:flex;gap:10px;align-items:center}
+.jrow input{flex:1;min-width:0;font-weight:800}
+.jdot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.job .sub{margin-top:12px}
+.jleg{display:grid;gap:6px;margin-top:12px}
+.jleg>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:14px;background:var(--soft)}
+.jleg .jt{margin-left:auto}
+html[data-ts=l] body{zoom:1.1}
+html[data-ts=xl] body{zoom:1.22}
+html[data-font=simple] body,html[data-font=simple] body *{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:.01em}
+html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-pal=peach]{--bg:light-dark(#fff6f0,#1a110d);--card:light-dark(#fffdfb,#24180f);--line:light-dark(#f6e0d2,#3a2a1f);--soft:light-dark(#fff0e6,#2c1f15);--dawn1:light-dark(#ffe2cc,#33221a);--dawn2:light-dark(#ffd7c9,#2a1a1a);--h1:light-dark(#ffe0c8,#3a2418);--h2:light-dark(#ffd2c4,#2f1c1c);--h3:light-dark(#ffe9d6,#25160f);--g1:light-dark(#ffe3cf,#2e1d14);--g2:light-dark(#ffdccf,#2a1818);--g3:light-dark(#fff0dc,#22160e);--ink:light-dark(#3a2218,#fbeee6);--mute:light-dark(#8a6a5a,#c4a898)}
+[data-pal=forest]{--bg:light-dark(#f3f6f1,#0c120e);--card:light-dark(#fcfefb,#141c16);--line:light-dark(#dde7dc,#25332a);--soft:light-dark(#ebf2e8,#1b261e);--dawn1:light-dark(#dcebd8,#1a2a1f);--dawn2:light-dark(#e8efd9,#15221a);--h1:light-dark(#d7ead3,#1b3123);--h2:light-dark(#e3edd6,#16261c);--h3:light-dark(#eef3e2,#132019);--g1:light-dark(#dcebd6,#16281c);--g2:light-dark(#e9f0da,#122019);--g3:light-dark(#f0f4e4,#0f1a13);--ink:light-dark(#1c2b20,#e7f2e8);--mute:light-dark(#5f7563,#a3b8a6)}
+[data-pal=mono]{--bg:light-dark(#f6f6f7,#111113);--card:light-dark(#ffffff,#1b1b1e);--line:light-dark(#e4e4e8,#2e2e33);--soft:light-dark(#efeff2,#242428);--dawn1:light-dark(#ececf0,#202024);--dawn2:light-dark(#f3f3f5,#1a1a1d);--h1:light-dark(#ebebef,#222226);--h2:light-dark(#f2f2f4,#1c1c20);--h3:light-dark(#e6e6ea,#18181b);--g1:light-dark(#ededf0,#18181b);--g2:light-dark(#f1f1f3,#161619);--g3:light-dark(#eaeaee,#141416);--ink:light-dark(#1a1a1f,#f0f0f3);--mute:light-dark(#5f5f68,#a6a6b0)}
+[data-pal=contrast]{--bg:light-dark(#ffffff,#000000);--card:light-dark(#ffffff,#0b0b0b);--line:light-dark(#1a1a1a,#e6e6e6);--soft:light-dark(#efefef,#1e1e1e);--dawn1:light-dark(#ffffff,#000000);--dawn2:light-dark(#ffffff,#000000);--h1:light-dark(#ffffff,#000000);--h2:light-dark(#ffffff,#000000);--h3:light-dark(#ffffff,#000000);--g1:light-dark(#ffffff,#000000);--g2:light-dark(#ffffff,#000000);--g3:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#262626,#e3e3e3)}
+[data-pal=contrast] .card,[data-pal=contrast] .hero{border:2px solid var(--ink)}
 /* ---- themes ---- */
 :root{--h1:light-dark(#ffe6d2,#2e1636);--h2:light-dark(#ffd0dc,#1c1532);--h3:light-dark(#f8d6f0,#191334);--g1:light-dark(#ffe3d3,#2b1435);--g2:light-dark(#ffe2ec,#1b1a3a);--g3:light-dark(#fff0d8,#20122a)}
 [data-pal=midnight]{--bg:light-dark(#f4f3fb,#0a0c1b);--card:light-dark(#fdfcff,#151933);--line:light-dark(#e3e2f3,#272c4d);--soft:light-dark(#efeefb,#1c2142);--dawn1:light-dark(#e3e4fb,#191c3d);--dawn2:light-dark(#ead9f6,#121530);--h1:light-dark(#dfe3ff,#1f2352);--h2:light-dark(#e9dcff,#171a3c);--h3:light-dark(#f6dff1,#2a1b48);--g1:light-dark(#dfe4ff,#1b2050);--g2:light-dark(#efdcff,#2a1846);--g3:light-dark(#e6f0ff,#101a3a);--ink:light-dark(#1e1b3a,#eceaff);--mute:light-dark(#67628c,#a9a6cc)}
@@ -503,7 +527,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
   <header class="top">
    <div class="trow">
     <div><div class="hello" id="hello"></div><div class="vt" id="vt">Today</div></div>
-    <button class="avatar" data-go="profile" id="avatar" aria-label="Profile and settings"></button>
+    <span class="tbtns"><button class="round" data-a="lookOpen" aria-label="Themes and look" title="Themes and look"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 2-.8 2-1.8 0-1.3-1-1.7-1-2.8 0-1 .8-1.4 1.8-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button><button class="avatar" data-go="profile" id="avatar" aria-label="Profile and settings"></button></span>
     <div class="dnav" id="dnav">
      <button class="round" data-a="prev" aria-label="Previous day">‹</button>
      <input type="date" id="date" aria-label="Pick a day">
@@ -541,6 +565,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
     <div class="card wide nsv" id="schedCard">
      <div class="head"><h2><i class="ic" style="--c:#7c5cd6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>My schedule</h2><span class="count" id="scCount"></span></div>
      <div class="seg" id="scTabs"></div>
+     <div id="scJob"></div>
      <div class="strip" id="scStrip"></div>
      <div class="agenda" id="scList"></div>
      <div class="row" id="scBtns"></div>
@@ -763,6 +788,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
      <div class="week" id="week"></div>
      <div class="legend" id="legend"></div>
     </div>
+    <div class="card span" id="jobCard"></div>
     <div class="card" id="patchCard"></div>
     <div class="card" id="careStat"></div>
     <div class="card span" id="review"></div>
@@ -796,6 +822,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
      <p class="note">Once installed, Sunrise opens from your home screen like a normal app and works offline.</p>
      <div id="installBox"></div>
     </div>
+    <div class="card" id="jobsCard"></div>
     <div class="card">
      <h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M19 3l3 3"/></svg></i>Sleep times, work week and goals</h2>
      <div class="sub">I work on</div>
@@ -813,7 +840,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
       <label class="lab">Currency symbol<input type="text" id="cur" maxlength="4" data-s="cur"></label>
      </div>
      <p class="note" id="dsNote"></p>
-     <p class="note">Work hours and travel times live in <button class="mini" data-go="today">My schedule</button> on Today.</p>
+     <p class="note">Your work hours live in <button class="mini" data-go="today">My schedule</button> on Today. Set up your jobs in My work above.</p>
      <div class="row"><button class="btn" data-a="saveS" disabled>Save changes</button><span class="note" id="saveNote">Change anything above, then save.</span></div>
     </div>
     <div class="card">
@@ -871,7 +898,7 @@ const RINGS=['#6a4fa3','#f5901e','#22b0a0','#2a8fd8','#e0457b'];
 const CORES=[['happy','Happy','#f2c12e',1,['Joyful','Proud','Hopeful','Excited','Content','Loved']],['calm','Calm','#22b0a0',0,['Peaceful','Relaxed','Safe','Grateful','Relieved','Focused']],['sad','Sad','#2a8fd8',0,['Lonely','Hurt','Disappointed','Empty','Hopeless','Homesick']],['anxious','Anxious','#6a4fa3',0,['Nervous','Overwhelmed','Worried','Restless','Panicky','Insecure']],['angry','Angry','#e0457b',0,['Frustrated','Irritated','Jealous','Annoyed','Resentful','Hurt']],['tired','Tired','#f5901e',1,['Drained','Numb','Bored','Unmotivated','Foggy','Sleepy']]];
 const CORE=Object.fromEntries(CORES.map(c=>[c[0],{n:c[1],c:c[2],dk:c[3],f:c[4]}]));
 const HELPS=['Walk','Music','Talked to someone','Rest','Breathing','Food','Shower','Cried it out','Journaling','Nothing yet'];
-const PALS=[['sunrise','Sunrise','#ffe6d2','#ffd0dc','#f8d6f0'],['midnight','Midnight owl','#1f2352','#2a1b48','#6a4fa3'],['lavender','Lavender','#efe4ff','#f3dcf5','#c9b6f2'],['ocean','Ocean','#d6f0f5','#9fd0e6','#2a8fd8'],['matcha','Matcha','#e2f0d2','#c8dfae','#f6ead6']];
+const PALS=[['sunrise','Sunrise','#ffe6d2','#ffd0dc','#f8d6f0'],['midnight','Midnight owl','#1f2352','#2a1b48','#6a4fa3'],['lavender','Lavender','#efe4ff','#f3dcf5','#c9b6f2'],['ocean','Ocean','#d6f0f5','#9fd0e6','#2a8fd8'],['matcha','Matcha','#e2f0d2','#c8dfae','#f6ead6'],['peach','Peach','#ffe0c8','#ffd2c4','#ffb48a'],['forest','Forest','#d7ead3','#a9cfa0','#3c9d74'],['mono','Calm grey','#ececf0','#cfcfd6','#6b6b76'],['contrast','High contrast','#ffffff','#000000','#ffd400']];
 const ACCENTS=[['rose','#e8505b'],['berry','#c2407c'],['lilac','#7c5cd6'],['ocean','#2a8fd8'],['sage','#3c9d74'],['sunset','#ef7a35']];
 const FLOW=['None','Spotting','Light','Medium','Heavy'];
 const SYMS=['Cramps','Bloating','Headache','Tender chest','Back pain','Acne','Cravings','Mood swings','Tired'];
@@ -879,7 +906,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MOODS=['Awful','Low','Okay','Good','Great'];
 const MCOL=['#8c7aa8','#6f9bd1','#e3b341','#f08a4b','#e8505b'];
 const FREQ=[['daily','Every day'],...WD.map((d,i)=>[String(i),'Every '+d])];
-const LINES=['Small steps still move you forward.','Do the first thing. The rest gets easier.','You only have to win this morning.','Progress, not perfection.','Make the bed, and you have already done one thing.','Rest is part of the plan too.','Be as kind to yourself as you are to your friends.'];
+const LINES=['Small steps still move you forward.','Do the first thing. The rest gets easier.','You only have to win the next hour.','Progress, not perfection.','Make the bed, and you have already done one thing.','Rest is part of the plan too.','Be as kind to yourself as you are to your friends.'];
 const PROMPTS=['What took up most of your head space today?','One thing I handled better than I expected:','What drained me today, and what gave me energy?','If today had a title, what would it be?','What do I need more of this week?','Something small that made me smile:','What would I tell a friend who had my day?','What can I let go of tonight?','What am I looking forward to?','Where did I feel most like myself today?'];
 const SPLITS=[[/clean|tidy|room/i,['Set a 10-minute timer','Pick up clothes','Bin any rubbish','Clear one surface','Put things back where they live']],[/email|message|reply|text/i,['Open the app','Reply to the easiest one first','Answer one more','Archive the rest for later']],[/laundry|wash/i,['Gather clothes into the basket','Start the machine','Hang or dry them','Fold and put away']],[/study|homework|assignment|essay/i,['Open the file','Read the task again','Write 3 bullet points','Work for 15 minutes']],[/cook|meal|dinner|lunch/i,['Choose what to make','Get ingredients out','Cook','Wash up as you go']],[/shop|groceries/i,['Write the list','Get bags and keys','Go','Put the shopping away']],[/.*/,['Get what you need','Do the first 5 minutes','Finish one small part','Put things back']]];
 const VIEWS=[['today','Today','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['tidy','Tidy','<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],['feelings','Feelings','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],['health','Health','<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.3 8.2l4.9 7"/>'],['diary','Diary','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'],['stats','Stats','<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'],['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
@@ -910,7 +937,7 @@ const DEF={workDays:[1,2,3,4,5],shiftStart:'09:00',shiftEnd:'17:00',wakeWork:'06
  foods:['Toast','Cereal','A banana','Yoghurt','Crackers and cheese','Instant noodles','A protein shake','Leftovers','Ordering in (that counts)'],
  ladder:['Have a shower or a bath. Slowly is fine.','Bring cups, plates and rubbish out of your room.','Put one load of laundry on.','Reply to one message you have been avoiding.','Go outside for 10 minutes.','Try the first 3 steps of your wake-up routine.'],
  signs:['Sleeping much more than usual','Skipping meals','Not replying to messages','Not showering','Staying in bed past lunch','Everything feels pointless','Cancelling plans'].map(t=>({id:uid(),t})),pin:null,lockMode:'app',meds:[],habits:[],worries:[],hard:[],chime:true,gs:{},lastBackup:null,bkSnooze:null,
- routineWork:[[0,'Wake up, drink a glass of water'],[5,'Open the curtains and make the bed'],[15,'Stretch for 10 minutes'],[30,'Shower and get dressed'],[50,'Breakfast, phone stays down'],[70,'Write my top 3 for today'],[85,'Pack my bag and head out']].map(([off,t])=>({id:uid(),off,t})),
+ routineWork:[[0,'Wake up, drink a glass of water'],[5,'Open the curtains and make the bed'],[15,'Stretch for 10 minutes'],[30,'Shower and get dressed'],[50,'Breakfast, phone stays down'],[70,'Write my top 3 for today'],[85,'Set up my desk and open my work']].map(([off,t])=>({id:uid(),off,t})),
  routineOff:[[0,'Wake up slowly, water first'],[10,'Make the bed'],[20,'Walk outside for 20 minutes'],[50,'Shower and a proper breakfast'],[80,'Journal for 5 minutes'],[90,'Pick one thing to enjoy today']].map(([off,t])=>({id:uid(),off,t})),
  clean:[['Make the bed','daily',5],['Clear the desk and bedside table','daily',10],['Put clothes away','daily',10],['Take out the trash','3',5],['Vacuum the floor','6',20],['Laundry','0',45],['Change the bedsheets','0',15],['Dust shelves and surfaces','4',15],['Wipe the mirror and windows','2',10]].map(([t,f,min])=>({id:uid(),t,f,min}))};
 
@@ -924,6 +951,11 @@ const genWork=(a,b)=>{const A=toM(a)??540,B=toM(b)??1020;return [{id:uid(),label
 const fill=s=>{const o=Object.assign(clone(DEF),s||{});o.reminders=Object.assign(clone(DEF.reminders),o.reminders||{});['meds','habits','worries','hard','schedOff','patches','people','foods','ladder','signs'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});if(!o.dayTimes||typeof o.dayTimes!=='object')o.dayTimes={};if(!Array.isArray(o.menu))o.menu=DEFMENU();if(!o.gs||typeof o.gs!=='object')o.gs={};
  if(s&&s.bedGoal&&!s.bedWork){o.bedWork=s.bedGoal;o.bedOff=s.bedGoal}
  if(!Array.isArray(o.schedWork))o.schedWork=genWork(o.shiftStart,o.shiftEnd);
+ if(!Array.isArray(o.jobs)){o.jobs=[{id:'job1',name:'My job',mode:'remote',kind:'full',col:'#6a4fa3'}];
+  const rm=L=>(L||[]).filter(b=>!(b.cat==='travel'&&/^Travel (to work|home)$/.test(b.label)));
+  o.schedWork=rm(o.schedWork).map(b=>b.cat==='work'&&!b.job?Object.assign(b,{job:'job1'}):b);o.schedOff=rm(o.schedOff).map(b=>b.cat==='work'&&!b.job?Object.assign(b,{job:'job1'}):b);
+  ['routineWork','routineOff'].forEach(k=>(o[k]||[]).forEach(r=>{if(r.t==='Pack my bag and head out')r.t='Set up my desk and open my work'}))}
+ if(!o.jobView||(o.jobView!=='all'&&!o.jobs.some(j=>j.id===o.jobView)))o.jobView='all';
  if(!o.schedWorkWake)o.schedWorkWake=o.wakeWork;if(!o.schedOffWake)o.schedOffWake=o.wakeOff;
  return o};
 S.settings=fill(S.settings);
@@ -946,6 +978,13 @@ const cleanAll=k=>{const w=String(parse(k).getDay());return st().clean.filter(c=
 const cleanFor=k=>get(k).low?cleanAll(k).slice(0,1):cleanAll(k);
 const bedBase=k=>toM(dayT(k)?.bed)??toM(isWork(shift(k,1))?st().bedWork:st().bedOff)??1380;
 const survOn=()=>!!st().survival;
+const JMODE=[['remote','Remote, from home','from home'],['hybrid','Hybrid','hybrid'],['inperson','In person','in person']];
+const JKIND=[['full','Full-time'],['part','Part-time'],['flex','Freelance or flexible'],['shift','Shift work'],['study','Studying'],['vol','Volunteering']];
+const JCOLS=['#6a4fa3','#2a8fd8','#e0457b','#22b0a0','#f5901e','#9bc832','#c2407c','#8c7aa8'];
+const jobOf=b=>{const J=st().jobs;return J.find(j=>j.id===b.job)||J[0]||null};
+const jobVis=b=>{const v=st().jobView;if(!v||v==='all'||(b.cat!=='work'&&b.cat!=='travel'))return true;const j=jobOf(b);return !!j&&j.id===v};
+const blkCol=b=>b.cat==='work'?(jobOf(b)?.col||CAT.work.col):(CAT[b.cat]?.col||'#999');
+const leaves=k=>blocksFor(k).some(b=>b.cat==='travel');
 const inPatch=k=>st().patches.some(p=>k>=p.start&&k<=(p.end||today()));
 const bedFor=k=>pm(toM(get(k).bedAt)??bedBase(k));
 /* the schedule follows your wake-up time: blocks move by however much later or earlier you wake, unless pinned */
@@ -1057,7 +1096,7 @@ if(fresh&&!Object.keys(S.days).length){
 let lastNav='';
 function applyLook(){
  const a=ACCENTS.find(x=>x[0]===st().accent)||ACCENTS[0],R=document.documentElement;
- R.style.setProperty('--acc',a[1]);R.dataset.pal=st().pal||'sunrise';
+ R.style.setProperty('--acc',a[1]);R.dataset.pal=st().pal||'sunrise';R.dataset.ts=st().textSize||'m';R.dataset.font=st().simpleFont?'simple':'';R.dataset.motion=st().lessMotion?'less':'';
  if(st().theme==='auto'){if(R.dataset.mine){delete R.dataset.theme;delete R.dataset.mine}}else{R.dataset.theme=st().theme;R.dataset.mine='1'}
 }
 function renderShell(){
@@ -1092,6 +1131,7 @@ function renderToday(){
  let p=`<button class="pill" data-a="daytype" title="Switch between work day and day off">${w?'Work day'+(ws?' · '+fmt(ws[0])+'–'+fmt(ws[1]):''):'Day off'}</button>`;
  p+=`<button class="pill" data-a="timesOpen" aria-expanded="${timesOpen}">Wake ${fmt(wk)} · bed ${fmt(bd)}${custom||d.bedAt!=null?' (changed)':''} · change</button>`;
  if(isT&&ws){if(now>=ws[0]&&now<ws[1])p+=`<button class="pill" data-a="sbNow" data-v="end" data-id="${wb.id}" data-tab="day" style="background:var(--grad);color:#fff;border-color:transparent">Finish work now</button>`;else if(now>=ws[1])p+=`<span class="pill">Work done ✓</span>`}
+ if(blocksFor(cur).some(b=>b.cat==='work'&&jobOf(b)?.mode==='hybrid'))p+=`<button class="pill" data-a="officeDay" aria-pressed="${!!d.office}">${d.office?'Office day':'Working from home'} · switch</button>`;
  if(isT&&now>=bd-150&&!st().sleepAt)p+=`<button class="pill" data-a="wind">Wind down</button>`;
  p+=`<button class="pill" data-a="low" aria-pressed="${!!d.low}">${d.low?'Low-energy day on':'Low-energy day'}</button>`;
  p+=`<button class="pill" data-a="survOn">Survival mode</button><button class="pill" data-a="breathe">Breathe</button><button class="pill" data-a="ground">Ground me</button>`;
@@ -1170,11 +1210,11 @@ function tmDurs(){document.querySelectorAll('#timesEdit [data-dur]').forEach(el=
 function renderTimes(){const el=$('timesEdit');if(!timesOpen||!TM||survOn()){el.innerHTML='';return}
  if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
  const d=get(cur),isT=cur===today();
- const night=(id,lbl,b,w)=>`<div class="trow"><b>${lbl}</b><label class="lab">Go to bed<input type="time" data-tm="${id}" data-k="bed" value="${b||''}"></label><label class="lab">Wake up<input type="time" data-tm="${id}" data-k="wake" value="${w||''}"></label><span class="note" data-dur="${id}"></span></div>`;
- const dayRow=i=>`<div class="trow"><b>${WDN[i]}</b><label class="lab">Wake up<input type="time" data-tm="${i}" data-k="wake" value="${TM.dayTimes[i].wake||''}"></label><label class="lab">Bed that night<input type="time" data-tm="${i}" data-k="bed" value="${TM.dayTimes[i].bed||''}"></label><span class="note" data-dur="${i}"></span></div>`;
+ const night=(id,lbl,b,w)=>`<div class="tmrow"><b>${lbl}</b><label class="lab">Go to bed<input type="time" data-tm="${id}" data-k="bed" value="${b||''}"></label><label class="lab">Wake up<input type="time" data-tm="${id}" data-k="wake" value="${w||''}"></label><span class="note" data-dur="${id}"></span></div>`;
+ const dayRow=i=>`<div class="tmrow"><b>${WDN[i]}</b><label class="lab">Wake up<input type="time" data-tm="${i}" data-k="wake" value="${TM.dayTimes[i].wake||''}"></label><label class="lab">Bed that night<input type="time" data-tm="${i}" data-k="bed" value="${TM.dayTimes[i].bed||''}"></label><span class="note" data-dur="${i}"></span></div>`;
  el.innerHTML=`<div class="panel tpanel">
  <div class="tsec"><b>${isT?'Just today':'Just '+dayLabel(cur,{weekday:'long'})}</b><span class="note">For a late night or a lie-in.</span></div>
- <div class="trow"><label class="lab">Wake up<input type="time" id="tmWakeT" value="${toT(wakeFor(cur))}"></label><label class="lab">Go to bed<input type="time" id="tmBedT" value="${toT(bedFor(cur))}"></label><span class="row" style="margin:0"><button class="btn" data-a="tmToday">Save for ${isT?'today':'this day'}</button>${d.wakeAt!=null||d.bedAt!=null?'<button class="ghost" data-a="tmTodayReset">Use my usual</button>':''}</span></div>
+ <div class="tmrow"><label class="lab">Wake up<input type="time" id="tmWakeT" value="${toT(wakeFor(cur))}"></label><label class="lab">Go to bed<input type="time" id="tmBedT" value="${toT(bedFor(cur))}"></label><span class="row" style="margin:0"><button class="btn" data-a="tmToday">Save for ${isT?'today':'this day'}</button>${d.wakeAt!=null||d.bedAt!=null?'<button class="ghost" data-a="tmTodayReset">Use my usual</button>':''}</span></div>
  <div class="tsec"><b>My usual times</b><div class="seg"><button data-a="tmMode" data-v="0" aria-pressed="${!TM.perDay}">Work days and days off</button><button data-a="tmMode" data-v="1" aria-pressed="${TM.perDay}">Each day of the week</button></div></div>
  ${TM.perDay?'<p class="note" style="margin:0 0 8px">Sleep is shown for the night before each day.</p>'+[1,2,3,4,5,6,0].map(dayRow).join(''):night('work','Night before a work day',TM.bedWork,TM.wakeWork)+night('off','Night before a day off',TM.bedOff,TM.wakeOff)}
  <div class="row"><button class="btn" data-a="tmSave">Save my usual times</button><button class="ghost" data-a="timesOpen">Close</button></div></div>`;
@@ -1189,7 +1229,7 @@ function renderNext(){
 }
 function drawArc(){
  const s=$('arc'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const wake=wakeFor(cur),bed=bedFor(cur),BL=sortedBlocks(blocksFor(cur)).map(b=>({b,sp:spanOf(b)})).filter(x=>x.sp);
+ const wake=wakeFor(cur),bed=bedFor(cur),BL=sortedBlocks(blocksFor(cur).filter(jobVis)).map(b=>({b,sp:spanOf(b)})).filter(x=>x.sp);
  const lanes=[];BL.forEach(x=>{let i=0;while(lanes[i]!=null&&lanes[i]>x.sp[0])i++;lanes[i]=x.sp[1];x.lane=Math.min(i,2)});
  const A=Math.min(wake,...BL.map(x=>x.sp[0]))-40,B=Math.max(bed,...BL.map(x=>x.sp[1]))+40,x=m=>16+(Math.min(Math.max(m,A),B)-A)/(B-A)*(W-32),base=H-34;
  const x1=x(wake),x2=x(bed),peak=base-(H-64);
@@ -1228,7 +1268,7 @@ function renderTasks(){
  const d=get(cur),t=tasksFor(cur),hid=(d.tasks||[]).length-t.length,n=t.filter(x=>x.done).length;
  $('tkCount').textContent=`${n} of ${t.length}`;$('tkBar').style.width=(t.length?n/t.length*100:0)+'%';
  $('tkList').innerHTML=(t.map(x=>{const sp=x.steps||[],sd=sp.filter(s=>s.done).length;return `<li class="item${x.done?' done':''}"><button class="hit" data-a="tk" data-id="${x.id}" aria-pressed="${!!x.done}"><span class="chk"></span><span class="lbl">${x.big?'★ ':''}${esc(x.text)}</span></button><span class="tag" style="--c:${CAT[x.cat]?.col||'#999'}">${x.min?hm(x.min):esc(CAT[x.cat]?.name||'')}</span><button class="mini" data-a="split" data-id="${x.id}" aria-expanded="${openSteps===x.id}">${sp.length?sd+'/'+sp.length+' steps':'Split'}</button><button class="x" data-a="tkDel" data-id="${x.id}" aria-label="Remove">×</button></li>${openSteps===x.id?stepsHtml(x):''}`}).join('')||'<li class="empty">Nothing planned yet. Add a few small things you can finish today.</li>')+(hid>0?`<li class="empty">Low-energy day: showing 3. The other ${hid} can wait.</li>`:'');
- const ideas=isWork(cur)?[['Prep tomorrow\'s outfit','tasks',10],['Lunch to take','tasks',15],['Quick tidy after work','clean',15],['Wind down, no screens','self',30]]:[['Go for a walk','move',40],['Treat myself to coffee','errand',30],['Movie or series','fun',90],['Call a friend','self',30],['Bath and skincare','self',40],['Groceries','errand',45]];
+ const ideas=isWork(cur)?(leaves(cur)?[['Prep tomorrow\'s outfit','tasks',10],['Lunch to take','tasks',15],['Quick tidy after work','clean',15],['Wind down, no screens','self',30]]:[['Set up my desk','tasks',10],['Make a proper lunch','self',20],['Stretch break away from the screen','move',10],['Step outside after work','move',15],['Close the laptop and log off','self',5]]):[['Go for a walk','move',40],['Treat myself to coffee','errand',30],['Movie or series','fun',90],['Call a friend','self',30],['Bath and skincare','self',40],['Groceries','errand',45]];
  const show=st().showIdeas;
  $('ideaH').textContent=show?(isWork(cur)?'Work-day ideas':'Ideas for your day off'):'';
  $('ideas').innerHTML=show?ideas.map(i=>`<button class="chip" data-a="idea" data-t="${esc(i[0])}" data-c="${i[1]}" data-m="${i[2]}">+ ${esc(i[0])}</button>`).join(''):'';
@@ -1448,7 +1488,7 @@ function drawRings(){
 }
 const weekSpent=ks=>ks.reduce((a,k)=>a+(get(k).log||[]).reduce((b,e)=>b+(+e.amt||0),0),0);
 function renderStats(){
- renderPatches();renderCareStat();
+ renderJobStat();renderPatches();renderCareStat();
  const ks=[...Array(7)].map((_,i)=>shift(cur,i-6)),data=ks.map(minutesBy);
  const tots=data.map(o=>Object.values(o).reduce((a,b)=>a+b,0)),mx=Math.max(60,...tots),sc=ks.map(score);
  $('week').innerHTML=ks.map((k,i)=>`<div class="wd${k===cur?' cur':''}"><span class="pct">${S.days[k]&&!st().hideScores?sc[i]+'%':''}</span><div class="stk">${CATS.map(c=>data[i][c[0]]?`<i style="height:${data[i][c[0]]/mx*100}%;background:${c[2]}" title="${c[1]}: ${hm(data[i][c[0]])}"></i>`:'').join('')}</div><span class="dn">${WD[parse(k).getDay()]} ${parse(k).getDate()}<br>${tots[i]?hm(tots[i]):''}</span></div>`).join('');
@@ -1511,7 +1551,7 @@ function renderProfile(){
  if(document.activeElement!==$('whyIn'))$('whyIn').value=s.why||'';
  $('pals').innerHTML=PALS.map(p=>`<button class="pal" data-a="pal" data-v="${p[0]}" aria-pressed="${(s.pal||'sunrise')===p[0]}"><span style="--a:${p[2]};--b:${p[3]};--c:${p[4]}"></span>${p[1]}</button>`).join('');
  $('dsNote').textContent=`Your planner day starts at ${fmt(DS)}, halfway through your usual sleep, so staying up past midnight still counts as the same day.`;
- renderInstall();
+ renderInstall();renderJobs();
  $('swatches').innerHTML=ACCENTS.map(a=>`<button class="sw" style="--c:${a[1]}" data-a="accent" data-v="${a[0]}" aria-pressed="${s.accent===a[0]}" aria-label="${a[0]}"></button>`).join('');
  $('themeSeg').innerHTML=[['auto','Match device'],['light','Light'],['dark','Dark']].map(t=>`<button data-a="theme" data-v="${t[0]}" aria-pressed="${s.theme===t[0]}">${t[1]}</button>`).join('');
  $('clockSeg').innerHTML=[['12','12-hour'],['24','24-hour']].map(t=>`<button data-a="clock" data-v="${t[0]}" aria-pressed="${s.clock===t[0]}">${t[1]}</button>`).join('');
@@ -1580,16 +1620,17 @@ function editBlocks(fn,render=true,tab=scTab){
  if(tab==='day'){const x=mut(cur),eff=clone(blocksFor(cur));fn(eff);x.sched=eff;x.schedWake=toT(wakeFor(cur));render?after(cur):save(cur)}
  else{const w=tab==='work',key=tplKey(w),ref=toT(tplRef(w)),eff=clone(tplEff(w));fn(eff);both(s=>{s[key]=clone(eff);s[w?'schedWorkWake':'schedOffWake']=ref});render?after('settings'):save('settings')}}
 const CATICON={work:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/>',travel:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 21l1-4M15.5 21l-1-4"/>',tasks:'<path d="M5 12.5l4.5 4.5L19 7"/>',clean:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',self:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',move:'<circle cx="13" cy="4.5" r="2"/><path d="M9 21l3-7 3 3v5M6.5 12l3.5-4 4 1 3 3"/>',fun:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>',errand:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'};
-const catIc=c=>`<span class="agi" style="--c:${CAT[c]?.col||'#999'}"><svg viewBox="0 0 24 24">${CATICON[c]||CATICON.tasks}</svg></span>`;
+const catIc=(c,col)=>`<span class="agi" style="--c:${col||CAT[c]?.col||'#999'}"><svg viewBox="0 0 24 24">${CATICON[c]||CATICON.tasks}</svg></span>`;
 const SUNI='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOONI='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
 const scSrc=(tab=scTab)=>tab==='day'?blocksFor(cur):tplEff(tab==='work');
 function renderSchedule(){
- const isT=cur===today(),now=nowPM(),Lb=sortedBlocks(scSrc()),custom=!!S.days[cur]?.sched;
+ const isT=cur===today(),now=nowPM(),Lb=sortedBlocks(scSrc()).filter(jobVis),custom=!!S.days[cur]?.sched,J=st().jobs;
+ $('scJob').innerHTML=J.length>1?`<label class="jsel"><span>Show</span><select data-jv="1" aria-label="Which job to show"><option value="all">All jobs</option>${J.map(j=>`<option value="${j.id}"${st().jobView===j.id?' selected':''}>${esc(j.name)}</option>`).join('')}</select></label>`:'';
  $('scTabs').innerHTML=[['day',isT?'Today':dayLabel(cur,{weekday:'short',day:'numeric'})],['work','Work days'],['off','Days off']].map(t=>`<button data-a="scTab" data-v="${t[0]}" aria-pressed="${scTab===t[0]}">${t[1]}</button>`).join('');
  $('scCount').textContent=scTab==='day'?(custom?'Changed for this day':'Your usual '+(isWork(cur)?'work day':'day off')):'Every '+(scTab==='work'?'work day':'day off');
  const wk=scTab==='day'?wakeFor(cur):toM(scTab==='work'?st().wakeWork:st().wakeOff)??420,bd=scTab==='day'?bedFor(cur):pm(toM(scTab==='work'?st().bedWork:st().bedOff))??1380;
  const SP=Lb.map(spanOf).filter(Boolean),A=Math.min(wk,...SP.map(x=>x[0])),B=Math.max(bd,...SP.map(x=>x[1])),X=m=>((m-A)/Math.max(1,B-A)*100).toFixed(2);
- let st2=Lb.map(b=>{const sp=spanOf(b);return sp?`<span class="blk" data-a="sbEdit" data-id="${b.id}" style="--c:${CAT[b.cat]?.col||'#999'};left:${X(sp[0])}%;width:${(X(sp[1])-X(sp[0])).toFixed(2)}%" title="${esc(b.label)}">${esc(b.label)}</span>`:''}).join('');
+ let st2=Lb.map(b=>{const sp=spanOf(b);return sp?`<span class="blk" data-a="sbEdit" data-id="${b.id}" style="--c:${blkCol(b)};left:${X(sp[0])}%;width:${(X(sp[1])-X(sp[0])).toFixed(2)}%" title="${esc(b.label)}">${esc(b.label)}</span>`:''}).join('');
  st2+=`<span class="tk" style="left:${X(wk)}%;transform:none">Wake ${fmt(wk)}</span><span class="tk" style="left:${X(bd)}%;transform:translateX(-100%)">Bed ${fmt(bd)}</span>`;
  if(scTab==='day'&&isT&&now>=A&&now<=B)st2+=`<span class="nowl" style="left:${X(now)}%" title="Now"></span>`;
  $('scStrip').innerHTML=st2;
@@ -1598,10 +1639,10 @@ function renderSchedule(){
  Lb.forEach(b=>{const sp=spanOf(b);if(!sp)return;
   if(sp[0]-prev>=30)h+=`<div class="agr agg"><span></span><div class="agf">Free time · ${hm(sp[0]-prev)}</div></div>`;
   prev=Math.max(prev,sp[1]);
-  const day=scTab==='day',act=day&&isT&&now>=sp[0]&&now<sp[1],past=day&&blockPast(cur,b),soon=day&&isT&&now<sp[0]&&sp[0]-now<=120,c=CAT[b.cat]?.col||'#999';
+  const day=scTab==='day',act=day&&isT&&now>=sp[0]&&now<sp[1],past=day&&blockPast(cur,b),soon=day&&isT&&now<sp[0]&&sp[0]-now<=120,c=blkCol(b),jb=b.cat==='work'||b.cat==='travel'?jobOf(b):null;
   const bad=act?`<span class="agbad">Now</span>`:past?`<span class="agbad lt">Done</span>`:soon?`<span class="agbad lt">In ${hm(sp[0]-now)}</span>`:'';
   const btn=act?`<button class="mini" data-a="sbNow" data-v="end" data-id="${b.id}">${b.cat==='work'?'Finish now':'End now'}</button>`:soon?`<button class="mini" data-a="sbNow" data-v="start" data-id="${b.id}">Start now</button>`:'';
-  h+=`<div class="agr"><span class="agt">${fmt(sp[0])}<small>${fmt(sp[1])}</small></span><div class="agc${act?' now':''}${past?' past':''}" style="--c:${c}"><button class="agb" data-a="sbEdit" data-id="${b.id}" aria-label="Change ${esc(b.label)}">${catIc(b.cat)}<span class="agx"><b>${esc(b.label)}</b><span>${bad}${hm(sp[1]-sp[0])} · ${CAT[b.cat]?.name||''}${b.fixed?' · set time':''}</span></span></button>${btn}${act?'':EDI}${act?`<i class="agp" style="width:${((now-sp[0])/(sp[1]-sp[0])*100).toFixed(1)}%"></i>`:''}</div></div>`});
+  h+=`<div class="agr"><span class="agt">${fmt(sp[0])}<small>${fmt(sp[1])}</small></span><div class="agc${act?' now':''}${past?' past':''}" style="--c:${c}"><button class="agb" data-a="sbEdit" data-id="${b.id}" aria-label="Change ${esc(b.label)}">${catIc(b.cat,c)}<span class="agx"><b>${esc(b.label)}</b><span>${bad}${hm(sp[1]-sp[0])} · ${b.cat==='work'&&jb?esc(jb.name)+' · '+(JMODE.find(m=>m[0]===jb.mode)?.[2]||''):CAT[b.cat]?.name||''}${b.fixed?' · set time':''}</span></span></button>${btn}${act?'':EDI}${act?`<i class="agp" style="width:${((now-sp[0])/(sp[1]-sp[0])*100).toFixed(1)}%"></i>`:''}</div></div>`});
  if(bd-prev>=30&&Lb.length)h+=`<div class="agr agg"><span></span><div class="agf">Free time · ${hm(bd-prev)}</div></div>`;
  if(!Lb.length)h+=`<div class="agr agg"><span></span><div class="agf">Nothing planned yet. Add work, travel or anything else below.</div></div>`;
  h+=`<div class="agr agm"><span class="agt">${fmt(bd)}</span><div class="agf">${MOONI}Bedtime</div></div>`;
@@ -1632,7 +1673,29 @@ function drawMoodWeek(){
 }
 
 /* ---------- celebrations ---------- */
-function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';document.body.appendChild(c);const cols=['#e8505b','#f2c12e','#22b0a0','#7c5cd6','#2a8fd8','#f5901e'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.background=cols[i%6];p.style.left=(35+Math.random()*30)+'vw';c.appendChild(p);const dx=(Math.random()-.5)*90,dy=-(40+Math.random()*45);p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.7}vw,${dy}vh) rotate(${Math.random()*540}deg)`,opacity:1,offset:.45},{transform:`translate(${dx}vw,${dy+75}vh) rotate(${Math.random()*1080}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'cubic-bezier(.2,.65,.4,1)'})}setTimeout(()=>c.remove(),2600)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||st().lessMotion)return;const c=document.createElement('div');c.className='confetti';document.body.appendChild(c);const cols=['#e8505b','#f2c12e','#22b0a0','#7c5cd6','#2a8fd8','#f5901e'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.background=cols[i%6];p.style.left=(35+Math.random()*30)+'vw';c.appendChild(p);const dx=(Math.random()-.5)*90,dy=-(40+Math.random()*45);p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.7}vw,${dy}vh) rotate(${Math.random()*540}deg)`,opacity:1,offset:.45},{transform:`translate(${dx}vw,${dy+75}vh) rotate(${Math.random()*1080}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'cubic-bezier(.2,.65,.4,1)'})}setTimeout(()=>c.remove(),2600)}
+
+/* ---------- jobs ---------- */
+function travelOps(L,jid,on){const first=st().jobs[0]?.id;
+ for(let i=L.length-1;i>=0;i--){const b=L[i];if(b.cat==='travel'&&(b.job===jid||(!b.job&&jid===first&&/^Travel (to work|home)$/.test(b.label))))L.splice(i,1)}
+ if(on)L.filter(b=>b.cat==='work'&&(b.job||first)===jid).forEach(b=>{const sp=spanOf(b);if(!sp)return;L.push({id:uid(),label:'Travel to work',cat:'travel',job:jid,start:toT(sp[0]-30),end:toT(sp[0])},{id:uid(),label:'Travel home',cat:'travel',job:jid,start:toT(sp[1]),end:toT(sp[1]+30)})})}
+let jobDelArm=null;
+function renderJobs(){const el=$('jobsCard');if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;const J=st().jobs;
+ el.innerHTML=`<h2><i class="ic" style="--c:#6a4fa3"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/></svg></i>My work</h2>
+ <p class="note">Add every job you have. Remote jobs never add travel to your day. Pick a job when you add work to My schedule.</p>
+ ${J.map(j=>`<div class="job" style="--c:${j.col}"><div class="jrow"><span class="jdot"></span><input type="text" value="${esc(j.name)}" data-job="${j.id}" aria-label="Job name" autocomplete="off"><button class="ghost danger" data-a="jobDel" data-id="${j.id}">${jobDelArm===j.id?'Tap again to remove':'Remove'}</button></div>
+  <div class="sub">Where</div><div class="seg">${JMODE.map(m=>`<button data-a="jobMode" data-id="${j.id}" data-v="${m[0]}" aria-pressed="${j.mode===m[0]}">${m[1]}</button>`).join('')}</div>
+  <div class="sub">Hours</div><div class="chips">${JKIND.map(k=>`<button class="chip" data-a="jobKind" data-id="${j.id}" data-v="${k[0]}" aria-pressed="${j.kind===k[0]}">${k[1]}</button>`).join('')}</div>
+  <div class="sub">Colour on graphs</div><div class="swatches">${JCOLS.map(c=>`<button class="sw" style="--c:${c}" data-a="jobCol" data-id="${j.id}" data-v="${c}" aria-pressed="${j.col===c}" aria-label="Colour"></button>`).join('')}</div></div>`).join('')||'<p class="note">No jobs right now. That is completely fine.</p>'}
+ <div class="row"><button class="btn" data-a="jobAdd">+ Add ${J.length?'another':'a'} job</button></div>`}
+function renderJobStat(){const J=st().jobs,el=$('jobCard');el.hidden=!J.length;if(!J.length)return;
+ const v=st().jobView,show=J.filter(j=>v==='all'||j.id===v),ks=[...Array(7)].map((_,i)=>shift(cur,i-6));
+ const M=ks.map(k=>{const o={};J.forEach(j=>o[j.id]=0);if(S.days[k]&&!S.days[k].sample)blocksFor(k).forEach(b=>{if(b.cat!=='work'||!blockPast(k,b))return;const sp=spanOf(b),j=jobOf(b);if(sp&&j)o[j.id]+=sp[1]-sp[0]});return o});
+ const tot=ks.map((_,i)=>show.reduce((a,j)=>a+M[i][j.id],0)),mx=Math.max(60,...tot),sum=id=>M.reduce((a,o)=>a+o[id],0);
+ el.innerHTML=`<div class="head"><h2><i class="ic" style="--c:#6a4fa3"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/></svg></i>Work by job</h2><label class="jsel"><span>Show</span><select data-jv="1" aria-label="Which job to show">${J.length>1?'<option value="all">All jobs</option>':''}${J.map(j=>`<option value="${j.id}"${v===j.id?' selected':''}>${esc(j.name)}</option>`).join('')}</select></label></div>
+ <div class="week" style="height:220px">${ks.map((k,i)=>`<div class="wd${k===cur?' cur':''}"><span class="pct">${tot[i]?hm(tot[i]):''}</span><div class="stk">${show.map(j=>M[i][j.id]?`<i style="height:${M[i][j.id]/mx*100}%;background:${j.col}" title="${esc(j.name)}: ${hm(M[i][j.id])}"></i>`:'').join('')}</div><span class="dn">${WD[parse(k).getDay()]} ${parse(k).getDate()}</span></div>`).join('')}</div>
+ <div class="jleg">${show.map(j=>`<div style="--c:${j.col}"><span class="jdot"></span><b>${esc(j.name)}</b><span class="note">${JMODE.find(m=>m[0]===j.mode)?.[1]||''} · ${JKIND.find(k=>k[0]===j.kind)?.[1]||''}</span><b class="jt">${hm(sum(j.id))}</b></div>`).join('')}</div>
+ <p class="note">Hours come from finished work blocks in My schedule over the last 7 days.</p>`}
 
 /* ---------- bottom sheet: schedule editor and what's new ---------- */
 let SH=null;
@@ -1641,18 +1704,28 @@ function sheetOpen(){$('sheet').classList.add('on');document.body.style.overflow
 function sheetClose(){$('sheet').classList.remove('on');document.body.style.overflow='';if(SH&&SH.mode==='new'){both(s=>s.seenVer=APP_VER);save('settings')}SH=null}
 function openBlock(id){
  const L=sortedBlocks(scSrc()),b=id?L.find(q=>q.id===id):null;
- let d0;if(b)d0=clone(b);else{const last=L.map(spanOf).filter(Boolean).pop(),s=last?last[1]:Math.max(scTab==='day'&&cur===today()?Math.ceil(nowPM()/15)*15:wakeFor(cur)+60,0);d0={id:null,label:'',cat:'tasks',start:toT(s),end:toT(s+60)}}
+ let d0;if(b)d0=clone(b);else{const last=L.map(spanOf).filter(Boolean).pop(),s=last?last[1]:Math.max(scTab==='day'&&cur===today()?Math.ceil(nowPM()/15)*15:wakeFor(cur)+60,0);d0={id:null,label:'',cat:'tasks',start:toT(s),end:toT(s+60),job:st().jobView!=='all'?st().jobView:st().jobs[0]?.id}}
  SH={mode:'block',tab:scTab,d:d0,scope:scTab==='day'?'day':'usual',del:false};sheetOpen();renderSheet();if(!b)setTimeout(()=>$('shLabel')?.focus({preventScroll:true}),320)}
 function shInfo(){const x=SH.d,el=$('shInfo');if(!el)return;const sp=spanOf(x);if(!sp){el.className='shinfo';el.textContent='Pick a start and end time.';return}
  const o=sortedBlocks(scSrc(SH.tab==='day'&&SH.scope==='usual'?(isWork(cur)?'work':'off'):SH.tab)).filter(q=>q.id!==x.id).find(q=>{const p=spanOf(q);return p&&p[0]<sp[1]&&sp[0]<p[1]});
  el.className='shinfo'+(o?' warn':'');el.textContent=`${hm(sp[1]-sp[0])}, from ${fmt(sp[0])} to ${fmt(sp[1])}${sp[1]>=1440+DS?' (past midnight)':''}.`+(o?` Overlaps with ${o.label}.`:'')}
 function renderSheet(){const b=$('shBody');if(!SH)return;
+ if(SH.mode==='look'){const s=st();b.innerHTML=`<h2 id="shH">Themes and look</h2>
+ <div class="sub" style="margin-top:0">Theme</div><div class="pals">${PALS.map(p=>`<button class="pal" data-a="pal" data-v="${p[0]}" aria-pressed="${(s.pal||'sunrise')===p[0]}"><span style="--a:${p[2]};--b:${p[3]};--c:${p[4]}"></span>${p[1]}</button>`).join('')}</div>
+ <div class="sub">Light or dark</div><div class="seg">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(t=>`<button data-a="theme" data-v="${t[0]}" aria-pressed="${s.theme===t[0]}">${t[1]}</button>`).join('')}</div>
+ <div class="sub">Accent colour</div><div class="swatches">${ACCENTS.map(a=>`<button class="sw" style="--c:${a[1]}" data-a="accent" data-v="${a[0]}" aria-pressed="${s.accent===a[0]}" aria-label="${a[0]}"></button>`).join('')}</div>
+ <div class="sub">Text size</div><div class="seg">${[['m','Normal'],['l','Large'],['xl','Extra large']].map(t=>`<button data-a="tsize" data-v="${t[0]}" aria-pressed="${(s.textSize||'m')===t[0]}">${t[1]}</button>`).join('')}</div>
+ <div class="sub">Easier on the eyes and brain</div>
+ <button class="tog" data-a="tog" data-k="simpleFont" aria-pressed="${!!s.simpleFont}">Plain, easy-to-read font<i></i></button>
+ <button class="tog" data-a="tog" data-k="lessMotion" aria-pressed="${!!s.lessMotion}">Less movement and animation<i></i></button>
+ <div class="row shact"><button class="btn" data-a="shClose">Done</button></div>`;return}
  if(SH.mode==='new'){b.innerHTML=`<h2 id="shH">Sunrise just updated</h2><p class="note" style="margin:0">It updates by itself now. Here's what's new:</p><ol class="newl">${WHATSNEW.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol><div class="row shact"><button class="btn" data-a="shClose">Lovely</button></div>`;return}
  const x=SH.d,usualName=(SH.tab==='work'||(SH.tab==='day'&&isWork(cur)))?'work day':'day off';
  b.innerHTML=`<h2 id="shH">${x.id?'Change this block':'Add to your schedule'}</h2>
- ${x.id?'':`<div class="chips" style="margin-bottom:12px">${TEMPL.map((t,i)=>`<button class="chip" data-a="shTpl" data-v="${i}">${t[0]}</button>`).join('')}</div>`}
+ ${x.id?'':`<div class="chips" style="margin-bottom:12px">${TEMPL.map((t,i)=>t[1]==='travel'&&!st().jobs.some(j=>j.mode!=='remote')?'':`<button class="chip" data-a="shTpl" data-v="${i}">${t[0]}</button>`).join('')}</div>`}
  <label class="lab">What is it?<input type="text" id="shLabel" value="${esc(x.label)}" placeholder="Like Work, Drive to work, Gym" autocomplete="off" enterkeyhint="done"></label>
  <div class="sub">Type</div><div class="catpick">${CATS.map(c=>`<button data-a="shCat" data-v="${c[0]}" aria-pressed="${x.cat===c[0]}" style="--c:${c[2]}">${catIc(c[0])}${c[1]}</button>`).join('')}</div>
+ ${(x.cat==='work'||x.cat==='travel')&&st().jobs.length?`<label class="lab" style="margin-top:12px">Which job?<select id="shJob">${st().jobs.map(j=>`<option value="${j.id}"${(jobOf(x)?.id)===j.id?' selected':''}>${esc(j.name)} · ${JMODE.find(m=>m[0]===j.mode)?.[1]||''}</option>`).join('')}</select></label>`:''}
  <div class="two"><label class="lab">Starts<input type="time" id="shStart" value="${esc(x.start)}"></label><label class="lab">Ends<input type="time" id="shEnd" value="${esc(x.end)}"></label></div>
  <div class="chips" style="margin-top:8px">${[15,30,45,60,90,120,240,480].map(m=>`<button class="chip" data-a="shLen" data-v="${m}">${hm(m)}</button>`).join('')}</div>
  <p id="shInfo" class="shinfo"></p>
@@ -1660,7 +1733,7 @@ function renderSheet(){const b=$('shBody');if(!SH)return;
  ${SH.tab==='day'?`<div class="sub">Save it for</div><div class="seg"><button data-a="shScope" data-v="day" aria-pressed="${SH.scope==='day'}">${cur===today()?'Just today':'Just '+dayLabel(cur,{weekday:'long'})}</button><button data-a="shScope" data-v="usual" aria-pressed="${SH.scope==='usual'}">Every ${usualName}</button></div>`:`<p class="note">This changes every ${usualName}.</p>`}
  <div class="row shact"><button class="btn" data-a="shSave">Save</button><button class="ghost" data-a="shClose">Cancel</button>${x.id?`<button class="ghost danger" data-a="shDel">${SH.del?'Tap again to delete':'Delete'}</button>`:''}</div>`;
  shInfo()}
-function shSync(){const l=$('shLabel'),s=$('shStart'),e=$('shEnd'),f=$('shFollow');if(!SH||!l)return;SH.d.label=l.value;if(f){if(f.checked)delete SH.d.fixed;else SH.d.fixed=true}if(s.value)SH.d.start=s.value;if(e.value)SH.d.end=e.value}
+function shSync(){const l=$('shLabel'),s=$('shStart'),e=$('shEnd'),f=$('shFollow'),jb=$('shJob');if(!SH||!l)return;SH.d.label=l.value;if(jb)SH.d.job=jb.value;if(f){if(f.checked)delete SH.d.fixed;else SH.d.fixed=true}if(s.value)SH.d.start=s.value;if(e.value)SH.d.end=e.value}
 function shSave(){shSync();const x=SH.d;x.label=x.label.trim()||CAT[x.cat].name;
  if(toM(x.start)==null||toM(x.end)==null){toast('Pick a start and end time.');return}
  if(x.start===x.end){toast('The start and end need to be different.');return}
@@ -1672,7 +1745,7 @@ function shSave(){shSync();const x=SH.d;x.label=x.label.trim()||CAT[x.cat].name;
 function shDelete(){if(!SH.del){SH.del=true;renderSheet();return}const id=SH.d.id,rm=L=>{const i=L.findIndex(q=>q.id===id);if(i>=0)L.splice(i,1)};
  if(SH.tab==='day'&&SH.scope==='day')editBlocks(rm,false,'day');else{editBlocks(rm,false,SH.tab==='day'?(isWork(cur)?'work':'off'):SH.tab);if(SH.tab==='day'&&S.days[cur]?.sched)editBlocks(rm,false,'day')}
  sheetClose();after(cur);after('settings');toast('Removed.')}
-const APP_VER='1.8',WHATSNEW=['Your wake-up routine moves with your real wake-up time. Tap I\'m awake, or I just woke up, and the routine and schedule start from then.','Your schedule now follows your wake-up time. Wake up later and everything moves with you, automatically.','Pin anything that happens at a set time, like a shift, so it stays put.','A prettier schedule. Tap any block to change it, then press Save.','Updates install by themselves. No more reopening the app twice.','Survival mode, basic care and a coming-back plan for the hard stretches.','Change your sleep and wake times for today, or for each day of the week.'];
+const APP_VER='1.9',WHATSNEW=['Made for working from home. Remote jobs never add travel, and your wake-up routine ends at your desk.','Add every job you have, remote, hybrid or in person, full-time, part-time and more. Pick which job to show on the graphs.','Themes and look: tap the palette button at the top for themes, text size, an easy-read font and less movement.','Your wake-up routine moves with your real wake-up time. Tap I\'m awake, or I just woke up, and the routine and schedule start from then.','Your schedule now follows your wake-up time. Wake up later and everything moves with you, automatically.','Pin anything that happens at a set time, like a shift, so it stays put.','A prettier schedule. Tap any block to change it, then press Save.','Updates install by themselves. No more reopening the app twice.','Survival mode, basic care and a coming-back plan for the hard stretches.','Change your sleep and wake times for today, or for each day of the week.'];
 
 /* ---------- rough patches ---------- */
 function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
@@ -1847,6 +1920,7 @@ function restoreFrom(txt){try{const o=JSON.parse(txt);if(!o||!o.settings||!o.day
 
 function renderAll(){
  calcDS();gpC=null;if(st().lastOpen!==today())checkBack();applyLook();renderShell();
+ if(SH&&SH.mode==='look')renderSheet();
  ({today:renderToday,tidy:renderTidy,feelings:renderFeelings,health:renderHealth,diary:renderDiary,stats:renderStats,profile:renderProfile})[view]();
 }
 
@@ -1924,6 +1998,14 @@ document.addEventListener('click',e=>{
   case 'rtDel':edit();D[rtTab]=D[rtTab].filter(x=>x.id!==id);document.activeElement?.blur();renderProfile();break;
   case 'clDel':both(s=>s.clean=s.clean.filter(x=>x.id!==id));after('settings');break;
   case 'pal':both(s=>s.pal=v);after('settings');break;
+  case 'lookOpen':SH={mode:'look'};sheetOpen();renderSheet();break;
+  case 'tsize':both(s=>s.textSize=v);after('settings');break;
+  case 'jobAdd':{const J=st().jobs,o={id:uid(),name:J.length?'Job '+(J.length+1):'My job',mode:'remote',kind:J.length?'part':'full',col:JCOLS.find(c=>!J.some(j=>j.col===c))||JCOLS[J.length%JCOLS.length]};both(s=>s.jobs.push(clone(o)));after('settings');requestAnimationFrame(()=>{const i=document.querySelector(`[data-job="${o.id}"]`);if(i){i.focus();i.select()}});toast('Job added. Give it a name, then pick it when you add work to My schedule.');break}
+  case 'jobDel':{if(jobDelArm!==id){jobDelArm=id;renderJobs();break}jobDelArm=null;const rm=L=>{for(let i=L.length-1;i>=0;i--){const q=L[i];if((q.cat==='work'||q.cat==='travel')&&q.job===id)L.splice(i,1)}};editBlocks(rm,false,'work');editBlocks(rm,false,'off');both(s=>{s.jobs=s.jobs.filter(j=>j.id!==id);if(s.jobView===id)s.jobView='all'});after('settings');toast('Job removed, along with its work blocks.');break}
+  case 'jobMode':{const j=st().jobs.find(j=>j.id===id);if(!j||j.mode===v)break;both(s=>{const q=s.jobs.find(q=>q.id===id);if(q)q.mode=v});const on=v==='inperson';editBlocks(L=>travelOps(L,id,on),false,'work');editBlocks(L=>travelOps(L,id,on),false,'off');after('settings');toast(v==='remote'?'Remote job. No travel, everything happens at home.':v==='inperson'?'In person. Travel time is added around this job\'s work.':'Hybrid. Use the Office day switch on Today when you go in.');break}
+  case 'jobKind':both(s=>{const q=s.jobs.find(q=>q.id===id);if(q)q.kind=v});after('settings');break;
+  case 'jobCol':both(s=>{const q=s.jobs.find(q=>q.id===id);if(q)q.col=v});after('settings');break;
+  case 'officeDay':{const x=d();x.office=!x.office;const ids=st().jobs.filter(j=>j.mode==='hybrid').map(j=>j.id);editBlocks(L=>ids.forEach(id0=>travelOps(L,id0,x.office)),true,'day');toast(x.office?'Office day. Travel time added.':'Working from home today. No travel.');break}
   case 'wokeNow':{const x=d(),w0=wakeFor(cur),t=nowPM();x.wakeAt=toT(t);after(cur);toast('Your wake-up routine now starts from '+fmt(t)+'.'+schedMove(cur,w0));break}
   case 'sbEdit':openBlock(id||null);break;
   case 'shClose':sheetClose();break;
@@ -2039,7 +2121,8 @@ document.addEventListener('input',e=>{
  if(t.id==='fLabel'){fSetup.label=t.value;return}
  if(t.dataset.sb==='label'){editBlocks(L=>{const q=L.find(q=>q.id===t.dataset.id);if(q)q.label=t.value},false);return}
  if(t.id==='bedNew'||t.id==='wakeNew2'){planDur();return}
- if(SH&&(t.id==='shLabel'||t.id==='shStart'||t.id==='shEnd'||t.id==='shFollow')){shSync();if(t.id!=='shLabel')shInfo();if(SH.del){SH.del=false}return}
+ if(SH&&(t.id==='shLabel'||t.id==='shStart'||t.id==='shEnd'||t.id==='shFollow'||t.id==='shJob')){shSync();if(t.id!=='shLabel')shInfo();if(SH.del){SH.del=false}return}
+ if(t.dataset.job){const id0=t.dataset.job,v0=t.value;both(s=>{const q=s.jobs.find(q=>q.id===id0);if(q)q.name=v0});save('settings');return}
  if(t.dataset.tm!=null&&TM){if(!t.value)return;const id=t.dataset.tm,k=t.dataset.k;if(id==='work')TM[k==='wake'?'wakeWork':'bedWork']=t.value;else if(id==='off')TM[k==='wake'?'wakeOff':'bedOff']=t.value;else TM.dayTimes[id][k]=t.value;tmDurs();return}
  if(t.id==='kitNote'||t.id==='kitSms'){const v=t.value,k=t.id==='kitNote'?'futureNote':'smsText';both(s=>s[k]=v);save('settings');return}
  if(t.id==='dySearch'){dyQuery=t.value;renderDiaryList();return}
@@ -2056,6 +2139,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t.classList?.contains
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.id==='date'&&t.value){cur=t.value;renderAll();return}
+ if(t.dataset.jv){const v0=t.value;both(s=>s.jobView=v0);after('settings');return}
  if((t.dataset.sb==='start'||t.dataset.sb==='end')&&t.value){editBlocks(L=>{const q=L.find(q=>q.id===t.dataset.id);if(q)q[t.dataset.sb]=t.value});return}
  if(t.dataset.sb==='label'){renderAll();return}
  if(t.dataset.rte==='off'){t.blur();renderProfile();return}
