@@ -33,6 +33,18 @@
    ]
   },
   {
+   "name": "Glance: just the essentials",
+   "short_name": "Glance",
+   "url": "./?do=glance#today",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
    "name": "Breathe",
    "url": "./?do=breathe#today",
    "icons": [
