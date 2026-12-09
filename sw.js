@@ -1,7 +1,7 @@
 // Opens the app instantly and offline. Saved files are shown straight away and
 // refreshed in the background. When this file changes, the new version installs
 // itself and the open app reloads into it automatically.
-const VERSION = 'sunrise-1.7';
+const VERSION = 'sunrise-1.8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './fonts/fraunces-650.woff2', './fonts/nunito-sans.woff2','./fonts/caveat.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });

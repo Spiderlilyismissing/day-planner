@@ -363,6 +363,8 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 .tgl input:checked::after{transform:translateX(18px)}
 .tgl b{display:block;font-size:15px}
 .tgl small{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:2px}
+.woke{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:10px;border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--ink);font-weight:700}
+.woke span{flex:1 1 200px}
 /* ---- themes ---- */
 :root{--h1:light-dark(#ffe6d2,#2e1636);--h2:light-dark(#ffd0dc,#1c1532);--h3:light-dark(#f8d6f0,#191334);--g1:light-dark(#ffe3d3,#2b1435);--g2:light-dark(#ffe2ec,#1b1a3a);--g3:light-dark(#fff0d8,#20122a)}
 [data-pal=midnight]{--bg:light-dark(#f4f3fb,#0a0c1b);--card:light-dark(#fdfcff,#151933);--line:light-dark(#e3e2f3,#272c4d);--soft:light-dark(#efeefb,#1c2142);--dawn1:light-dark(#e3e4fb,#191c3d);--dawn2:light-dark(#ead9f6,#121530);--h1:light-dark(#dfe3ff,#1f2352);--h2:light-dark(#e9dcff,#171a3c);--h3:light-dark(#f6dff1,#2a1b48);--g1:light-dark(#dfe4ff,#1b2050);--g2:light-dark(#efdcff,#2a1846);--g3:light-dark(#e6f0ff,#101a3a);--ink:light-dark(#1e1b3a,#eceaff);--mute:light-dark(#67628c,#a9a6cc)}
@@ -1211,7 +1213,8 @@ function renderRoutine(){
  const n=rt.filter(x=>d.routine?.[x.id]).length;
  $('rtCount').textContent=`${n} of ${rt.length}`;$('rtBar').style.width=(rt.length?n/rt.length*100:0)+'%';
  $('rtList').innerHTML=rt.map(x=>`<li class="item${d.routine?.[x.id]?' done':''}"><span class="time">${fmt(w+x.off)}</span><button class="hit" data-a="rt" data-id="${x.id}" aria-pressed="${!!d.routine?.[x.id]}"><span class="chk"></span><span class="lbl">${esc(x.t)}</span></button></li>`).join('')||'<li class="empty">Add steps under Profile.</li>';
- $('rtNote').innerHTML=(n===rt.length&&rt.length?'Morning done. That is a win already. ':(d.low?'Low-energy day: just the first 3 steps. ':''))+`<button class="mini" data-go="profile">Edit steps and times</button>`;
+ const now=nowPM(),off=cur===today()&&!n&&rt.length&&!st().sleepAt?now-w:0,late=off>=30&&off<=360,early=off<=-30&&off>=-180;
+ $('rtNote').innerHTML=(late||early?`<span class="woke"><span>${late?`Running late? That's okay.`:`Up early?`} Start your routine from ${fmt(now)} and your schedule moves too.</span><button class="btn" data-a="wokeNow">I just woke up</button></span>`:'')+(n===rt.length&&rt.length?'Wake-up routine done. That is a win already. ':(d.low?'Low-energy day: just the first 3 steps. ':''))+`Times follow your ${fmt(w)} wake-up${get(cur).wakeAt!=null?' (changed for '+(cur===today()?'today':'this day')+')':''}. <button class="mini" data-go="profile">Edit steps</button>`;
 }
 function stepsHtml(t){
  const L=t.steps||[];
@@ -1669,7 +1672,7 @@ function shSave(){shSync();const x=SH.d;x.label=x.label.trim()||CAT[x.cat].name;
 function shDelete(){if(!SH.del){SH.del=true;renderSheet();return}const id=SH.d.id,rm=L=>{const i=L.findIndex(q=>q.id===id);if(i>=0)L.splice(i,1)};
  if(SH.tab==='day'&&SH.scope==='day')editBlocks(rm,false,'day');else{editBlocks(rm,false,SH.tab==='day'?(isWork(cur)?'work':'off'):SH.tab);if(SH.tab==='day'&&S.days[cur]?.sched)editBlocks(rm,false,'day')}
  sheetClose();after(cur);after('settings');toast('Removed.')}
-const APP_VER='1.7',WHATSNEW=['Your schedule now follows your wake-up time. Wake up later and everything moves with you, automatically.','Pin anything that happens at a set time, like a shift, so it stays put.','A prettier schedule. Tap any block to change it, then press Save.','Updates install by themselves. No more reopening the app twice.','Survival mode, basic care and a coming-back plan for the hard stretches.','Change your sleep and wake times for today, or for each day of the week.'];
+const APP_VER='1.8',WHATSNEW=['Your wake-up routine moves with your real wake-up time. Tap I\'m awake, or I just woke up, and the routine and schedule start from then.','Your schedule now follows your wake-up time. Wake up later and everything moves with you, automatically.','Pin anything that happens at a set time, like a shift, so it stays put.','A prettier schedule. Tap any block to change it, then press Save.','Updates install by themselves. No more reopening the app twice.','Survival mode, basic care and a coming-back plan for the hard stretches.','Change your sleep and wake times for today, or for each day of the week.'];
 
 /* ---------- rough patches ---------- */
 function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
@@ -1901,7 +1904,7 @@ document.addEventListener('click',e=>{
   case 'water':{const x=d();x.water=x.water===+v?+v-1:+v;after(cur);break}
   case 'sleepStart':{const t=Date.now();both(s=>s.sleepAt=t);after('settings');toast('Sleep well.');break}
   case 'sleepCancel':both(s=>delete s.sleepAt);after('settings');break;
-  case 'awake':{const s0=new Date(st().sleepAt),k=calToday(),x=mut(k);x.bed=toT(s0.getHours()*60+s0.getMinutes());x.wake=toT(nowM());both(s=>delete s.sleepAt);save('settings');save(k);cur=k;renderAll();const ni=nightInfo(k);toast('Good morning. You slept '+hm(sleepMin(x))+'.'+(ni.over>15?' Overslept '+hm(ni.over)+', and that is okay.':''));break}
+  case 'awake':{const s0=new Date(st().sleepAt),k=calToday(),x=mut(k),w0=wakeFor(k),act=nowM();x.bed=toT(s0.getHours()*60+s0.getMinutes());x.wake=toT(act);const mv=Math.abs(nrm(act-w0))>=15;if(mv)x.wakeAt=toT(act);both(s=>delete s.sleepAt);save('settings');save(k);cur=k;renderAll();const ni=nightInfo(k);toast('Good morning. You slept '+hm(sleepMin(x))+'.'+(ni.over>15?' Overslept '+hm(ni.over)+', and that is okay.':'')+(mv?' Your routine and schedule now start from '+fmt(act)+'.':''));break}
   case 'tStart':{const T={cat:$('tCat').value,start:Date.now(),day:cur};both(s=>s.timer=clone(T));after('settings');break}
   case 'tCancel':both(s=>delete s.timer);after('settings');break;
   case 'tStop':{const T=st().timer;if(!T)break;const min=Math.max(1,Math.round((Date.now()-T.start)/60000)),k=T.day||cur;mut(k).log.push({id:uid(),cat:T.cat,min,note:(CAT[T.cat]?.name||'')+' (timer)'});both(s=>delete s.timer);save('settings');after(k);toast('Logged '+hm(min)+'.');break}
@@ -1921,6 +1924,7 @@ document.addEventListener('click',e=>{
   case 'rtDel':edit();D[rtTab]=D[rtTab].filter(x=>x.id!==id);document.activeElement?.blur();renderProfile();break;
   case 'clDel':both(s=>s.clean=s.clean.filter(x=>x.id!==id));after('settings');break;
   case 'pal':both(s=>s.pal=v);after('settings');break;
+  case 'wokeNow':{const x=d(),w0=wakeFor(cur),t=nowPM();x.wakeAt=toT(t);after(cur);toast('Your wake-up routine now starts from '+fmt(t)+'.'+schedMove(cur,w0));break}
   case 'sbEdit':openBlock(id||null);break;
   case 'shClose':sheetClose();break;
   case 'shSave':shSave();break;
