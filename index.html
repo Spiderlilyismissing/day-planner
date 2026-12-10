@@ -670,6 +670,66 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
 @media(min-width:1280px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.main{max-width:1440px}}
 @media(max-width:420px){.pill{min-height:36px;padding:0 12px;font-size:14px}.pills{gap:6px}#tkList>.item{grid-template-columns:minmax(0,1fr) auto auto}#tkList>.item.e{grid-template-columns:minmax(0,1fr) auto auto auto}.edit.m{grid-template-columns:minmax(0,1fr) 6.2em 4em auto}#tkList>.item>.tag{display:none}.two{grid-template-columns:minmax(0,1fr)}.cores{grid-template-columns:repeat(2,minmax(0,1fr))}.edit.c{grid-template-columns:minmax(0,1fr) auto}.edit.c select{grid-column:1/-1;grid-row:2}.steps{margin-left:12px}.dots7{margin-left:0}.garden{grid-template-columns:90px minmax(0,1fr)}.garden svg{width:90px;height:110px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== 2.9 aesthetic layer ===== */
+:root{--glass:color-mix(in srgb,var(--card) 88%,transparent);--hi:light-dark(#ffffffc0,#ffffff12);--shadow:0 1px 2px light-dark(#5a1e3a0d,#0004),0 22px 44px -30px light-dark(color-mix(in srgb,var(--acc) 55%,#5a1e3a),#000)}
+body{background:radial-gradient(70vw 55vh at 105% -10%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(60vw 50vh at -10% 110%,color-mix(in srgb,#8c7aa8 14%,transparent),transparent 70%),radial-gradient(40vw 40vh at 40% 50%,color-mix(in srgb,#f2c12e 5%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--line) 65%,transparent);border-radius:28px;box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
+.card>.head h2{font-size:21px;display:flex;align-items:center;gap:12px}
+.ic{width:40px;height:40px;border-radius:14px;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 30%,var(--card)),color-mix(in srgb,var(--c) 10%,var(--card)));box-shadow:inset 0 1px 0 var(--hi),0 6px 14px -10px var(--c)}
+.ic svg{width:21px;height:21px}
+.card.fold{background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px #0000000a}
+.card.fold:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
+.card{transition:transform .2s,box-shadow .2s}
+.secH{font-size:20px}.secH::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 15%,transparent)}
+.hero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,#ffd86b 45%,transparent),transparent 55%),linear-gradient(155deg,var(--h1),var(--h2) 55%,var(--h3));border:1px solid color-mix(in srgb,var(--card) 50%,transparent);border-radius:32px;padding:26px}
+.hero.night{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,#9d8cff 30%,transparent),transparent 55%),linear-gradient(155deg,var(--h1),var(--h2) 55%,var(--h3))}
+.haNight{display:none}.hero.night .haNight{display:inline}.hero.night .haDay{display:none}.heroArt{position:absolute;right:-6px;top:-6px;width:170px;height:130px;pointer-events:none;opacity:.9}
+@media(max-width:520px){.heroArt{width:120px;height:92px;opacity:.75}}
+.hero>*:not(.heroArt){position:relative}
+.hero h1{font-size:clamp(30px,4.6vw,44px);max-width:14ch}
+.pill{background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--card) 70%,transparent);box-shadow:inset 0 1px 0 var(--hi)}
+.tiles2 button{background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:18px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px}
+.tiles2 .ti{grid-row:1/3;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.tiles2 .ti svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tiles2 b{font-size:16px;line-height:1.15}.tiles2 span{font-size:11.5px}
+.tiles2 .ok .ti{background:color-mix(in srgb,var(--ok) 22%,var(--card))}.tiles2 .ok .ti svg{stroke:var(--ok)}
+.ciBtn{background:linear-gradient(120deg,color-mix(in srgb,var(--card) 92%,transparent),color-mix(in srgb,var(--card) 70%,transparent));border-radius:22px;box-shadow:inset 0 1px 0 var(--hi),0 16px 30px -22px color-mix(in srgb,var(--acc) 70%,#000)}
+.ciBtn .ico{box-shadow:0 8px 16px -8px var(--acc)}
+.next,.tb,.banner{background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:20px;box-shadow:inset 0 1px 0 var(--hi)}
+.btn{background:var(--grad);box-shadow:0 10px 22px -12px var(--acc),inset 0 1px 0 #ffffff40}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 26px -12px var(--acc),inset 0 1px 0 #ffffff40}
+.ghost{background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid color-mix(in srgb,var(--line) 90%,transparent);box-shadow:0 1px 2px #0000000a}
+.ghost:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.chip{background:color-mix(in srgb,var(--soft) 85%,transparent);border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.mini{border-radius:999px}
+input,select,textarea{border-radius:16px;border:1px solid color-mix(in srgb,var(--line) 100%,transparent);background:light-dark(#fffdfb,#1a1220);box-shadow:inset 0 1px 2px #0000000a}
+input:focus,select:focus,textarea:focus{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 14%,transparent);outline:none}
+.chk{width:27px;height:27px;border:2px solid color-mix(in srgb,var(--c,var(--acc)) 55%,transparent);transition:transform .15s,background .2s}
+.hit:hover .chk{transform:scale(1.06);border-color:var(--c,var(--acc))}
+.item{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.list>.item:last-child{border-bottom:0}
+.bar,.meter{background:color-mix(in srgb,var(--soft) 90%,transparent);box-shadow:inset 0 1px 2px #0000000d}
+.bar i,.meter i{background-image:linear-gradient(90deg,transparent,#ffffff40)!important}
+.bar i{background-color:var(--acc)}
+.count{font-size:14px;background:color-mix(in srgb,var(--soft) 80%,transparent);padding:2px 10px;border-radius:999px}
+.tabbar{background:color-mix(in srgb,var(--card) 78%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--card) 60%,transparent)!important;box-shadow:inset 0 1px 0 var(--hi),0 18px 40px -18px light-dark(#8a3a5a88,#000)!important}
+.tab{transition:color .2s}
+.top{background:color-mix(in srgb,var(--bg) 70%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.fab{box-shadow:0 16px 30px -12px color-mix(in srgb,var(--acc) 85%,#000),inset 0 1px 0 #ffffff50;border:3px solid color-mix(in srgb,var(--card) 70%,transparent)}
+.toast{background:color-mix(in srgb,var(--ink) 90%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px!important}
+#sheet .shp,#shBody{border-radius:30px 30px 0 0}
+.faces button,.qa button,.moreG button,.meals button,.ladder button{border:1px solid color-mix(in srgb,var(--line) 60%,transparent);box-shadow:inset 0 1px 0 var(--hi);transition:transform .15s}
+.faces button:active,.qa button:active,.moreG button:active,.meals button:active,.ladder button:active{transform:scale(.97)}
+.agc{border-radius:20px}
+.jn{border-radius:28px}
+@media(min-width:900px){
+ .side{background:linear-gradient(180deg,color-mix(in srgb,var(--dawn1) 85%,transparent),color-mix(in srgb,var(--dawn2) 85%,transparent))!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid color-mix(in srgb,var(--card) 60%,transparent)}
+ .nav{border-radius:16px;transition:background .15s,transform .15s}
+ .nav:hover{background:color-mix(in srgb,var(--card) 55%,transparent)}
+ .nav[aria-current=page]{background:var(--card)!important;box-shadow:inset 3px 0 0 var(--acc),0 8px 20px -14px #8a3a5a!important}
+}
+[data-pal=contrast] .card,[data-pal=contrast] .tiles2 button,[data-pal=contrast] .pill{backdrop-filter:none;background:var(--card)}
 </style>
 </head>
 <body>
@@ -696,6 +756,7 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
   <section class="view" data-v="today">
    <div class="grid g3">
     <div class="card hero span" id="heroCard">
+     <svg class="heroArt" viewBox="0 0 170 130" aria-hidden="true"><defs><radialGradient id="haSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b8"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9e6b"/></radialGradient><radialGradient id="haGlow"><stop offset="0" stop-color="#ffd86b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd86b" stop-opacity="0"/></radialGradient></defs><g class="haDay"><circle cx="112" cy="46" r="44" fill="url(#haGlow)"/><circle cx="112" cy="46" r="22" fill="url(#haSun)"/><g stroke="#ffc15c" stroke-width="2.4" stroke-linecap="round" opacity=".7"><path d="M112 10v6M112 76v6M76 46h6M142 46h6M86.5 20.5l4 4M133.5 67.5l4 4M86.5 71.5l4-4M133.5 24.5l4-4"/></g></g><g class="haNight"><circle cx="112" cy="46" r="40" fill="#b9adff" opacity=".18"/><path d="M120 26a22 22 0 1 0 12 38 18 18 0 1 1-12-38z" fill="#f4f0ff"/><g fill="#fff"><circle cx="70" cy="22" r="1.6"/><circle cx="150" cy="16" r="1.3"/><circle cx="84" cy="70" r="1.2"/><circle cx="156" cy="78" r="1.5"/></g></g><g fill="#fff" opacity=".85"><path d="M64 92a12 12 0 0 1 22-6 10 10 0 0 1 17 8 8 8 0 0 1-1 16H66a10 10 0 0 1-2-18z"/></g><g fill="#fff" opacity=".6"><path d="M128 104a8 8 0 0 1 14-4 7 7 0 0 1 11 6 6 6 0 0 1-1 11h-22a7 7 0 0 1-2-13z"/></g></svg>
      <h1 id="greet">Good morning</h1>
      <p class="gsub" id="gsub"></p>
      <div id="ciWrap"></div>
@@ -2239,6 +2300,7 @@ function tbInfo(){const k=today(),now=nowPM(),L=blocksFor(k).map(b=>({b,sp:spanO
  let nx=null;L.forEach(x=>{if(x.sp[0]>now&&(!nx||x.sp[0]<nx.t))nx={t:x.sp[0],l:x.b.label};if(x.sp[0]<=now&&x.sp[1]>now&&(!nx||x.sp[1]<nx.t))nx={t:x.sp[1],l:x.b.label+' ends'}});if(bed>now&&(!nx||bed<nx.t))nx={t:bed,l:'Bedtime'};if(!nx)return null;
  let pv=wakeFor(k);L.forEach(x=>{if(x.sp[0]<=now&&x.sp[0]>pv)pv=x.sp[0];if(x.sp[1]<=now&&x.sp[1]>pv)pv=x.sp[1]});pv=Math.min(pv,now);
  const cur2=L.find(x=>x.sp[0]<=now&&x.sp[1]>now);return{nx,now,pv,cur:cur2}}
+const TIC={tasks:['#7c5cd6','<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],routine:['#f5901e','<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'],water:['#2a8fd8','<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>'],medication:['#22b0a0','<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.3 8.2l4.9 7"/>'],sleep:['#7c5cd6','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],mood:['#e0457b','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],'screen time':['#e5322d','<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>']};
 function renderTiles(){const el=$('todayTiles');if(survOn()){el.innerHTML='';return}const d=get(cur),T=tasksFor(cur),M=st().meds,L=nightInfo(cur),wg=st().waterGoal,R=routineFor(cur),rd=R.filter(r=>d.routine?.[r.id]).length,tl=[];
  tl.push(['tkCard',T.length?`${T.filter(t=>t.done).length}/${T.length}`:'None yet','tasks',T.length&&T.every(t=>t.done)]);
  if(R.length)tl.push(['rtCard',`${rd}/${R.length}`,'routine',rd===R.length]);
@@ -2247,7 +2309,7 @@ function renderTiles(){const el=$('todayTiles');if(survOn()){el.innerHTML='';ret
  tl.push(['sleepCard',L.dur!=null?hm(L.dur):'–','sleep',L.dur!=null&&L.dur>=st().sleepGoal*60]);
  tl.push(['go:feelings',d.mood?MOODS[d.mood-1]:'Log it','mood',false,d.mood?'mood" style="--mc:'+MCOL[d.mood-1]:'']);
  {const t=scrTot(cur),L=st().scrLimit;tl.push(['go:screen',t?hm(t):'Log it','screen time',!!(t&&L&&t<=L)])}
- el.innerHTML=tl.map(t=>`<button ${t[0].startsWith('go:')?`data-go="${t[0].slice(3)}"`:`data-a="jump" data-v="${t[0]}"`} class="${t[3]?'ok':''}${t[4]?' '+t[4]:''}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}
+ el.innerHTML=tl.map(t=>`<button ${t[0].startsWith('go:')?`data-go="${t[0].slice(3)}"`:`data-a="jump" data-v="${t[0]}"`} class="${t[3]?'ok':''}${t[4]?' '+t[4]:''}">${TIC[t[2]]?`<i class="ti" style="--c:${TIC[t[2]][0]}" aria-hidden="true"><svg viewBox="0 0 24 24">${TIC[t[2]][1]}</svg></i>`:''}<b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}
 function tomorrowHtml(){const k=cur,t2=shift(k,1),now=nowPM(),bd=bedFor(k),ws=shiftFor(k),wsp=ws&&spanOf(ws);if(k!==today()||survOn())return '';if(!(now>=bd-240||(wsp&&now>=wsp[1])))return '';if(now<wakeFor(k)+360)return '';
  const sh=shiftFor(t2),n=(S.days[t2]?.tasks||[]).length;return `<div class="banner"><span><b>Tomorrow, ${dayLabel(t2,{weekday:'long'})}:</b> ${sh?`work ${fmt(toM(sh.start))}–${fmt(toM(sh.end))}`:'day off'} · wake ${fmt(wakeFor(t2))}${n?` · ${n} ${n===1?'task':'tasks'} planned`:''}</span><button class="ghost" data-a="next">Plan tomorrow</button></div>`}
 function renderTB(){const el=$('tblind');if(!el)return;if(cur!==today()||survOn()){el.innerHTML='';return}const x=tbInfo();if(!x){el.innerHTML='';return}
@@ -2394,7 +2456,7 @@ function suDone(){suSync();const U=SU,wid=uid(),ok=t=>toM(t)!=null;
   if(ok(U.start)&&ok(U.end)&&U.start!==U.end){const L=s.schedWork,wb=L.find(b=>b.cat==='work'&&(!b.job||b.job===j.id));if(wb){wb.start=U.start;wb.end=U.end;wb.fixed=true;wb.job=j.id}else L.push({id:wid,label:'Work',cat:'work',start:U.start,end:U.end,job:j.id,fixed:true})}});
  if(U.work==='yes'){const jid=st().jobs[0].id,on=U.mode==='inperson';editBlocks(L=>travelOps(L,jid,on),false,'work');editBlocks(L=>travelOps(L,jid,on),false,'off')}
  SU=null;WH=null;sheetClose();applyLook();after('settings');toast('All set. Your planner is ready.')}
-const APP_VER='2.8',WHATSNEW=['A calmer Today with more space. Extra cards stay folded until you tap them, and nothing is lost.','Morning and evening check-ins take you through the important things one at a time, with Back and Skip on every step.','The + button adds a task, water, screen time or anything else from any screen.','Simpler navigation: five tabs on your phone, with everything else under More. On a laptop the sidebar is grouped.','Ticked something by mistake? Every tick has Undo, and done tasks have a Not done? button.'];
+const APP_VER='2.9',WHATSNEW=['A softer, prettier look: glassy cards, gentle colour in the background, and a little sun (or moon) on Today.','Icons on your Today tiles so you can see everything at a glance.','Nicer buttons, inputs, tabs and checkboxes throughout, in every theme and in dark mode.'];
 
 /* ---------- rough patches ---------- */
 function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
