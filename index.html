@@ -431,6 +431,58 @@ button.tag{cursor:pointer;color:inherit;min-height:30px}
 .bdc{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px;font-weight:700;font-size:14px;opacity:.9}.bdc svg{width:54px;height:44px}.bdc .lt{animation:bdl 2.4s ease-in-out infinite}@keyframes bdl{50%{opacity:.35}}.bdc .hd{animation:bdh 3.2s ease-in-out infinite;transform-origin:22px 20px}@keyframes bdh{50%{transform:rotate(4deg)}}
 [data-motion=less] .bdc .lt,[data-motion=less] .bdc .hd{animation:none}
 .fchk{margin:14px auto 0;max-width:420px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:0 10px 30px -18px #0006}
+
+/* ---- 2.7 polish ---- */
+.secH{grid-column:1/-1;margin:14px 4px -4px;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.secH::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+body.surv .secH{display:none}
+.pill .pen{margin-left:6px;opacity:.6}.banner .ghost{min-height:36px;padding:0 14px;font-size:14px}#tkForm{display:grid;grid-template-columns:minmax(0,1fr) 5.5em auto;gap:8px}#tkForm #tkText{grid-column:1/-1}#tkForm select{min-width:0}.gsub{margin:4px 0 0;font-weight:700;color:var(--mute);font-size:15px}
+.pill.more{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 18%,transparent)}
+.pill.help{background:color-mix(in srgb,#8c7aa8 24%,var(--card))}
+.pill.hot{background:var(--grad);color:#fff;border-color:transparent}
+.banMore{margin-top:10px;font-weight:800;font-size:14px;color:var(--acc);min-height:36px;padding:0 6px}
+.tiles2 button{transition:transform .15s,box-shadow .15s;border:1px solid color-mix(in srgb,var(--card) 60%,transparent)}.tiles2 button:active{transform:scale(.96)}
+.tiles2 .mood b{color:var(--mc)}
+.tiles2 button:hover{box-shadow:0 8px 20px -14px #8a3a5a}
+.next{border-radius:22px}.next .nt{font-size:19px;line-height:1.3}
+.card>.head h2{font-size:20px}
+.item{transition:background .2s}
+.undoHint{font-size:12.5px;font-weight:800;color:var(--mute);background:var(--soft);border-radius:999px;padding:0 12px;min-height:32px}
+.undoHint:hover{color:var(--acc)}
+#toast.act{display:flex;align-items:center;gap:12px;padding-right:8px}
+#toast .undo{background:#fff;color:#2b1830;font-weight:900;border-radius:999px;min-height:36px;padding:0 16px;flex:none}
+.toastBar{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:2px;background:#ffffff55;transform-origin:left;animation:tbar 6s linear forwards}@keyframes tbar{to{transform:scaleX(0)}}
+#toast{position:fixed}
+.done>.hit .lbl{opacity:.75}
+@media (prefers-reduced-motion:reduce){.toastBar{animation:none}}
+
+/* ---- 2.8 calm ---- */
+.view[data-v=today] .grid{gap:22px}
+.card{padding:22px}
+.card>.head{margin-bottom:14px}
+.note{line-height:1.5}
+.secH{margin:26px 6px -2px}
+.card.fold{padding:14px 20px;box-shadow:0 1px 2px #0000000a}.card.fold>.head>h2{font-size:18px}.card.fold>.head .ic{width:32px;height:32px}
+.card.fold{cursor:pointer}.card.fold:hover{border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.why{font-size:16px!important;opacity:.75;margin-top:10px!important;font-style:italic}
+.ciBtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:16px;padding:14px 18px;border-radius:20px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 10px 24px -18px #8a3a5a;border:1px solid color-mix(in srgb,var(--card) 60%,transparent)}
+.ciBtn .ico{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:21px}
+.ciBtn b{display:block;font-size:17px}.ciBtn span.s{font-size:13.5px;color:var(--mute);font-weight:700}.ciBtn.ok .ico{background:var(--ok)}
+.cidots{display:flex;gap:6px;justify-content:center;margin:-2px 0 14px}.cidots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.cidots i.on{background:var(--acc);width:22px;border-radius:4px}.cidots i.d{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.faces button{display:grid;justify-items:center;gap:4px;padding:10px 2px;border-radius:16px;background:var(--soft);font-size:12.5px;font-weight:800}.faces button svg{width:42px;height:42px}.faces button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 25%,var(--card));box-shadow:inset 0 0 0 2px var(--c)}
+.cnt{display:flex;align-items:center;gap:16px;justify-content:center;margin:8px 0}.cnt b{font-size:36px;font-weight:900;min-width:2.4em;text-align:center}.cnt button{width:52px;height:52px;border-radius:50%;background:var(--soft);font-size:26px;font-weight:900}
+.cimv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));z-index:9;width:58px;height:58px;border-radius:50%;background:var(--grad);color:#fff;font-size:30px;font-weight:400;display:grid;place-items:center;box-shadow:0 14px 30px -12px color-mix(in srgb,var(--acc) 80%,#000)}
+@media(min-width:900px){.fab{bottom:28px;right:28px}}
+.sheet.on~.fab,#sheet.on~#fab{display:none}.fab:active{transform:scale(.94)}
+.qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}.qa button{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;border-radius:18px;background:var(--soft);font-weight:800;font-size:15px;min-height:86px}.qa button span{font-size:24px}.qa button small{font-weight:700;color:var(--mute);font-size:12.5px}
+.moreG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.moreG button{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border-radius:20px;background:var(--soft);min-height:96px}.moreG svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.moreG b{font-size:16px}.moreG small{font-size:12.5px;color:var(--mute);font-weight:700;line-height:1.35}
+.moreG button[aria-current=page]{box-shadow:inset 0 0 0 2px var(--acc)}
+.navH{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:16px 14px 4px;opacity:.8}
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.card.fold .jnM{display:none}.en1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px;font-weight:700}
+#ideaH .mini{text-transform:none;letter-spacing:0}
+main,.main{padding-bottom:110px}
 /* ---- sheet ---- */
 #sheet{position:fixed;inset:0;z-index:25;display:none}
 #sheet.on{display:block}
@@ -645,6 +697,8 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
    <div class="grid g3">
     <div class="card hero span" id="heroCard">
      <h1 id="greet">Good morning</h1>
+     <p class="gsub" id="gsub"></p>
+     <div id="ciWrap"></div>
      <div class="pills" id="pills"></div>
      <div id="wakeEdit"></div>
      <div id="timesEdit"></div>
@@ -654,27 +708,15 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
      <div id="next"></div>
      <div id="banners"></div>
     </div>
-    <div class="card span jn" id="jnCard">
-     <div class="head"><h2><i class="ic" style="--c:#e0457b"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/></svg></i>My month</h2><span class="jnM" id="jnM"></span></div>
-     <div class="seg jnSeg" id="jnSeg"></div>
-     <div id="jnBody"></div>
-     <p class="note" id="jnNote"></p>
-     <div id="jnRef"></div>
-     <div class="row" style="margin-top:8px"><button class="ghost" data-a="jnRows">Choose rows and colours</button><button class="ghost" data-a="mrefOpen">Month reflection</button></div>
-    </div>
     <div class="card span" id="survCard" hidden></div>
     <div class="card span" id="cbCard" hidden></div>
-    <div class="card span" id="careCard">
-     <div class="head"><h2><i class="ic" style="--c:#22b0a0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Basic care</h2><span class="count" id="careN"></span></div>
-     <p class="note" id="careNote" style="margin:-4px 0 10px"></p>
-     <div class="care" id="careList"></div>
-    </div>
     <div class="card span nsv" id="gsCard" hidden>
      <div class="head"><h2><i class="ic" style="--c:#e8505b"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i>Getting started</h2><span class="count" id="gsCount"></span></div>
      <div class="bar"><i id="gsBar" style="background:var(--ok)"></i></div>
      <div class="gsgrid" id="gsList"></div>
      <div class="row"><button class="ghost" data-a="gsHide">Hide this list</button><span class="note">One at a time. There's no rush.</span></div>
     </div>
+    <h2 class="secH nsv">Plan your day</h2>
     <div class="card wide nsv" id="schedCard">
      <div class="head"><h2><i class="ic" style="--c:#7c5cd6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>My schedule</h2><span class="count" id="scCount"></span></div>
      <div id="scCd"></div>
@@ -683,12 +725,6 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
      <div class="strip" id="scStrip"></div>
      <div class="agenda" id="scList"></div>
      <div class="row" id="scBtns"></div>
-    </div>
-    <div class="card nsv" id="rtCard">
-     <div class="head"><h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i>Wake-up routine</h2><span class="count" id="rtCount"></span></div>
-     <div class="bar"><i id="rtBar"></i></div>
-     <ul class="list rt" id="rtList"></ul>
-     <p class="note" id="rtNote"></p>
     </div>
     <div class="card nsv" id="tkCard">
      <div class="head"><h2><i class="ic" style="--c:#7c5cd6"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/></svg></i>Daily tasks</h2><span class="count" id="tkCount"></span></div>
@@ -706,15 +742,31 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
      <div class="sub" id="ideaH"></div>
      <div class="chips" id="ideas"></div>
     </div>
-    <div class="card nsv" id="hbCard">
-     <div class="head"><h2><i class="ic" style="--c:#e0457b"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-6.6 0-3.4 2.6-5.4 3.6-8.4.4 2 1.6 3.2 2.6 3.6C12 6.4 13.6 4 15.6 3c-.4 3 3.4 5.4 3.4 10.4C19 18.2 16 21 12 21z"/></svg></i>Habits</h2><span class="count" id="hbCount"></span></div>
-     <div id="hbList"></div>
-     <form class="row" id="hbForm"><input type="text" id="hbText" placeholder="New habit, like Read 10 pages" aria-label="New habit" autocomplete="off"><button class="btn">Add</button></form>
+    <div class="card nsv" id="rtCard">
+     <div class="head"><h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i>Wake-up routine</h2><span class="count" id="rtCount"></span></div>
+     <div class="bar"><i id="rtBar"></i></div>
+     <ul class="list rt" id="rtList"></ul>
+     <p class="note" id="rtNote"></p>
     </div>
     <div class="card nsv" id="wkCard">
      <div class="head"><h2><i class="ic" style="--c:#2a8fd8"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Week ahead</h2><span class="count" id="wkCount"></span></div>
      <div id="wkList"></div>
      <form class="row" id="wkForm"><input type="text" id="wkText" placeholder="Plan something for later" aria-label="Task for later" autocomplete="off"><select id="wkDay" aria-label="Which day"></select><button class="btn">Add</button></form>
+    </div>
+    <h2 class="secH nsv">Look after yourself</h2>
+    <div class="card span" id="careCard">
+     <div class="head"><h2><i class="ic" style="--c:#22b0a0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Basic care</h2><span class="count" id="careN"></span></div>
+     <p class="note" id="careNote" style="margin:-4px 0 10px"></p>
+     <div class="care" id="careList"></div>
+    </div>
+    <div class="card" id="waterCard">
+     <div class="head"><h2><i class="ic" style="--c:#2a8fd8"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></i>Water</h2><span class="count" id="waterLbl"></span></div>
+     <div class="water" id="water"></div>
+    </div>
+    <div class="card" id="mealCard">
+     <div class="head"><h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2 1-3 4-3 8h3"/></svg></i>Meals</h2><span class="count" id="mealN"></span></div>
+     <div class="meals" id="meals"></div>
+     <p class="note" id="mealNote" style="margin:8px 0 0"></p>
     </div>
     <div class="card wide" id="sleepCard">
      <div class="head"><h2><i class="ic" style="--c:#6a4fa3"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></i>Sleep</h2><span class="count" id="slAvg"></span></div>
@@ -731,14 +783,19 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
      <div class="sub">Sleep quality</div>
      <div class="chips" id="slQ"></div>
     </div>
-    <div class="card" id="waterCard">
-     <div class="head"><h2><i class="ic" style="--c:#2a8fd8"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></i>Water</h2><span class="count" id="waterLbl"></span></div>
-     <div class="water" id="water"></div>
+    <div class="card nsv" id="hbCard">
+     <div class="head"><h2><i class="ic" style="--c:#e0457b"><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-6.6 0-3.4 2.6-5.4 3.6-8.4.4 2 1.6 3.2 2.6 3.6C12 6.4 13.6 4 15.6 3c-.4 3 3.4 5.4 3.4 10.4C19 18.2 16 21 12 21z"/></svg></i>Habits</h2><span class="count" id="hbCount"></span></div>
+     <div id="hbList"></div>
+     <form class="row" id="hbForm"><input type="text" id="hbText" placeholder="New habit, like Read 10 pages" aria-label="New habit" autocomplete="off"><button class="btn">Add</button></form>
     </div>
-    <div class="card" id="mealCard">
-     <div class="head"><h2><i class="ic" style="--c:#f5901e"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2 1-3 4-3 8h3"/></svg></i>Meals</h2><span class="count" id="mealN"></span></div>
-     <div class="meals" id="meals"></div>
-     <p class="note" id="mealNote" style="margin:8px 0 0"></p>
+    <h2 class="secH nsv">Look back</h2>
+    <div class="card span jn" id="jnCard">
+     <div class="head"><h2><i class="ic" style="--c:#e0457b"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/></svg></i>My month</h2><span class="jnM" id="jnM"></span></div>
+     <div class="seg jnSeg" id="jnSeg"></div>
+     <div id="jnBody"></div>
+     <p class="note" id="jnNote"></p>
+     <div id="jnRef"></div>
+     <div class="row" style="margin-top:8px"><button class="ghost" data-a="jnRows">Choose rows and colours</button><button class="ghost" data-a="mrefOpen">Month reflection</button></div>
     </div>
     <div class="card nsv" id="gdCard">
      <div class="head"><h2><i class="ic" style="--c:#3c9d74"><svg viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></svg></i>Your garden</h2><span class="count" id="gdPts"></span></div>
@@ -1049,6 +1106,7 @@ html[data-motion=less] *,html[data-motion=less] *::before,html[data-motion=less]
 <div id="report" role="dialog" aria-label="Monthly summary"></div>
 <div id="breath" role="dialog" aria-label="Breathing exercise"><div><div class="orb" id="orb"></div><p id="bText">Breathe in</p><div class="note">In for 4, hold for 4, out for 4, hold for 4</div><div class="row" style="justify-content:center;margin-top:20px"><button class="btn" data-a="breathEnd">I feel calmer</button></div></div></div>
 <div id="lock" role="dialog" aria-label="Enter your PIN"><div><h1 id="lockH">Welcome back</h1><p class="note" id="lockSub">Enter your PIN</p><div class="pins" id="pins"></div><div class="keys" id="keys"></div><div class="row" style="justify-content:center"><button class="ghost" data-a="lockForgot" id="lockForgot">Forgot PIN</button><button class="ghost" data-a="lockClose" id="lockClose">Cancel</button></div><p class="note" id="lockMsg"></p></div></div>
+<button class="fab" id="fab" data-a="qaOpen" aria-label="Quick add">+</button>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -1272,8 +1330,10 @@ function applyLook(){
 function renderShell(){
  if(lastNav!==view){lastNav=view;
   const icon=v=>`<svg viewBox="0 0 24 24">${v[2]}</svg>`;
-  $('sideNav').innerHTML=VIEWS.map(v=>`<button class="nav" data-go="${v[0]}" ${view===v[0]?'aria-current="page"':''}>${icon(v)}${v[1]}</button>`).join('');
-  $('tabbar').innerHTML=VIEWS.filter(v=>v[0]!=='profile'&&v[0]!=='screen').map(v=>`<button class="tab" data-go="${v[0]}" ${view===v[0]?'aria-current="page"':''}>${icon(v)}${v[1]}</button>`).join('');
+  const V=id=>VIEWS.find(x=>x[0]===id),nb=v=>`<button class="nav" data-go="${v[0]}" ${view===v[0]?'aria-current="page"':''}>${icon(v)}${v[1]}</button>`;
+  $('sideNav').innerHTML=NAVG.map(g=>(g[0]?`<div class="navH">${g[0]}</div>`:'<div style="height:12px"></div>')+g[1].map(id=>nb(V(id))).join('')).join('');
+  const T=tabIds(),inMore=!T.includes(view);
+  $('tabbar').innerHTML=T.map(id=>`<button class="tab" data-go="${id}" ${view===id?'aria-current="page"':''}>${icon(V(id))}${V(id)[1]}</button>`).join('')+`<button class="tab" data-a="moreOpen" ${inMore?'aria-current="page"':''}><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>`;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
  }
  const n=st().name.trim();
@@ -1288,8 +1348,8 @@ function renderShell(){
 function go(v){if(!VIEWS.some(x=>x[0]===v))v='today';if(v==='diary'&&st().pin&&st().lockMode==='diary'&&!unlocked){askPin(()=>go('diary'));return}view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);renderAll();scrollTo(0,0)}
 function streak(){let n=0,k=today();if(!routineDone(k))k=shift(k,-1);while(routineDone(k)&&n<400){n++;k=shift(k,-1)}return n}
 function routineDone(k){const d=S.days[k];if(!d)return false;const rt=(isWork(k)?st().routineWork:st().routineOff);return rt.length&&rt.filter(x=>d.routine?.[x.id]).length/rt.length>=.6}
-let tt=null,undoFn=null;function toast(m){const t=$('toast');t.classList.remove('act');t.textContent=m;t.classList.add('on');clearTimeout(tt);undoFn=null;tt=setTimeout(()=>t.classList.remove('on'),2200)}
-function toastUndo(m,fn){const t=$('toast');t.innerHTML=`<span>${esc(m)}</span><button class="undo" data-a="undo">Undo</button>`;t.classList.add('on','act');clearTimeout(tt);undoFn=fn;tt=setTimeout(()=>{t.classList.remove('on','act');undoFn=null},5000)}
+let tt=null,undoFn=null;let lastToast=null;function toast(m){lastToast=m;const t=$('toast');t.classList.remove('act');t.textContent=m;t.classList.add('on');clearTimeout(tt);undoFn=null;tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function toastUndo(m,fn){const t=$('toast');t.innerHTML=`<span>${esc(m)}</span><button class="undo" data-a="undo">Undo</button><i class="toastBar"></i>`;t.classList.add('on','act');clearTimeout(tt);undoFn=fn;tt=setTimeout(()=>{t.classList.remove('on','act');undoFn=null},6000)}
 
 /* ---------- Today ---------- */
 function renderToday(){
@@ -1300,16 +1360,17 @@ function renderToday(){
  document.body.classList.toggle('surv',survOn());
  $('heroCard').classList.toggle('night',isT&&(now>=bd-120||now<wk));
  const wb=blocksFor(cur).find(b=>b.cat==='work'),ws=wb&&spanOf(wb);
- let p=`<button class="pill" data-a="daytype" title="Switch between work day and day off">${w?'Work day'+(ws?' · '+fmt(ws[0])+'–'+fmt(ws[1]):''):'Day off'}</button>`;
- p+=`<button class="pill" data-a="timesOpen" aria-expanded="${timesOpen}">Wake ${fmt(wk)} · bed ${fmt(bd)}${custom||d.bedAt!=null?' (changed)':''} · change</button>`;
- if(isT&&ws){if(now>=ws[0]&&now<ws[1])p+=`<button class="pill" data-a="sbNow" data-v="end" data-id="${wb.id}" data-tab="day" style="background:var(--grad);color:#fff;border-color:transparent">Finish work now</button>`;else if(now>=ws[1])p+=`<span class="pill">Work done ✓</span>`}
+ let p=`<button class="pill" data-a="daytype" title="Switch between work day and day off">${w?'Work'+(ws?' · '+fmt(ws[0])+'–'+fmt(ws[1]):''):'Day off'}</button>`;
+ p+=`<button class="pill" data-a="timesOpen" aria-expanded="${timesOpen}" aria-label="Wake ${fmt(wk)}, bed ${fmt(bd)}. Change times">☀ ${fmt(wk)} · ☾ ${fmt(bd)}${custom||d.bedAt!=null?' ·  changed':''} <span class="pen" aria-hidden="true">✎</span></button>`;
+ if(isT&&ws){if(now>=ws[0]&&now<ws[1])p+=`<button class="pill hot" data-a="sbNow" data-v="end" data-id="${wb.id}" data-tab="day">Finish work now</button>`;else if(now>=ws[1])p+=`<span class="pill">Work done ✓</span>`}
  if(blocksFor(cur).some(b=>b.cat==='work'&&jobOf(b)?.mode==='hybrid'))p+=`<button class="pill" data-a="officeDay" aria-pressed="${!!d.office}">${d.office?'Office day':'Working from home'} · switch</button>`;
  if(isT&&now>=bd-150&&!st().sleepAt)p+=`<button class="pill" data-a="wind">Wind down</button>`;
- p+=`<button class="pill" data-a="low" aria-pressed="${!!d.low}">${d.low?'Low-energy day on':'Low-energy day'}</button>`;
+ const morePills=`<button class="pill" data-a="low" aria-pressed="${!!d.low}">${d.low?'Low-energy day on':'Low-energy day'}</button><button class="pill" data-a="glance">Glance</button>`;
  if(st().scrT&&isT)p+=`<button class="pill" data-a="scrStop" style="background:#e0607e;color:#fff;border-color:transparent">On ${esc(sApp(st().scrT.app)[1])} · stop</button>`;
- if(isT&&!survOn()&&now>=wk&&now<wk+480&&ladN(cur)<LADDER.length&&!Object.values(d.routine||{}).some(Boolean))p+=`<button class="pill" data-a="ladder">Get out of bed, step by step</button>`;
- p+=`<button class="pill" data-a="help" style="background:color-mix(in srgb,#8c7aa8 22%,var(--card))">I'm struggling</button><button class="pill" data-a="glance">Glance</button>`;
- const c=wins(cur);if(c)p+=`<span class="pill">${c} ${c===1?'thing':'things'} done</span>`;
+ if(isT&&!survOn()&&now>=wk&&now<wk+480&&ladN(cur)<LADDER.length&&!Object.values(d.routine||{}).some(Boolean))p+=`<button class="pill" data-a="ladder">Get up, step by step</button>`;
+ if(d.low)p+=`<button class="pill" data-a="low" aria-pressed="true">Low-energy day on</button>`;
+ p+=`<button class="pill help" data-a="help">I'm struggling</button>`+(pillMore?morePills.replace(d.low?/<button class="pill" data-a="low"[^]*?<\/button>/:/$^/,''):'')+`<button class="pill more" data-a="pillMore" aria-expanded="${pillMore}">${pillMore?'Less':'More'}</button>`;
+ const c=wins(cur);$('gsub').textContent=survOn()&&isT?'':(isT?'':dayLabel(cur,{weekday:'long'})+' · ')+(c?`${c} ${c===1?'thing':'things'} done${isT?' so far today':''}. That counts.`:isT?'Start with one small thing.':'Nothing ticked off yet.');
  if(survOn())p=`<span class="pill">Survival mode · day ${diff(st().survival.since,today())+1}</span><button class="pill" data-a="ladder">Get out of bed</button><button class="pill" data-a="breathe">Breathe</button><button class="pill" data-a="ground">Ground me</button>`+(c?`<span class="pill">${c} ${c===1?'thing':'things'} done</span>`:'');
  $('pills').innerHTML=p;
  $('wakeEdit').innerHTML=wakeOpen?`<div class="panel"><label class="lab" style="flex:1 1 150px">New wake-up time<input type="time" id="wakeNew" value="${toT(wk)}"></label><div class="row" style="margin:0"><button class="btn" data-a="wakeSave" data-v="day">Save for today</button><button class="ghost" data-a="wakeSave" data-v="all">Every ${w?'work day':'day off'}</button>${custom?'<button class="ghost" data-a="wakeSave" data-v="reset">Use usual time</button>':''}<button class="ghost" data-a="wakeOpen">Cancel</button></div></div>`:'';
@@ -1327,7 +1388,9 @@ function renderToday(){
   if(isHard(cur))b+=`<div class="banner"><span>Today feels heavy. Go gently. ${st().hard.length?'Your hard-day plan is ready.':''}</span><button class="ghost" data-a="openHard">${st().hard.length?'Open my plan':'Things that help'}</button></div>`}
  if(!sv&&cur===today()&&needBackup())b+=`<div class="banner"><span>Your planner lives only on this device. ${st().lastBackup?'It\'s been a week since your last backup.':'Save a backup file so nothing gets lost.'}</span><span class="row" style="margin:0"><button class="ghost" data-a="dlBackup">Download backup</button><button class="ghost" data-a="bkLater">Later</button></span></div>`;
  if(d.dump&&!d.dumpSeen)b+=`<div class="banner"><span>Note from last night: ${esc(d.dump)}</span><button class="ghost" data-a="dumpOk">Got it</button></div>`;
+ $('ciWrap').innerHTML=ciHero();
  $('banners').innerHTML=b;
+ {let B=[...$('banners').children].filter(x=>x.classList.contains('banner'));const low=x=>!!x.querySelector('[data-a=dlBackup],[data-a=clearSample],[data-go=stats]');B.filter(low).forEach(x=>$('banners').appendChild(x));B=B.filter(x=>!low(x)).concat(B.filter(low));if(B.length>1&&!banAll){B.slice(1).forEach(x=>x.hidden=true);$('banners').insertAdjacentHTML('beforeend',`<button class="banMore" data-a="banAll">${B.length-1} more ${B.length-1===1?'note':'notes'}</button>`)}}
  $('clearSample2').style.display=samples?'':'none';
  $('jnCard').style.display=st().showSun&&!sv?'':'none';$('why').hidden=sv;
  renderSurv();renderCb();renderCare();renderTimes();
@@ -1490,14 +1553,14 @@ function renderTasks(){
  const E=st().showEnergy!==false&&!survOn(),bud=E?d.spoons:null,plan=t.reduce((a,x)=>a+spOf(x),0);
  let list=t,more=0;
  if(bud&&d.fit){let used=t.filter(x=>x.done).reduce((a,x)=>a+spOf(x),0);const keep=new Set();t.forEach(x=>{if(x.done)return;const c=spOf(x);if(used+c<=bud){used+=c;keep.add(x.id)}else more++});list=t.filter(x=>x.done||keep.has(x.id))}
- $('tkEnergy').innerHTML=E?`<div class="energy"><span class="note" style="font-weight:700">How much energy do you have today?</span><div class="chips">${ENERGY.map(e=>`<button class="chip" data-a="spoons" data-v="${e[0]}" aria-pressed="${d.spoons===e[0]}">${e[1]}</button>`).join('')}</div>${bud?`<div class="emeter"><div class="meter"><i style="width:${Math.min(100,plan/bud*100)}%;background:${plan>bud?'#f5901e':'var(--ok)'}"></i></div><span class="note">${plan>bud?`Planned ${plan} energy, you have about ${bud}. It's okay to do less.`:`Planned ${plan} of about ${bud} energy. That fits.`} Tap the dots on a task to change its cost.</span>${plan>bud||d.fit?`<button class="mini" data-a="fit" aria-pressed="${!!d.fit}">${d.fit?'Show everything':'Show only what fits'}</button>`:''}</div>`:''}</div>`:'';
- $('tkList').innerHTML=(list.map(x=>{const sp=x.steps||[],sd=sp.filter(s=>s.done).length,c=spOf(x);return `<li class="item${x.done?' done':''}${bud?' e':''}${pickId===x.id&&!x.done?' pick':''}"><button class="hit" data-a="tk" data-id="${x.id}" aria-pressed="${!!x.done}"><span class="chk"></span><span class="lbl">${x.big?'★ ':''}${x.rep&&(st().reps||[]).some(r=>r.id===x.rep)?'<span title="Repeats" aria-label="Repeats">↻ </span>':''}${esc(x.text)}${x.at&&!x.done?`<small class="est">⏰ ${fmt(pm(toM(x.at)))}</small>`:''}${(()=>{const e=estFor(x.text);return e&&!x.done&&(!x.min||Math.abs(e-x.min)/Math.max(x.min,1)>=.4)?`<small class="est">usually takes you about ${hm(e)}</small>`:''})()}${x.done&&x.act?`<small class="est">Took ${hm(x.act)}${x.min?' · planned '+hm(x.min):''}</small>`:''}</span></button><button class="tag" data-a="tkEdit" data-id="${x.id}" style="--c:${CAT[x.cat]?.col||'#999'}" aria-label="Change this task">${x.done&&x.act?'took '+hm(x.act):x.min?hm(x.min):esc(CAT[x.cat]?.name||'')}</button>${bud?`<button class="sp" data-a="tkSp" data-id="${x.id}" aria-label="Energy cost ${c} of 3. Tap to change" title="Energy cost">${'●'.repeat(c)}${'○'.repeat(3-c)}</button>`:''}${sp.length||x.done?`<button class="mini" data-a="split" data-id="${x.id}" aria-expanded="${openSteps===x.id}">${sp.length?sd+'/'+sp.length+' steps':'Steps'}</button>`:`<button class="mini" data-a="tooBig" data-id="${x.id}" title="Break it into 3 tiny first steps">Too big?</button>`}<button class="ted" data-a="tkEdit" data-id="${x.id}" aria-label="Change ${esc(x.text)}, its time or delete it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></li>${openSteps===x.id?stepsHtml(x):''}`}).join('')||'<li class="empty">Nothing planned yet. Add a few small things you can finish today.</li>')+(more?`<li class="empty">If energy allows: ${more} more ${more===1?'task':'tasks'}. They can wait. <button class="mini" data-a="fit">Show ${more===1?'it':'them'}</button></li>`:'')+(hid>0?`<li class="empty">Low-energy day: showing 3. The other ${hid} can wait.</li>`:'');
+ $('tkEnergy').innerHTML=E&&bud&&!enOpen?`<div class="energy en1"><span>Energy today: <b>${ENERGY.find(e=>e[0]===d.spoons)?.[1]||''}</b> · ${plan>bud?`planned ${plan}, you have about ${bud}`:`planned ${plan} of ${bud}`}</span><span class="row" style="margin:0">${plan>bud||d.fit?`<button class="mini" data-a="fit" aria-pressed="${!!d.fit}">${d.fit?'Show all':'Only what fits'}</button>`:''}<button class="mini" data-a="enOpen">Change</button></span></div>`:E?`<div class="energy"><span class="note" style="font-weight:700">How much energy do you have today?</span><div class="chips">${ENERGY.map(e=>`<button class="chip" data-a="spoons" data-v="${e[0]}" aria-pressed="${d.spoons===e[0]}">${e[1]}</button>`).join('')}</div>${bud?`<div class="emeter"><div class="meter"><i style="width:${Math.min(100,plan/bud*100)}%;background:${plan>bud?'#f5901e':'var(--ok)'}"></i></div><span class="note">${plan>bud?`Planned ${plan} energy, you have about ${bud}. It's okay to do less.`:`Planned ${plan} of about ${bud} energy. That fits.`} Tap the dots on a task to change its cost.</span>${plan>bud||d.fit?`<button class="mini" data-a="fit" aria-pressed="${!!d.fit}">${d.fit?'Show everything':'Show only what fits'}</button>`:''}</div>`:''}</div>`:'';
+ $('tkList').innerHTML=(list.map(x=>{const sp=x.steps||[],sd=sp.filter(s=>s.done).length,c=spOf(x);return `<li class="item${x.done?' done':''}${bud?' e':''}${pickId===x.id&&!x.done?' pick':''}"><button class="hit" data-a="tk" data-id="${x.id}" aria-pressed="${!!x.done}"><span class="chk"></span><span class="lbl">${x.big?'★ ':''}${x.rep&&(st().reps||[]).some(r=>r.id===x.rep)?'<span title="Repeats" aria-label="Repeats">↻ </span>':''}${esc(x.text)}${x.at&&!x.done?`<small class="est">⏰ ${fmt(pm(toM(x.at)))}</small>`:''}${(()=>{const e=estFor(x.text);return e&&!x.done&&(!x.min||Math.abs(e-x.min)/Math.max(x.min,1)>=.4)?`<small class="est">usually takes you about ${hm(e)}</small>`:''})()}${x.done&&x.act?`<small class="est">Took ${hm(x.act)}${x.min?' · planned '+hm(x.min):''}</small>`:''}</span></button><button class="tag" data-a="tkEdit" data-id="${x.id}" style="--c:${CAT[x.cat]?.col||'#999'}" aria-label="Change this task">${x.done&&x.act?'took '+hm(x.act):x.min?hm(x.min):esc(CAT[x.cat]?.name||'')}</button>${bud?`<button class="sp" data-a="tkSp" data-id="${x.id}" aria-label="Energy cost ${c} of 3. Tap to change" title="Energy cost">${'●'.repeat(c)}${'○'.repeat(3-c)}</button>`:''}${x.done?`<button class="undoHint" data-a="tk" data-id="${x.id}" aria-label="Mark ${esc(x.text)} as not done">Not done?</button>`:sp.length?`<button class="mini" data-a="split" data-id="${x.id}" aria-expanded="${openSteps===x.id}">${sp.length?sd+'/'+sp.length+' steps':'Steps'}</button>`:`<button class="mini" data-a="tooBig" data-id="${x.id}" title="Break it into 3 tiny first steps">Too big?</button>`}<button class="ted" data-a="tkEdit" data-id="${x.id}" aria-label="Change ${esc(x.text)}, its time or delete it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></li>${openSteps===x.id?stepsHtml(x):''}`}).join('')||'<li class="empty">Nothing planned yet. Add a few small things you can finish today.</li>')+(more?`<li class="empty">If energy allows: ${more} more ${more===1?'task':'tasks'}. They can wait. <button class="mini" data-a="fit">Show ${more===1?'it':'them'}</button></li>`:'')+(hid>0?`<li class="empty">Low-energy day: showing 3. The other ${hid} can wait.</li>`:'');
  renderRewards();
  {const pk=pickId&&list.find(q=>q.id===pickId&&!q.done);const und=list.filter(q=>!q.done).length;$('tkPick').innerHTML=pk?`<div class="banner" style="margin:0 0 10px"><span>Try this one: <b>${esc(pk.text)}</b>. Just the first 2 minutes.</span><span class="row" style="margin:0"><button class="ghost" data-a="pickFocus">Focus on it</button><button class="ghost" data-a="tkPick">Another</button></span></div>`:und>=2?`<div class="row" style="margin:0 0 8px"><button class="ghost" data-a="tkPick">Can't choose? Pick one for me</button></div>`:''}
  const ideas=isWork(cur)?(leaves(cur)?[['Prep tomorrow\'s outfit','tasks',10],['Lunch to take','tasks',15],['Quick tidy after work','clean',15],['Wind down, no screens','self',30]]:[['Set up my desk','tasks',10],['Make a proper lunch','self',20],['Stretch break away from the screen','move',10],['Step outside after work','move',15],['Close the laptop and log off','self',5]]):[['Go for a walk','move',40],['Treat myself to coffee','errand',30],['Movie or series','fun',90],['Call a friend','self',30],['Bath and skincare','self',40],['Groceries','errand',45]];
  const show=st().showIdeas;
- $('ideaH').textContent=show?(isWork(cur)?'Work-day ideas':'Ideas for your day off'):'';
- $('ideas').innerHTML=show?ideas.map(i=>`<button class="chip" data-a="idea" data-t="${esc(i[0])}" data-c="${i[1]}" data-m="${i[2]}">+ ${esc(i[0])}</button>`).join(''):'';
+ $('ideaH').innerHTML=show?(ideasOpen?(isWork(cur)?'Work-day ideas':'Ideas for your day off'):'<button class="mini" data-a="ideasT">Need ideas?</button>'):'';
+ $('ideas').innerHTML=show&&ideasOpen?ideas.map(i=>`<button class="chip" data-a="idea" data-t="${esc(i[0])}" data-c="${i[1]}" data-m="${i[2]}">+ ${esc(i[0])}</button>`).join(''):'';
 }
 function habitStreak(id){let n=0,k=today(),i=0;if(!get(k).habits?.[id])k=shift(k,-1);while(i++<1500){if(get(k).habits?.[id])n++;else if(!inPatch(k))break;k=shift(k,-1)}return n}
 function renderHabits(){
@@ -1946,8 +2009,44 @@ let yrSel=null;
 function renderYear(){const y=yrSel||parse(today()).getFullYear(),T=today();let h=`<div class="head"><h2><i class="ic" style="--c:#e8505b"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></i>Year in pixels</h2><span class="row" style="margin:0;gap:4px"><button class="mini" data-a="yrNav" data-v="-1" aria-label="Previous year">‹</button><b>${y}</b><button class="mini" data-a="yrNav" data-v="1" aria-label="Next year">›</button></span></div><div class="yp" role="img" aria-label="Mood for every day of ${y}"><span></span>${[...Array(31)].map((_,i)=>`<span style="text-align:center">${(i+1)%5===0||i===0?i+1:''}</span>`).join('')}`;
  let n=0;for(let m=0;m<12;m++){const dim=new Date(y,m+1,0).getDate();h+=`<span>${'JFMAMJJASOND'[m]}</span>`;for(let d=1;d<=31;d++){if(d>dim){h+='<i class="x"></i>';continue}const k=y+'-'+pad(m+1)+'-'+pad(d),md=S.days[k]?.mood;if(md)n++;h+=`<i ${md?`style="background:${MCOL[md-1]}"`:''} class="${k===T?'t':''}" data-a="ypDay" data-v="${k}" title="${dayLabel(k,{day:'numeric',month:'short'})}${md?': '+MOODS[md-1]:''}"></i>`}}
  h+=`</div><div class="ypl">${MOODS.map((m,i)=>`<span style="--c:${MCOL[i]}">${m}</span>`).join('')}</div><p class="note">${n?`${n} ${n===1?'day':'days'} coloured in so far. Each square is how a day felt.`:'Rate how each day felt in Feelings and your year fills in, one square a day.'}</p>`;$('yearCard').innerHTML=h}
+
+/* ---------- undo for every tick ---------- */
+const UNDOA={tk:1,step:1,rt:1,cl:1,hb:1,md:1,reset:1,care:1,lad:1,meal:1,water:1,cbDone:1,rwClaim:1,bedrot:1,teDone:0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!UNDOA[b.dataset.a]||b.dataset.a==='undo')return;
+ const k=cur,a=b.dataset.a,before=S.days[k]?JSON.stringify(S.days[k]):null,est=JSON.stringify(st().est||{}),was=b.getAttribute('aria-pressed'),lbl=(b.querySelector('.lbl')?.firstChild?.textContent||b.closest('.item')?.querySelector('.lbl')?.firstChild?.textContent||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);lastToast=null;
+ setTimeout(()=>{const now=S.days[k]?JSON.stringify(S.days[k]):null;if(now===before)return;
+  const off=was==='true'||(a==='tk'&&b.classList.contains('undoHint'));
+  const msg=a==='water'?`Water: ${get(k).water||0} of ${st().waterGoal}.`:off?`Marked as not done: ${lbl}`:(lastToast&&!/^(Nice|One more|Look at|That counts|Proud)/.test(lastToast)?lastToast:`Done: ${lbl||'saved'}`);
+  toastUndo(msg,()=>{if(before)S.days[k]=JSON.parse(before);else delete S.days[k];const E=JSON.parse(est);both(s=>s.est=clone(E));save(k);save('settings');if(SH&&SH.mode==='ladder')renderSheet();renderAll();toast(off?'Back to done.':'Undone. It\'s not ticked any more.')})},0)},true);
+
+/* ---------- 2.8: simpler navigation, check-in, quick add ---------- */
+const NAVG=[['Day to day',['today','work','tidy']],['Looking after you',['feelings','health','diary']],['Insights',['stats','screen']],['',['profile']]];
+const working=()=>st().workDays.length>0||blocksFor(today()).some(b=>b.cat==='work');
+const tabIds=()=>['today',working()?'work':'tidy','feelings','health'];
+const VDESC={today:'Your plan for the day',work:'Hours, countdown and pay',tidy:'Cleaning and chores',feelings:'Mood, worries and calm',health:'Medication and symptoms',diary:'Write it down',stats:'Your week and year',screen:'Time on your phone',profile:'Settings and backup'};
+function moreHtml(){const T=tabIds(),L=VIEWS.filter(v=>!T.includes(v[0]));return `<h2 id="shH">Everything else</h2><div class="moreG">${L.map(v=>`<button data-go="${v[0]}" data-msh="1" ${view===v[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24">${v[2]}</svg><b>${v[1]}</b><small>${VDESC[v[0]]||''}</small></button>`).join('')}<button data-a="lookOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg><b>Themes and look</b><small>Colours, text size, what shows on Today</small></button></div><div class="row shact"><button class="ghost" data-a="shClose">Close</button></div>`}
+const ciMode=k=>k===today()&&nowPM()<wakeFor(k)+360?'m':'e';
+function ciSteps(k){const m=ciMode(k),meds=st().meds.length;return m==='m'?['sleep','mood',...(meds?['meds']:[]),'done']:['mood','body',...(meds?['meds']:[]),'screen','win','tomorrow','done']}
+function ciHero(){const k=cur;if(survOn()||k>today())return '';const d=get(k),m=ciMode(k),dn=d.ci?.[m];return `<button class="ciBtn${dn?' ok':''}" data-a="ciOpen"><span class="ico" aria-hidden="true">${dn?'✓':m==='m'?'☀':'☾'}</span><span><b>${dn?(m==='m'?'Morning':'Evening')+' check-in done':m==='m'?'Morning check-in':'Evening check-in'}</b><span class="s">${dn?'Tap to change anything':m==='m'?'Sleep, mood'+(st().meds.length?', meds':'')+' · about 1 minute':'Mood, water, meals, screen time and a good thing · 2 minutes'}</span></span></button>`}
+const ENL=['Empty','Low','Okay','Good','Full'];
+function ciHtml(){const k=SH.k,d=get(k),S2=ciSteps(k),i=Math.min(SH.i,S2.length-1),stp=S2[i],dots=`<div class="cidots" aria-label="Step ${i+1} of ${S2.length}">${S2.map((_,j)=>`<i class="${j===i?'on':j<i?'d':''}"></i>`).join('')}</div>`;let h='';
+ if(stp==='sleep'){const pb=toT(bedFor(shift(k,-1))),pw=toT(wakeFor(k));h=`<h2 id="shH">How did you sleep?</h2><p class="note" style="margin:0 0 10px">Rough times are fine.</p><div class="two"><label class="lab">I went to bed<input type="time" id="ciBed" value="${d.bed||pb}"></label><label class="lab">I woke up<input type="time" id="ciWake" value="${d.wake||pw}"></label></div><div class="chips sm" style="margin-top:10px"><button class="chip" data-a="ciNoSleep">I don't remember, skip</button></div>`}
+ if(stp==='mood'){h=`<h2 id="shH">How are you feeling?</h2><div class="faces">${MOODS.map((n,j)=>`<button data-a="ciMood" data-v="${j+1}" aria-pressed="${d.mood===j+1}" style="--c:${MCOL[j]}"><svg viewBox="0 0 40 40">${faceMini(20,20,17,j+1)}</svg>${n}</button>`).join('')}</div><div class="sub">Energy</div><div class="seg">${ENL.map((n,j)=>`<button data-a="ciEn" data-v="${j+1}" aria-pressed="${d.energy===j+1}">${n}</button>`).join('')}</div>`}
+ if(stp==='meds'){const M=st().meds;h=`<h2 id="shH">Medication</h2><p class="note" style="margin:0 0 10px">Tap what you've taken today.</p><div class="ladder">${M.map(x=>`<button data-a="ciMd" data-id="${x.id}" aria-pressed="${!!d.meds?.[x.id]}">${esc(x.name)}${x.time?' · '+fmt(pm(toM(x.time))):''}</button>`).join('')}</div>`}
+ if(stp==='body'){const Mm=d.meals||{};h=`<h2 id="shH">Water and food</h2><div class="sub" style="margin-top:0">Glasses of water today</div><div class="cnt"><button data-a="ciW" data-v="-1" aria-label="One less">−</button><b>${d.water||0}</b><button data-a="ciW" data-v="1" aria-label="One more">+</button></div><p class="note" style="text-align:center;margin:0">Goal ${st().waterGoal}. Any drink counts.</p><div class="sub">What did you eat?</div><div class="meals">${[['b','Breakfast','🥣'],['l','Lunch','🥪'],['d','Dinner','🍝']].map(x=>`<button data-a="ciMeal" data-v="${x[0]}" aria-pressed="${!!Mm[x[0]]}"><span aria-hidden="true">${x[2]}</span>${x[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="mini" data-a="ciMeal" data-v="s">+ Snack${Mm.s?' ('+Mm.s+')':''}</button></div>`}
+ if(stp==='screen'){const t=scrTot(k);h=`<h2 id="shH">Screen time today</h2><p class="note" style="margin:0 0 10px">${t?'Logged so far: <b>'+hm(t)+'</b>. Add anything that\'s missing.':'Roughly how long were you on your phone for fun? Check Screen Time or Digital Wellbeing if you like.'}</p><div class="chips">${[15,30,60,90,120,180,240].map(m=>`<button class="chip" data-a="ciScr" data-v="${m}">+ ${hm(m)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="mini" data-go="screen" data-msh="1">Log it per app instead</button></div>`}
+ if(stp==='win'){const g=(d.grat||[]).find(x=>x&&x.trim())||'';h=`<h2 id="shH">One good thing about today</h2><p class="note" style="margin:0 0 10px">Tiny counts: a nice coffee, a text, getting out of bed.</p><textarea class="lined" id="ciWin" placeholder="Today, ...">${esc(g)}</textarea>`}
+ if(stp==='tomorrow'){const L=(d.tasks||[]).filter(t=>!t.done);h=`<h2 id="shH">Anything left over?</h2>${L.length?`<p class="note" style="margin:0 0 10px">Move what didn't happen to tomorrow. No guilt, plans change.</p>${L.map(t=>`<div class="cimv"><span>${esc(t.text)}</span><button class="mini" data-a="ciMove" data-id="${t.id}">Tomorrow</button></div>`).join('')}`:'<p class="note">Nothing left on today\'s list. Lovely.</p>'}`}
+ if(stp==='done'){const m=ciMode(k);h=`<h2 id="shH">${m==='m'?'All checked in. Have a gentle day.':'All done. Rest well tonight.'}</h2><p class="note">That's the important stuff saved. Everything else is optional.</p>`}
+ return dots+h+`<div class="row shact">${stp==='done'?`<button class="btn" data-a="ciFinish">Finish</button>`:`<button class="btn" data-a="ciNext">Next</button>`}${i>0?`<button class="ghost" data-a="ciBack">Back</button>`:''}${stp!=='done'?`<button class="ghost" data-a="ciNext" data-v="skip">Skip</button>`:''}<button class="ghost" data-a="shClose">Close</button></div>`}
+function ciSync(){const k=SH.k,d=mut(k),b=$('ciBed'),w=$('ciWake'),g=$('ciWin');if(b&&w&&!SH.noSleep){if(b.value)d.bed=b.value;if(w.value)d.wake=w.value}if(g){const v=g.value.trim();d.grat=d.grat||['','',''];const i=d.grat.findIndex(x=>x&&x.trim());if(i>=0)d.grat[i]=v;else if(v)d.grat[0]=v}save(k)}
+function quickHtml(){return `<h2 id="shH">Quick add</h2><form id="qaForm" class="row" style="margin:0"><input type="text" id="qaText" placeholder="Add a task for ${cur===today()?'today':dayLabel(cur,{weekday:'long'})}" aria-label="New task" autocomplete="off" style="flex:1 1 200px"><button class="btn">Add</button></form>
+ <div class="qa"><button data-a="ciOpen"><span>${ciMode(cur)==='m'?'☀':'☾'}</span>Check-in<small>The important stuff, one step at a time</small></button><button data-a="qaWater"><span>💧</span>Water<small>${get(cur).water||0} of ${st().waterGoal} today</small></button><button data-a="sbEdit" data-msh="1"><span>🗓</span>Schedule<small>Add a block of time</small></button><button data-go="screen" data-msh="1"><span>📱</span>Screen time<small>Log time on apps</small></button><button data-go="diary" data-msh="1"><span>📝</span>Diary<small>Write something down</small></button><button data-a="focusOpen" data-msh="1"><span>⏱</span>Focus<small>Work alongside me</small></button></div><div class="row shact"><button class="ghost" data-a="shClose">Close</button></div>`}
+const DEFF=new Set(['wkCard','hbCard','sleepCard','waterCard','mealCard','jnCard','gdCard','careCard']);
+function defFold(k){if(st().calm===false)return false;if(k==='careCard')return !survOn();if(k==='rtCard'){const d=get(today()),R=routineFor(today());return nowPM()>wakeFor(today())+240||(R.length&&R.every(r=>d.routine?.[r.id]))}return DEFF.has(k)}
+let enOpen=false,ideasOpen=false;
 /* ---------- screen time ---------- */
-let scrSel='tiktok';
+let scrSel='tiktok',pillMore=false,banAll=false;
 function scrLog(m){const k=cur,x=mut(k);(x.scr=x.scr||[]).push({id:uid(),app:scrSel,min:m,t:k===today()?nowPM():null});const f=$('scrMin');if(f)f.value='';const f2=$('scrHr');if(f2)f2.value='';after(k);const L=st().scrLimit,t=scrTot(k);toast(`${hm(m)} on ${sApp(scrSel)[1]} logged.`+(L&&t>L&&t-m<=L?' That\'s past your limit. No guilt, just a nudge.':''))}
 function renderScreen(){
  const k=cur,isT=k===today(),T=scrTot(k),by=scrBy(k),L=st().scrLimit||0,R=st().scrT,A=sApps();if(!A.some(a=>a[0]===scrSel))scrSel=A[0][0];
@@ -2048,6 +2147,9 @@ function shInfo(){const x=SH.d,el=$('shInfo');if(!el)return;const sp=spanOf(x);i
  el.className='shinfo'+(o?' warn':'');el.textContent=`${hm(sp[1]-sp[0])}, from ${fmt(sp[0])} to ${fmt(sp[1])}${sp[1]>=1440+DS?' (past midnight)':''}.`+(o?` Overlaps with ${o.label}.`:'')}
 function renderSheet(){const b=$('shBody');if(!SH)return;
 
+ if(SH.mode==='ci'){b.innerHTML=ciHtml();return}
+ if(SH.mode==='quick'){b.innerHTML=quickHtml();return}
+ if(SH.mode==='more'){b.innerHTML=moreHtml();return}
  if(SH.mode==='ladder'){const d=get(cur),L=d.ladder||{},nx=LADDER.findIndex((_,i)=>!L[i]),n=ladN(cur);
   b.innerHTML=`<h2 id="shH">Getting up, one step at a time</h2><p class="note" style="margin:0 0 12px">Only the next step matters. Tap it when it's done. Take as long as you need between steps.</p><div class="ladder">${LADDER.map((x,i)=>`<button data-a="lad" data-v="${i}" aria-pressed="${!!L[i]}" class="${i===nx?'nx':''}">${x[0]}</button>`).join('')}</div>
   <p class="note" style="margin-top:12px">${n===LADDER.length?'You did every step. That took real effort.':n?n+' of '+LADDER.length+' done. Each one counts.':'Even just sitting up counts.'}</p>
@@ -2093,6 +2195,7 @@ function renderSheet(){const b=$('shBody');if(!SH)return;
  <div class="sub">Easier on the eyes and brain</div>
  <button class="tog" data-a="tog" data-k="simpleFont" aria-pressed="${!!s.simpleFont}">Plain, easy-to-read font<i></i></button>
  <button class="tog" data-a="tog" data-k="lessMotion" aria-pressed="${!!s.lessMotion}">Less movement and animation<i></i></button>
+ <button class="tog" data-a="calmTog" aria-pressed="${s.calm!==false}">Calm Today: fold extra cards until I open them<i></i></button>
  <div class="sub">Show on Today</div><div class="chk2">${[['careCard','Basic care'],['jnCard','Month graph'],['schedCard','My schedule'],['rtCard','Wake-up routine'],['tkCard','Daily tasks'],['hbCard','Habits'],['wkCard','Week ahead'],['sleepCard','Sleep'],['waterCard','Water'],['mealCard','Meals'],['gdCard','Garden']].map(c=>`<button class="chip" data-a="hideC" data-v="${c[0]}" aria-pressed="${!s.hideC?.[c[0]]}">${s.hideC?.[c[0]]?'':'✓ '}${c[1]}</button>`).join('')}</div><p class="note" style="margin:6px 0 0">Tap to show or hide. You can also tap a card's title to fold it.</p>
  <div class="row shact"><button class="btn" data-a="shClose">Done</button></div>`;return}
  if(SH.mode==='setup'){b.innerHTML=setupHtml();return}
@@ -2141,10 +2244,10 @@ function renderTiles(){const el=$('todayTiles');if(survOn()){el.innerHTML='';ret
  if(R.length)tl.push(['rtCard',`${rd}/${R.length}`,'routine',rd===R.length]);
  tl.push(['waterCard',`${d.water||0}/${wg}`,'water',(d.water||0)>=wg]);
  if(M.length){const n=M.filter(m=>d.meds?.[m.id]).length;tl.push(['go:health',`${n}/${M.length}`,'medication',n===M.length])}
- tl.push(['sleepCard',L.dur!=null?hm(L.dur):'–','sleep last night',L.dur!=null&&L.dur>=st().sleepGoal*60]);
- tl.push(['go:feelings',d.mood?MOODS[d.mood-1]:'Log it','mood',!!d.mood]);
+ tl.push(['sleepCard',L.dur!=null?hm(L.dur):'–','sleep',L.dur!=null&&L.dur>=st().sleepGoal*60]);
+ tl.push(['go:feelings',d.mood?MOODS[d.mood-1]:'Log it','mood',false,d.mood?'mood" style="--mc:'+MCOL[d.mood-1]:'']);
  {const t=scrTot(cur),L=st().scrLimit;tl.push(['go:screen',t?hm(t):'Log it','screen time',!!(t&&L&&t<=L)])}
- el.innerHTML=tl.map(t=>`<button ${t[0].startsWith('go:')?`data-go="${t[0].slice(3)}"`:`data-a="jump" data-v="${t[0]}"`} class="${t[3]?'ok':''}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}
+ el.innerHTML=tl.map(t=>`<button ${t[0].startsWith('go:')?`data-go="${t[0].slice(3)}"`:`data-a="jump" data-v="${t[0]}"`} class="${t[3]?'ok':''}${t[4]?' '+t[4]:''}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}
 function tomorrowHtml(){const k=cur,t2=shift(k,1),now=nowPM(),bd=bedFor(k),ws=shiftFor(k),wsp=ws&&spanOf(ws);if(k!==today()||survOn())return '';if(!(now>=bd-240||(wsp&&now>=wsp[1])))return '';if(now<wakeFor(k)+360)return '';
  const sh=shiftFor(t2),n=(S.days[t2]?.tasks||[]).length;return `<div class="banner"><span><b>Tomorrow, ${dayLabel(t2,{weekday:'long'})}:</b> ${sh?`work ${fmt(toM(sh.start))}–${fmt(toM(sh.end))}`:'day off'} · wake ${fmt(wakeFor(t2))}${n?` · ${n} ${n===1?'task':'tasks'} planned`:''}</span><button class="ghost" data-a="next">Plan tomorrow</button></div>`}
 function renderTB(){const el=$('tblind');if(!el)return;if(cur!==today()||survOn()){el.innerHTML='';return}const x=tbInfo();if(!x){el.innerHTML='';return}
@@ -2291,7 +2394,7 @@ function suDone(){suSync();const U=SU,wid=uid(),ok=t=>toM(t)!=null;
   if(ok(U.start)&&ok(U.end)&&U.start!==U.end){const L=s.schedWork,wb=L.find(b=>b.cat==='work'&&(!b.job||b.job===j.id));if(wb){wb.start=U.start;wb.end=U.end;wb.fixed=true;wb.job=j.id}else L.push({id:wid,label:'Work',cat:'work',start:U.start,end:U.end,job:j.id,fixed:true})}});
  if(U.work==='yes'){const jid=st().jobs[0].id,on=U.mode==='inperson';editBlocks(L=>travelOps(L,jid,on),false,'work');editBlocks(L=>travelOps(L,jid,on),false,'off')}
  SU=null;WH=null;sheetClose();applyLook();after('settings');toast('All set. Your planner is ready.')}
-const APP_VER='2.6',WHATSNEW=['Repeating tasks: open a task with the pencil and choose every day, weekdays, weekly or every few days. You can also set a reminder time.','Screen time asks what you need before the timer starts, and nudges you if you have been scrolling a while.','Get out of bed, step by step: tiny steps under I\'m struggling, plus a no-guilt bed-rest day.','Year in pixels in Stats, a month reflection, and you can choose the rows and colours on your month graph.','Body double check-ins while you focus, rewards you earn, a Meals card, and export your shifts to your calendar.'];
+const APP_VER='2.8',WHATSNEW=['A calmer Today with more space. Extra cards stay folded until you tap them, and nothing is lost.','Morning and evening check-ins take you through the important things one at a time, with Back and Skip on every step.','The + button adds a task, water, screen time or anything else from any screen.','Simpler navigation: five tabs on your phone, with everything else under More. On a laptop the sidebar is grouped.','Ticked something by mistake? Every tick has Undo, and done tasks have a Not done? button.'];
 
 /* ---------- rough patches ---------- */
 function renderReset(){const d=get(cur),n=RESET.filter((_,i)=>d.reset?.[i]).length,hl=!!st().comeback;
@@ -2507,13 +2610,13 @@ function breathe(on){const B=$('breath'),orb=$('orb'),txt=$('bText');clearInterv
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='shLabel'){e.preventDefault();shSave();return}if(e.key==='Enter'&&/^te(Text|Min|Act)$/.test(e.target.id)){e.preventDefault();document.querySelector('[data-a=teSave]')?.click();return}if(e.key==='Escape'){if($('sheet').classList.contains('on')){sheetClose();return}if($('story').classList.contains('on')){storyClose();return}if($('glance').classList.contains('on')){clearInterval(glT);$('glance').classList.remove('on');renderAll();return}breathe(false);$('wind').classList.remove('on');$('ground').classList.remove('on');$('report').classList.remove('on');if(!st().fs)focusClose()}if($('lock').classList.contains('on')&&/^([0-9]|Backspace)$/.test(e.key))pinKey(e.key==='Backspace'?'⌫':e.key)});
 function taskDone(t){const s=t.steps||[];if(s.length)t.done=s.every(x=>x.done)}
 const foldKey=c=>c.id||c.querySelector(':scope>.head>h2')?.textContent.trim().slice(0,40);
-function applyFolds(){const F=st().fold||{};document.querySelectorAll('.card').forEach(c=>{if(!c.querySelector(':scope>.head>h2'))return;const k=foldKey(c),tx=c.querySelector(':scope>.head>h2').textContent.trim().slice(0,40);if(c.id&&F[tx]){F[c.id]=1;delete F[tx];save('settings')}if(!c.dataset.fk)c.dataset.fk=k;c.classList.toggle('fold',!!F[c.dataset.fk])})}
-document.addEventListener('click',e=>{const h=e.target.closest('.card>.head>h2');if(!h||e.target.closest('button,a,input,select'))return;const c=h.closest('.card');const k=c.dataset.fk||foldKey(c);c.dataset.fk=k;const on=!c.classList.contains('fold');both(s=>{s.fold=s.fold||{};if(on)s.fold[k]=1;else delete s.fold[k]});save('settings');c.classList.toggle('fold',on);if(on&&!st().foldTip){both(s=>s.foldTip=1);toast('Folded away. Tap the title again to open it.')}});
+function applyFolds(){const F=st().fold||{};document.querySelectorAll('.card').forEach(c=>{if(!c.querySelector(':scope>.head>h2'))return;const k=foldKey(c),tx=c.querySelector(':scope>.head>h2').textContent.trim().slice(0,40);if(c.id&&F[tx]){F[c.id]=1;delete F[tx];save('settings')}if(!c.dataset.fk)c.dataset.fk=k;c.classList.toggle('fold',F[c.dataset.fk]!=null?!!F[c.dataset.fk]:defFold(c.dataset.fk))})}
+document.addEventListener('click',e=>{const fc=e.target.closest('.card.fold');const h=e.target.closest('.card>.head>h2')||(fc&&!e.target.closest('button,a,input,select')?fc.querySelector(':scope>.head>h2'):null);if(!h||e.target.closest('button,a,input,select'))return;const c=h.closest('.card');const k=c.dataset.fk||foldKey(c);c.dataset.fk=k;const on=!c.classList.contains('fold');both(s=>{s.fold=s.fold||{};s.fold[k]=on?1:0});save('settings');c.classList.toggle('fold',on);if(on&&!st().foldTip){both(s=>s.foldTip=1);toast('Folded away. Tap the title again to open it.')}});
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g&&!g.dataset.a){go(g.dataset.go);return}
+ const g=e.target.closest('[data-go]');if(g&&!g.dataset.a){if(g.dataset.msh&&SH)sheetClose();go(g.dataset.go);return}
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,d=()=>mut(cur);
- if(b.dataset.help&&a!=='jarOpen'&&SH)sheetClose();
+ if((b.dataset.help||b.dataset.msh)&&a!=='jarOpen'&&SH)sheetClose();
  const task=()=>d().tasks.find(t=>t.id===(b.dataset.tid||id));
  switch(a){
   case 'prev':cur=shift(cur,-1);wakeOpen=false;renderAll();break;
@@ -2554,6 +2657,26 @@ document.addEventListener('click',e=>{
   case 'icsN':SH.n=+v;renderSheet();break;
   case 'icsGo':{const r=icsText(SH.sc,SH.n);if(!r.c)break;saveFile((SH.sc==='work'?'work-shifts':'my-schedule')+'-'+today()+'.ics',r.txt,'text/calendar','Calendar file saved. Open it to add the events to your calendar.');sheetClose();break}
   case 'scrNudgeSet':both(s=>s.scrNudge=+v);after('settings');break;
+  case 'moreOpen':SH={mode:'more'};sheetOpen();renderSheet();break;
+  case 'qaOpen':SH={mode:'quick'};sheetOpen();renderSheet();setTimeout(()=>$('qaText')?.focus({preventScroll:true}),320);break;
+  case 'qaWater':{const x=d();x.water=(x.water||0)+1;after(cur);renderSheet();toast(`Water: ${x.water} of ${st().waterGoal}.`);break}
+  case 'ciOpen':{if(SH)sheetClose();SH={mode:'ci',k:cur,i:0};sheetOpen();renderSheet();break}
+  case 'ciNext':ciSync();SH.i++;renderSheet();$('shBody').scrollTop=0;break;
+  case 'ciBack':ciSync();SH.i=Math.max(0,SH.i-1);renderSheet();break;
+  case 'ciNoSleep':SH.noSleep=true;SH.i++;renderSheet();break;
+  case 'ciMood':{const x=mut(SH.k);x.mood=x.mood===+v?null:+v;save(SH.k);renderSheet();break}
+  case 'ciEn':{const x=mut(SH.k);x.energy=x.energy===+v?null:+v;save(SH.k);renderSheet();break}
+  case 'ciMd':{const x=mut(SH.k);x.meds=x.meds||{};x.meds[id]=!x.meds[id];save(SH.k);renderSheet();break}
+  case 'ciW':{const x=mut(SH.k);x.water=Math.max(0,(x.water||0)+(+v));save(SH.k);renderSheet();break}
+  case 'ciMeal':{const x=mut(SH.k);x.meals=x.meals||{};if(v==='s')x.meals.s=(x.meals.s||0)+1;else x.meals[v]=!x.meals[v];if(mealsAny(SH.k)){x.care=x.care||{};x.care.eat=true}save(SH.k);renderSheet();break}
+  case 'ciScr':{const x=mut(SH.k);(x.scr=x.scr||[]).push({id:uid(),app:'other',min:+v,t:null});save(SH.k);renderSheet();toast(hm(+v)+' added.');break}
+  case 'ciMove':{const k=SH.k,x=mut(k),i=x.tasks.findIndex(t=>t.id===id);if(i<0)break;const t=x.tasks.splice(i,1)[0],k2=shift(k,1);mut(k2).tasks.push(t);save(k);save(k2);renderSheet();toast('Moved to tomorrow.');break}
+  case 'ciFinish':{const k=SH.k,x=mut(k),m=ciMode(k);x.ci=x.ci||{};x.ci[m]=1;save(k);sheetClose();after(k);confetti();toast(m==='m'?'Checked in. Have a gentle day.':'Checked in. Well done for today.');break}
+  case 'enOpen':enOpen=!enOpen;renderTasks();break;
+  case 'ideasT':ideasOpen=!ideasOpen;renderTasks();break;
+  case 'calmTog':both(s=>s.calm=s.calm===false?true:false);save('settings');applyFolds();renderSheet();break;
+  case 'pillMore':pillMore=!pillMore;renderToday();break;
+  case 'banAll':banAll=true;renderToday();break;
   case 'tkEdit':{const t=task();if(!t)break;SH={mode:'task',id:t.id,k:cur,cat:t.cat,sp:t.sp||null,done:!!t.done};sheetOpen();renderSheet();break}
   case 'teCat':SH.cat=v;document.querySelectorAll('#teCats .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));break;
   case 'teSet':{const f=$(b.dataset.f);if(f){f.value=v;f.focus({preventScroll:true})}break}
@@ -2589,7 +2712,7 @@ document.addEventListener('click',e=>{
   case 'split':openSteps=openSteps===id?null:id;renderTasks();break;
   case 'tooBig':{const t=task();if(t){t.steps=(SPLITS.find(s=>s[0].test(t.text))||SPLITS[SPLITS.length-1])[1].slice(0,3).map(x=>({id:uid(),t:x,done:false}));t.done=false;openSteps=t.id;after(cur);toast('Here are 3 tiny first steps. Only the first one matters right now.')}break}
   case 'tkSp':{const t=task();if(t){t.sp=spOf(t)%3+1;after(cur)}break}
-  case 'spoons':{const x=d();x.spoons=x.spoons===+v?null:+v;if(!x.spoons)x.fit=false;after(cur);break}
+  case 'spoons':enOpen=false;{const x=d();x.spoons=x.spoons===+v?null:+v;if(!x.spoons)x.fit=false;after(cur);break}
   case 'fit':{const x=d();x.fit=!x.fit;after(cur);break}
   case 'step':{const t=task(),s=t?.steps?.find(s=>s.id===id);if(s){s.done=!s.done;taskDone(t);after(cur);if(s.done)toast(t.done?'Whole task done!':'Step done. Keep going.')}break}
   case 'stepAdd':{const t=task();if(t){t.steps=t.steps||[];t.steps.push({id:uid(),t:v,done:false});t.done=false;openSteps=t.id;after(cur)}break}
@@ -2728,7 +2851,7 @@ document.addEventListener('click',e=>{
   case 'scTab':scTab=v;renderSchedule();break;
   case 'scPast':scPast=!scPast;renderSchedule();break;
   case 'gapAdd':openBlock(null,+b.dataset.s,+b.dataset.l);break;
-  case 'jump':{const el=$(v);if(el){el.classList.remove('fold','hidc');el.scrollIntoView({block:'start',behavior:st().lessMotion?'auto':'smooth'})}break}
+  case 'jump':{const el=$(v);if(el){if(el.classList.contains('fold')){both(s=>{s.fold=s.fold||{};s.fold[el.dataset.fk||v]=0});save('settings')}el.classList.remove('fold','hidc');el.scrollIntoView({block:'start',behavior:st().lessMotion?'auto':'smooth'})}break}
   case 'hideC':{const nv=!st().hideC?.[v];both(s=>{s.hideC=s.hideC||{};if(nv)s.hideC[v]=1;else delete s.hideC[v]});save('settings');renderSheet();renderToday();break}
   case 'sbDel':editBlocks(L=>{const i=L.findIndex(q=>q.id===id);if(i>=0)L.splice(i,1)});break;
   case 'sbCat':editBlocks(L=>{const q=L.find(q=>q.id===id);if(q){const i=CATS.findIndex(c=>c[0]===q.cat);q.cat=CATS[(i+1)%CATS.length][0]}});break;
@@ -2852,6 +2975,7 @@ if(window.claude)document.querySelectorAll('[data-a="dlBackup"]').forEach(b=>b.h
 $('restoreFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;f.text().then(restoreFrom);e.target.value=''});
 document.addEventListener('submit',e=>{const f=e.target;
  if(f.id==='scrForm'){e.preventDefault();const m=Math.round(+$('scrMin').value||0)+Math.round(+$('scrHr').value||0)*60;if(m<1){toast('Add the minutes first.');return}scrLog(m);return}
+ if(f.id==='qaForm'){e.preventDefault();const v=$('qaText').value.trim();if(!v)return;mut(cur).tasks.push({id:uid(),text:v,cat:'tasks',min:estFor(v)||0,done:false});$('qaText').value='';after(cur);toast('Added to your tasks.');return}
  if(f.id==='rwForm'){e.preventDefault();const t=$('rwText').value.trim(),n=Math.max(1,Math.round(+$('rwN').value||1));if(!t){toast('Write your reward first.');return}const o={id:uid(),text:t.slice(0,60),type:$('rwType').value,n};both(s=>s.rewards=(s.rewards||[]).concat(clone(o)));save('settings');renderSheet();renderRewards();toast('Reward added.');return}
  if(f.id==='scrAppForm'){e.preventDefault();const n=$('scrAppName').value.trim();if(!n)return;if(sApps().some(a=>a[1].toLowerCase()===n.toLowerCase())){toast('That one is already there.');return}const C=['#b07cc6','#4fa38a','#d98b3a','#5f8fd6','#c95f7a','#8a9a3a'],o={id:'c'+uid(),name:n.slice(0,24),col:C[(st().scrApps||[]).length%C.length]};both(s=>s.scrApps=(s.scrApps||[]).concat(clone(o)));scrSel=o.id;after('settings');toast(n+' added.');return}
 });
